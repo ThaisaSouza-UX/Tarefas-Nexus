@@ -27,6 +27,7 @@ Espaço de design de produto do NestCRM, o CRM interno da Mamba. Não é o códi
 
 - Remoto: `https://github.com/ThaisaSouza-UX/Tarefas-Nexus.git`, branch `main`. O repositório é **público**.
 - Ficam fora, pelo `.gitignore`: `NestCRM-Prototype/` e `_ds/` (dados reais de clientes e participantes), `modulo-tarefas/` (capturas e textos do NestOps com clientes, leads e contas reais) e `design-system/fonts/` (a licença da Satoshi não permite redistribuir).
+- `modulo-tarefas-publico/` é a cópia pública dos dois documentos de `modulo-tarefas/`: clientes trocados por exemplos fictícios, sem o domínio e sem os endereços de API do NestOps, e sem as capturas. A fonte de verdade continua em `modulo-tarefas/`: quando ela mudar, refaça a cópia com o mesmo cuidado.
 - Nunca faça commit de nomes de clientes, sellers, leads, contas ou participantes reais. Em textos que vão para o repositório, use exemplos fictícios.
 - Autor dos commits, configurado só neste repositório: `ThaisaSouza-UX` com o e-mail `noreply` do GitHub, nunca o e-mail pessoal.
 
