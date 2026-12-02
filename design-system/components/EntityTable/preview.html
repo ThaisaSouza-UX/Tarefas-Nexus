@@ -1,0 +1,37 @@
+<!-- @dsCard group="Listas" height=420 subtitle="Toolbar, cabeçalho, linhas de 56px, coluna protegida e paginação" -->
+<style>
+body{margin:0;font-family:var(--font-sans);background:var(--bg-app);color:var(--text)}
+.card{margin:var(--space-4);background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.bar{display:flex;flex-wrap:wrap;gap:var(--space-2);padding:12px;align-items:center}
+.search{height:40px;flex:0 1 300px;border:1px solid var(--input-border);border-radius:var(--radius-md);display:flex;align-items:center;padding:0 12px;color:var(--text-muted);font-size:14px}
+.ib{width:40px;height:40px;border:1px solid var(--border-strong);border-radius:var(--radius-md);display:grid;place-items:center;color:var(--text);font-size:14px;position:relative}
+.badge{position:absolute;top:-6px;right:-6px;background:var(--primary);color:var(--on-primary);font:700 10px/16px var(--font-sans);min-width:16px;border-radius:9px;text-align:center}
+.sb{margin-left:auto;height:40px;border:1px solid var(--border-strong);border-radius:var(--radius-md);padding:0 16px;display:flex;align-items:center;font:500 14px var(--font-sans)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+th{background:var(--table-header-bg);height:40px;text-align:left;padding:0 16px;font-weight:600;border-bottom:1px solid var(--border);white-space:nowrap}
+td{height:56px;padding:0 16px;border-bottom:1px solid var(--border);white-space:nowrap}
+tr:hover td{background:var(--hover)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.mut{color:var(--text-muted)}
+.t{height:24px;padding:0 8px;border-radius:var(--radius-md);font:700 12px/24px var(--font-sans);display:inline-block}
+.ok{background:var(--success-bg);color:var(--success-fg)}.wa{background:var(--warn-bg);color:var(--warn-fg)}.in{background:var(--info-bg);color:var(--info-fg)}
+.av{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--avatar-bg);font:700 10px var(--font-sans);border:2px solid var(--bg-surface);margin-left:-6px}
+.av:first-child{margin-left:0}
+.foot{display:flex;align-items:center;gap:var(--space-3);padding:12px 16px;font-size:12px;color:var(--text-muted)}
+.pg{margin-left:auto;display:flex;gap:4px}
+.pg span{width:36px;height:36px;display:grid;place-items:center;border-radius:var(--radius-md);color:var(--text);font-size:14px}
+.pg .on{background:var(--highlight-bg);color:var(--highlight-text);font-weight:600}
+</style>
+<div class="card">
+  <div class="bar"><div class="search">⌕ Pesquisar nome, CNPJ ou cidade…</div><div class="ib" title="Usuários do projeto">⚇</div><div class="ib">⊽<span class="badge">2</span></div><div class="sb">⤓ Exportar CSV</div></div>
+  <div class="scroll"><table>
+    <thead><tr><th>Nome ⇵</th><th>CNPJ</th><th>Cidade ⇵</th><th>Status ⇵</th><th>Usuários</th><th class="num">Fee mensal ⇵</th></tr></thead>
+    <tbody>
+      <tr><td>Ponto Primavera Store</td><td class="mut">21.713.140/0001-38</td><td>São Paulo</td><td><span class="t wa">Pausado</span></td><td><span class="av">CM</span><span class="av">AL</span></td><td class="num">R$ 3.196,00</td></tr>
+      <tr><td>Loja Horizonte Varejo</td><td class="mut">Restrito</td><td>Curitiba</td><td><span class="t wa">Em risco</span></td><td><span class="av">EP</span><span class="av">DR</span><span class="av">BS</span></td><td class="num">R$ 6.654,00</td></tr>
+      <tr><td>Empório Horizonte Digital</td><td class="mut">43.927.998/0001-42</td><td>Fortaleza</td><td><span class="t in">Onboarding</span></td><td><span class="av">GR</span></td><td class="num">R$ 2.253,00</td></tr>
+      <tr><td>Rede Nova Era Distribuidora</td><td class="mut">15.961.690/0001-28</td><td>Rio de Janeiro</td><td><span class="t ok">Ativo</span></td><td><span class="av">EP</span><span class="av">CM</span></td><td class="num">R$ 6.174,00</td></tr>
+    </tbody></table></div>
+  <div class="foot">1–25 de 137 · Itens por página 25<div class="pg"><span>‹</span><span class="on">1</span><span>2</span><span>3</span><span>›</span></div></div>
+</div>

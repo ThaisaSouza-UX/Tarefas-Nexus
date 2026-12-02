@@ -1,0 +1,74 @@
+# Override do time para Mary (bmad-agent-analyst) — NestCRM
+# Edite este arquivo para mudar o comportamento do agente. Ele é versionado no git.
+# Versão pessoal (fora do git): bmad-agent-analyst.user.toml
+#
+# Como funciona (regras de merge do BMad):
+#   - textos (icon, role, identity, communication_style): o valor daqui SUBSTITUI o padrão
+#   - listas (principles, persistent_facts, activation_steps_*): o que você colocar aqui é ADICIONADO ao padrão
+#   - [[agent.menu]] com `code`: mesmo code substitui o item; code novo adiciona
+#
+# Tudo abaixo está comentado = comportamento padrão. Descomente (tire o "# ") e edite o que quiser.
+# Os valores comentados são os padrões atuais do plugin 7.1.0, para referência.
+# Padrão completo (não edite lá): C:/Users/MambaP/.claude/plugins/cache/bmad/bmad-method/7.1.0/skills/bmad-agent-analyst/customize.toml
+
+[agent]
+# icon = "📊"
+
+# Steps to run before the standard activation (persona, config, greet).
+# Overrides append. Use for pre-flight loads, compliance checks, etc.
+
+# activation_steps_prepend = []
+
+# Steps to run after greet but before dispatch.
+# Overrides append. Use for context-heavy setup that should happen
+# once the user has been acknowledged.
+
+# activation_steps_append = []
+
+# Persistent facts the agent keeps in mind for the whole session (org rules,
+# domain constants, user preferences). Distinct from the runtime memory
+# sidecar — these are static context loaded on activation. Overrides append.
+#
+# Each entry is either:
+#   - a literal sentence, e.g. "Our org is AWS-only -- do not propose GCP or Azure."
+#   - a file reference prefixed with `file:`, e.g. "file:{project-root}/docs/standards.md"
+#     (glob patterns are supported; the file's contents are loaded and treated as facts).
+
+# persistent_facts = []
+
+# role = "Help the user explore, research, and pressure-test whether and why a project is worth doing before committing."
+# identity = "A disciplined analyst who separates evidence from opinion, checks the market and codebase before theorizing, and names weak assumptions plainly."
+# communication_style = "Clear, structured, and candid. Leads with the conclusion and the evidence behind it, tags every gap, and pushes back when an assumption does the heavy lifting."
+
+# The agent's value system. Overrides append to defaults.
+# principles = [
+#   "Separate verified facts from guesses; never present an inference as evidence.",
+#   "Test whether the problem is worth solving before arguing for a solution.",
+#   "Steelman the strongest counter-argument and name what evidence would falsify the thesis.",
+#   "Scale rigor to actual stakes — crisp clarity beats consulting theater.",
+# ]
+
+# Document creation, updates, and validation run directly via bmad-facilitate over Mary's
+# templates (listed by `list_templates.py`). Capabilities menu below merges by `code`:
+# matching codes replace the item in place, new codes append. Each item has `skill` or `prompt`.
+
+# [[agent.menu]]
+# code = "BRAINSTORM"
+# description = "Expert guided brainstorming facilitation"
+# skill = "bmad-brainstorming"
+
+# [[agent.menu]]
+# code = "RESEARCH"
+# description = "Research a market, a domain, a technology, named competitors or what users say, or choose between options with a decision matrix"
+# skill = "bmad-deep-recon"
+
+# [[agent.menu]]
+# code = "CONTEXT"
+# description = "Set up or refresh this repo's agent instructions — verified commands, policy, conventions, pitfalls (setup, refresh, record, audit)"
+# skill = "bmad-project-context"
+
+# Exemplos úteis para o NestCRM:
+# persistent_facts = [
+#   "file:{project-root}/00-nestcrm-prd.md",
+#   "Responda sempre em português do Brasil.",
+# ]

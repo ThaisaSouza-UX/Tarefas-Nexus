@@ -1,0 +1,23 @@
+<!-- @dsCard group="Dados e feedback" height=150 subtitle="Severities, ponto opcional e código desconhecido" -->
+<style>
+body{margin:0;font-family:var(--font-sans);background:var(--bg-surface);color:var(--text)}
+.wrap{padding:var(--space-4);display:grid;gap:var(--space-3)}
+.row{display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center}
+.t{height:24px;padding:0 var(--space-2);border-radius:var(--radius-md);font:700 12px/24px var(--font-sans);display:inline-flex;align-items:center;gap:6px}
+.lg{height:28px;font-size:14px}
+.ok{background:var(--success-bg);color:var(--success-fg)}
+.in{background:var(--info-bg);color:var(--info-fg)}
+.wa{background:var(--warn-bg);color:var(--warn-fg)}
+.da{background:var(--danger-bg);color:var(--danger-fg)}
+.ne{background:var(--neutral-bg);color:var(--neutral-fg)}
+.co{background:var(--contrast-bg);color:var(--contrast-fg)}
+.dot::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.raw{font-size:14px;color:var(--text)}
+.cap{font-size:12px;color:var(--text-muted)}
+</style>
+<div class="wrap">
+  <div class="row"><span class="t ok">Ativo</span><span class="t in">Onboarding</span><span class="t wa">Em risco</span><span class="t da">Cancelado</span><span class="t ne">Pausado</span><span class="t co">Novo</span></div>
+  <div class="row"><span class="t ok dot">Ativo</span><span class="t wa lg">Em risco</span></div>
+  <div class="cap">Cadastro (nenhuma em vermelho) e código desconhecido</div>
+  <div class="row"><span class="t ok">Ativa</span><span class="t ne">Inativa</span><span class="t ne">Arquivada</span><span class="t wa">Pausado</span><span class="t ne">Churned</span><span class="raw">suspended</span></div>
+</div>

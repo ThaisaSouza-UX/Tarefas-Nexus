@@ -1,0 +1,24 @@
+<!-- @dsCard group="Ações" height=200 subtitle="Variantes, estados e hierarquia num grupo" -->
+<style>
+body{margin:0;font-family:var(--font-sans);background:var(--bg-surface);color:var(--text)}
+.wrap{padding:var(--space-4);display:grid;gap:var(--space-4)}
+.row{display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center}
+.cap{font-size:12px;color:var(--text-muted)}
+.b{height:var(--control-md);padding:0 var(--space-4);border-radius:var(--radius-md);font:500 14px/1 var(--font-sans);display:inline-flex;align-items:center;gap:var(--space-2);border:1px solid transparent;background:none;color:var(--text);cursor:pointer;transition:background 150ms ease}
+.p{background:var(--primary);color:var(--on-primary)}.p:hover{background:var(--primary-hover)}
+.s{border-color:var(--border-strong)}.s:hover{background:var(--hover)}
+.g{color:var(--ghost-text)}.g:hover{background:var(--hover)}
+.t{color:var(--link);padding:0 var(--space-2)}
+.l{color:var(--link);text-decoration:underline;padding:0 var(--space-2)}
+.d{background:var(--danger-solid);color:#fff}
+.do{border-color:var(--danger-fg);color:var(--danger-fg)}
+.dis{background:var(--disabled-bg);color:var(--disabled-fg);cursor:default}
+.b:focus-visible{outline:1px solid var(--focus-ring);outline-offset:2px}
+.sp{margin-left:auto}
+</style>
+<div class="wrap">
+  <div class="row"><button class="b p">+ Nova tarefa</button><button class="b s">Cancelar</button><button class="b g">Colunas</button><button class="b t">Ver detalhes</button><button class="b l">Abrir ficha</button><button class="b d">Excluir conta</button><button class="b do">Remover</button></div>
+  <div class="cap">Estados</div>
+  <div class="row"><button class="b p">Salvar</button><button class="b dis">↻ Salvando…</button><button class="b dis">Salvar</button><button class="b s">Cancelar</button></div>
+  <div class="row"><button class="b s">Cancelar</button><button class="b p">Salvar alterações</button><button class="b s sp">Exportar CSV</button><button class="b p">+ Nova conta</button></div>
+</div>

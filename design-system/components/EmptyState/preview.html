@@ -1,0 +1,16 @@
+<!-- @dsCard group="Estados" height=240 subtitle="Sem dados e falha ao carregar" -->
+<style>
+body{margin:0;font-family:var(--font-sans);background:var(--bg-surface);color:var(--text)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--space-4);padding:var(--space-6) var(--space-4)}
+.e{display:grid;justify-items:center;text-align:center;gap:var(--space-2)}
+.ic{width:56px;height:56px;border-radius:50%;background:var(--bg-subtle);display:grid;place-items:center;font-size:22px;color:var(--text-muted)}
+b{font:600 16px/24px var(--font-sans)}
+p{margin:0;font-size:14px;color:var(--text-muted)}
+.b{height:40px;padding:0 16px;border-radius:var(--radius-md);display:inline-flex;align-items:center;font:500 14px var(--font-sans);margin-top:var(--space-2)}
+.pr{background:var(--primary);color:var(--on-primary)}
+.se{border:1px solid var(--border-strong)}
+</style>
+<div class="g">
+  <div class="e"><div class="ic">▭</div><b>Nenhuma conta ainda</b><p>Importe sua carteira ou adicione a primeira conta.</p><span class="b pr">+ Adicionar conta</span></div>
+  <div class="e"><div class="ic">⚠</div><b>Não conseguimos carregar as contas</b><p>Verifique a conexão e tente de novo.</p><span class="b se">Tentar de novo</span></div>
+</div>

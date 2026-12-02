@@ -1,0 +1,17 @@
+<!-- @dsCard group="Overlays" height=300 subtitle="ConfirmDialog sobre a máscara e toast" -->
+<style>
+body{margin:0;font-family:var(--font-sans);background:var(--bg-app);color:var(--text)}
+.stage{position:relative;height:280px;margin:var(--space-2);border-radius:var(--radius-lg);overflow:hidden;background:var(--bg-app)}
+.mask{position:absolute;inset:0;background:var(--scrim)}
+.d{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100% - 32px));background:var(--bg-surface);border-radius:var(--radius-xl);padding:20px;box-shadow:var(--shadow-overlay);display:grid;gap:var(--space-3)}
+h3{margin:0;font:600 20px/28px var(--font-sans)}
+p{margin:0;font-size:14px;line-height:21px;color:var(--text-muted)}
+.f{display:flex;justify-content:flex-end;gap:var(--space-2)}
+.b{height:40px;padding:0 16px;border-radius:var(--radius-md);display:inline-flex;align-items:center;font:500 14px var(--font-sans)}
+.se{border:1px solid var(--border-strong)}.da{background:var(--danger-solid);color:#fff}
+.toast{position:absolute;right:12px;top:12px;background:var(--bg-surface);border:1px solid var(--success-border);color:var(--success-fg);border-radius:var(--radius-md);padding:10px 14px;font-size:14px;box-shadow:var(--shadow-overlay)}
+</style>
+<div class="stage"><div class="mask"></div>
+  <div class="d"><h3>Excluir conta?</h3><p>A conta Loja Horizonte Varejo e o histórico dela serão removidos. Não é possível desfazer.</p><div class="f"><span class="b se">Cancelar</span><span class="b da">Excluir conta</span></div></div>
+  <div class="toast">✓ Alterações salvas.</div>
+</div>

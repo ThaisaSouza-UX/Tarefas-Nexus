@@ -1,0 +1,23 @@
+<!-- @dsCard group="Formulários" height=260 subtitle="Padrão, inválido, opcional e bloqueado" -->
+<style>
+body{margin:0;font-family:var(--font-sans);background:var(--bg-surface);color:var(--text)}
+.grid{padding:var(--space-4);display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--space-4)}
+.f{display:grid;gap:var(--space-2);align-content:start}
+label{font:500 14px/21px var(--font-sans)}
+.opt{color:var(--text-muted);font-weight:400}
+.in{height:var(--control-md);border:1px solid var(--input-border);border-radius:var(--radius-md);background:var(--input-bg);color:var(--input-text);padding:0 12px;font:400 14px var(--font-sans);display:flex;align-items:center}
+.ph{color:var(--text-muted)}
+.bad{border-color:var(--danger-fg)}
+.lock{background:var(--disabled-bg);border-color:var(--disabled-bg);color:var(--disabled-fg)}
+.help{font-size:12px;line-height:16px;color:var(--text-muted);margin-top:-4px}
+.err{font-size:12px;line-height:16px;color:var(--danger-fg);margin-top:-4px}
+.focus{outline:1px solid var(--focus-ring);outline-offset:2px}
+</style>
+<div class="grid">
+  <div class="f"><label>Nome da empresa</label><div class="in">Casa Verde Comércio</div><div class="help">Use o nome fantasia.</div></div>
+  <div class="f"><label>E-mail</label><div class="in bad">ana@empresa</div><div class="err">⊗ Informe um e-mail válido, como nome@empresa.com.</div></div>
+  <div class="f"><label>Site <span class="opt">(opcional)</span></label><div class="in focus"><span class="ph">www.empresa.com.br</span></div></div>
+  <div class="f"><label>Fee mensal</label><div class="in">R$ 2.490,00</div></div>
+  <div class="f"><label>Data de início</label><div class="in"><span class="ph">dd/mm/aaaa</span></div></div>
+  <div class="f"><label>Campo bloqueado</label><div class="in lock">Definido pelo contrato</div></div>
+</div>

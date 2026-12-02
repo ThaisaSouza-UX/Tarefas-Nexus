@@ -1,0 +1,18 @@
+<!-- @dsCard group="Dados e feedback" height=150 subtitle="Tamanhos, grupo com +N e vazio" -->
+<style>
+body{margin:0;font-family:var(--font-sans);background:var(--bg-surface);color:var(--text)}
+.wrap{padding:var(--space-4);display:grid;gap:var(--space-4)}
+.row{display:flex;flex-wrap:wrap;gap:var(--space-4);align-items:center}
+.a{display:inline-grid;place-items:center;border-radius:50%;background:var(--avatar-bg);color:var(--text);font-weight:700;border:2px solid var(--bg-surface)}
+.s24{width:24px;height:24px;font-size:10px}.s32{width:32px;height:32px;font-size:12px}.s40{width:40px;height:40px;font-size:14px}.s56{width:56px;height:56px;font-size:18px}
+.grp{display:flex}.grp .a{margin-left:-8px}.grp .a:first-child{margin-left:0}
+.empty{width:32px;height:32px;border-radius:50%;border:1px dashed var(--border-strong);display:grid;place-items:center;color:var(--text-muted);font-size:14px}
+.p{display:flex;gap:var(--space-2);align-items:center}
+.p small{display:block;color:var(--text-muted);font-size:12px}
+</style>
+<div class="wrap">
+  <div class="row"><span class="a s24">AL</span><span class="a s32">AL</span><span class="a s40">AL</span><span class="a s56">AL</span>
+  <span class="grp"><span class="a s32">AS</span><span class="a s32">BL</span><span class="a s32">CD</span><span class="a s32">DA</span><span class="a s32">+21</span></span>
+  <span class="empty">⚇</span></div>
+  <div class="p"><span class="a s32">AL</span><div><b style="font-weight:500">Ana Lima</b><small>ana.lima@empresa.com.br</small></div></div>
+</div>

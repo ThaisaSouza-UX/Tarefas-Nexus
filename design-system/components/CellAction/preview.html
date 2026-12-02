@@ -1,0 +1,24 @@
+<!-- @dsCard group="Listas" height=300 subtitle="Uma ação, várias, sem ação, vazia que inicia e vazia" -->
+<style>
+body{margin:0;font-family:var(--font-sans);background:var(--bg-app);color:var(--text)}
+.card{margin:var(--space-4);background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+th{background:var(--table-header-bg);height:40px;text-align:left;padding:0 16px;font-weight:600;border-bottom:1px solid var(--border)}
+td{height:56px;padding:0 16px;border-bottom:1px solid var(--border);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.t{height:24px;padding:0 8px;border-radius:var(--radius-md);font:700 12px/24px var(--font-sans);display:inline-block}
+.ok{background:var(--success-bg);color:var(--success-fg)}.in{background:var(--info-bg);color:var(--info-fg)}.wa{background:var(--warn-bg);color:var(--warn-fg)}.ne{background:var(--neutral-bg);color:var(--neutral-fg)}
+.ch{color:var(--text-muted);margin-left:6px;font-size:12px}
+.plus{width:32px;height:32px;border-radius:50%;border:1px dashed var(--border-strong);display:inline-grid;place-items:center;color:var(--text-muted)}
+.r{text-align:right;color:var(--text-muted);letter-spacing:2px}
+.mut{color:var(--text-muted)}
+</style>
+<div class="card"><div class="scroll"><table>
+<thead><tr><th>Nome</th><th>Situação</th><th>Churn</th><th style="text-align:right">Ações</th></tr></thead>
+<tbody>
+<tr><td>MELI - 1</td><td><span class="t ok">Ativo</span><span class="ch">⌄</span></td><td><span class="plus">+</span></td><td class="r">···</td></tr>
+<tr><td>Acme - Performance</td><td><span class="t ok">Ativo</span><span class="ch">⌄</span></td><td><span class="t in">Aguardando formulário</span><span class="ch">⌄</span></td><td class="r">···</td></tr>
+<tr><td>Loja Centro - Site</td><td><span class="t wa">Pausado</span><span class="ch">⌄</span></td><td><span class="t wa">Aguardando formalização</span></td><td class="r">···</td></tr>
+<tr><td>Holding Centro - CRM</td><td><span class="t ok">Ativo</span></td><td class="mut">—</td><td></td></tr>
+</tbody></table></div></div>
