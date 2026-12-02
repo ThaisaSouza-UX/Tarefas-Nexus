@@ -20,6 +20,7 @@ Espaço de design de produto do NestCRM, o CRM interno da Mamba. Não é o códi
 - `NestCRM-Prototype/nestops-todo.js` (To do List) copia o Calendário do NestOps. Fica fora do escopo atual: mantenha a tarefa avulsa compatível com um espelhamento futuro entre as duas telas.
 - Como o NestOps funciona hoje: `modulo-tarefas/00-estrutura-atual-nestops.md` e `01-investigacao-codigo-nestops.md`.
 - Módulo de Eventos: não tem tela própria no protótipo. Usa a lista genérica `NvEntity` (rota `eventos`) e o detalhe `NvRecord`, com os dados da entidade `eventos` em `nestops-data.js`. Como `REC_META` não tem `eventos`, o detalhe de um evento não tem configuração. Eventos também aparece em Pipelines, no vínculo da tarefa (Tarefas), no agrupamento do To do e nos campos "Último evento", "Categoria evento" e "Ingressos" do lead.
+- Propostas em discussão: `propostas/` (por exemplo, `tarefas-filhas.md`: pedir parte do trabalho cria uma tarefa filha). Não são decisões; o PRD só muda com aprovação.
 - Revisões de usabilidade (Sally, BMad): `_bmad-output/ux-audit-tarefas/` e `_bmad-output/ux-audit-eventos/`. A de Eventos está em rascunho, parada na abertura.
 
 ## Repository
