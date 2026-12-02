@@ -19,6 +19,15 @@ Espaço de design de produto do NestCRM, o CRM interno da Mamba. Não é o códi
 - Módulo de Tarefas: a base é a tela Tarefas (`NvTarefas`, em `NestCRM-Prototype/nestops-screens.js`), com os dados `TASKS`, `PRIO` e `STAGE` em `nestops-app.js`. O escopo atual é só a tarefa avulsa.
 - `NestCRM-Prototype/nestops-todo.js` (To do List) copia o Calendário do NestOps. Fica fora do escopo atual: mantenha a tarefa avulsa compatível com um espelhamento futuro entre as duas telas.
 - Como o NestOps funciona hoje: `modulo-tarefas/00-estrutura-atual-nestops.md` e `01-investigacao-codigo-nestops.md`.
+- Módulo de Eventos: não tem tela própria no protótipo. Usa a lista genérica `NvEntity` (rota `eventos`) e o detalhe `NvRecord`, com os dados da entidade `eventos` em `nestops-data.js`. Como `REC_META` não tem `eventos`, o detalhe de um evento não tem configuração. Eventos também aparece em Pipelines, no vínculo da tarefa (Tarefas), no agrupamento do To do e nos campos "Último evento", "Categoria evento" e "Ingressos" do lead.
+- Revisões de usabilidade (Sally, BMad): `_bmad-output/ux-audit-tarefas/` e `_bmad-output/ux-audit-eventos/`. A de Eventos está em rascunho, parada na abertura.
+
+## Repository
+
+- Remoto: `https://github.com/ThaisaSouza-UX/Tarefas-Nexus.git`, branch `main`. O repositório é **público**.
+- Ficam fora, pelo `.gitignore`: `NestCRM-Prototype/` e `_ds/` (dados reais de clientes e participantes), `modulo-tarefas/` (capturas e textos do NestOps com clientes, leads e contas reais) e `design-system/fonts/` (a licença da Satoshi não permite redistribuir).
+- Nunca faça commit de nomes de clientes, sellers, leads, contas ou participantes reais. Em textos que vão para o repositório, use exemplos fictícios.
+- Autor dos commits, configurado só neste repositório: `ThaisaSouza-UX` com o e-mail `noreply` do GitHub, nunca o e-mail pessoal.
 
 ## Conventions that differ from defaults
 
