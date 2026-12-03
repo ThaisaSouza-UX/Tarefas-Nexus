@@ -1,0 +1,188 @@
+# Proposta: tela de Automações
+
+- **Módulo:** Automações, junto com Tarefas (`v0.10.0`, a confirmar)
+- **Situação:** em discussão. O PRD ainda lista "Automações" fora do escopo inicial (§8); a mudança aguarda aprovação.
+- **Data:** 03/12/2026
+- **Protótipo:** canvas de Tarefas no Claude, na linha "Automações · pacotes por situação e condição" (artboards Automações, Nova automação, Pacotes e Editar pacote). A base veio da tela Automações do protótipo do time (`NvAutomacoes`).
+
+## Resumo
+
+Automações é a tela onde se programa **o que o sistema faz sozinho**. O uso principal é fazer **pacotes de tarefas aparecerem em certas situações e condições**, com cada tarefa já atribuída à função certa de cada projeto. A mesma tela também guarda ações de rotina do sistema: criar as OS que faltam, exportar listas e recomendar inativações.
+
+- **Acesso:** só quem tem a permissão **Gerenciar automações** (`automations:manage`).
+- **Execução:** cada automação roda **em nome de quem a programou**, com as permissões e a leitura dessa pessoa.
+
+## Como uma regra funciona
+
+```
+QUANDO [situação]  →  SE [condições]  →  ENTÃO [ação]  →  ALCANCE [onde vale]
+```
+
+### Quando: situações
+
+| Grupo | Situações |
+|---|---|
+| Data | Data recorrente: diária, todo dia útil, semanal (um ou mais dias da semana), mensal (dia 1 a 28, último dia ou último dia útil) ou anual (dia e mês), "a cada N" dias, semanas, meses ou anos, num horário, com data de início e fim (nunca, numa data ou depois de N vezes) |
+| Ciclo do contrato | Contrato ativado, upgrade, downgrade, mudança de produto, retorno do cliente, contrato pausado |
+| Churn | Churn solicitado, churn efetivado |
+| Onboarding e risco | Conta muda de etapa do onboarding, risco de churn avaliado |
+| Projeto e evento | Projeto criado, projeto muda de status, seller inscrito num evento |
+
+### Se: condições
+
+- **Quatro tipos de condição:**
+  - **Lista:** **igual a** ou **diferente de**. Marca-se um ou mais valores. Com "igual a", basta um valer ("Produto do contrato igual a A ou B"). Com "diferente de", não pode ser nenhum deles ("diferente de A e B").
+  - **Valor em R$:** maior que, maior ou igual a, igual a, menor ou igual a, menor que.
+  - **Funções no projeto:** **contém** ou **não contém** a função X.
+  - **Serviços da conta:** **contém** (algum dos marcados), **contém todos** ou **não contém** (nenhum deles).
+- **Combinação:** entre condições diferentes vale **E**, como nos filtros das telas (PRD §9, "Visualizações salvas"). Não há limite de quantidade.
+- **Sem condição:** a regra vale para todos os casos da situação.
+- **Campos por situação:** os campos mudam conforme a situação.
+
+| Grupo | Campos | Aparece em |
+|---|---|---|
+| Conta do cliente | Serviços da conta, risco de churn (Sem risco, Em risco, Risco revertido), sinal do risco (catálogo do PRD §9), etapa do onboarding | Todas as situações |
+| Contrato | Produto, categoria do produto, tipo de cobrança, forma de pagamento, valor do contrato | Todas as situações |
+| Projeto | Funções no projeto | Todas |
+| Empresa | Regime tributário | Todas |
+| Movimentação do contrato | Produto anterior | Upgrade, downgrade, mudança de produto |
+| Churn | Motivo do churn | Churn solicitado ou efetivado |
+| Projeto | Novo status do projeto | Projeto muda de status |
+| Evento | Evento, categoria do evento | Seller inscrito num evento |
+
+### Então: ações
+
+| Ação | Disponível em |
+|---|---|
+| **Aplicar um pacote** (principal) | Todas as situações |
+| Criar uma tarefa (título, função, prioridade) | Todas as situações |
+| Criar as OS que faltam do mês (atual ou próximo) | Só Data recorrente |
+| Exportar uma lista (lista + visualização salva) | Só Data recorrente |
+| Recomendar inativações | Só Data recorrente |
+
+As ações que geram tarefas criam **tarefas avulsas** com origem "automação". O histórico de cada tarefa registra "A automação … criou a tarefa".
+
+A exportação segue a regra da exportação de planilhas (§9): só traz o que quem programou pode ver, vai para Minhas exportações e não é enviada por e-mail. As recomendações de inativação só recomendam: ninguém é inativado sem uma pessoa confirmar.
+
+### Alcance
+
+- **Data recorrente:** todos os projetos ativos (incluindo os que entrarem depois) ou só os escolhidos.
+- **Situação:** só o projeto em que a situação aconteceu, e só se as condições valerem.
+- **Exportação e inativações:** alcance fixo. A exportação traz o que quem programou pode ver; as recomendações cobrem todos os usuários e vínculos.
+
+Exemplos:
+
+- **Data recorrente, toda segunda:** se o risco de churn **igual a Em risco** E o sinal **igual a Questionou o preço ou Pouco engajamento** E os serviços da conta **contém Gestão de Ads ou Consultoria** → aplicar o pacote "Plano de retenção".
+- **Conta muda de etapa do onboarding:** se a etapa **igual a Kickoff** E os serviços da conta **contém Gestão de marketplace ou Consultoria** → aplicar o pacote "Kickoff do onboarding".
+
+**Repetição para a mesma conta** (em pacotes e tarefas), em três modos:
+
+- **Só uma vez** (padrão): a conta que já recebeu o pacote por aquela automação não recebe de novo, mesmo que continue atendendo às condições.
+- **Repetir:** a conta recebe de novo a cada N dias, semanas ou meses, enquanto continuar atendendo às condições. Em semanas, escolhe-se o dia da semana ("a cada semana, às segundas"); em meses, o dia do mês ou o último dia. A repetição para quando a conta deixa de atender, depois de N vezes ou numa data. Ex.: conta em risco recebe o "Plano de retenção" a cada 2 semanas até sair do risco.
+- **Toda vez:** a cada execução (Data recorrente) ou a cada vez que a situação acontece.
+
+O cartão mostra a repetição e quantas contas já receberam. A prévia avisa quais contas ficam de fora agora por causa da repetição.
+
+**Agenda da Data recorrente:** a gaveta mostra as próximas quatro execuções, para conferir a regra antes de salvar.
+
+## Pacotes
+
+- **Onde ficam:** são modelos de tarefas montados na própria tela, na aba **Pacotes**.
+- **Cada tarefa do pacote:** é uma **tarefa padrão**, escolhida da aba Tarefas padrão (título, descrição, função e prioridade). A tarefa criada pela automação nasce **sem prazo**: o responsável define a data quando for o caso (decisão de 03/12/2026).
+- **Reúso:** um pacote serve para várias automações, e cada um mostra em quantas é usado.
+- **Mudanças:** valem para as próximas vezes; as tarefas já criadas não mudam.
+- **Exclusão:** um pacote em uso não pode ser excluído. Antes, troca-se o pacote nas automações ou excluem-se as automações.
+
+## Formato da tela
+
+```
+Operação / Automações
+Automações                                        [+ Nova automação]
+Pacotes de tarefas que aparecem sozinhos…  só com automations:manage
+──────────────────────────────────────────────────────────────────
+[ Automações 7 ] [ Pacotes 4 ]
+[Todas 7 | Ativas 6 | Pausadas 1]   [Buscar situação, pacote, condição]
+
+┌──────────────────────────────────────────────────────────────┐
+│ (●) [Ciclo do contrato] Quando o contrato é ativado    ▶ ✎ 🗑 │
+│     SE [Produto igual a A ou B] E [Valor ≥ R$ 3.000] E [CS]   │
+│     → Aplicar o pacote “Onboarding de seller”  5 tarefas       │
+│     O projeto do contrato · Em nome de… · Última vez…          │
+└──────────────────────────────────────────────────────────────┘
+```
+
+- **Cabeçalho:** título, descrição, aviso da permissão e o botão principal. O botão vira "Novo pacote" na aba Pacotes.
+- **Aba Automações:**
+  - filtro Todas, Ativas e Pausadas, com contagem;
+  - busca por situação, pacote ou condição.
+- **Cartão da automação:**
+  - botão para ativar ou pausar;
+  - grupo da situação e o gatilho;
+  - condições em chips;
+  - a ação, com link para o pacote;
+  - alcance, dono e última execução;
+  - ações: ▶ ("Executar agora" em Data recorrente, "Simular a situação" nas outras), editar e excluir.
+- **Condições na gaveta:**
+  - **Leitura e edição:** cada condição aparece como uma frase legível ("**Produto do contrato** igual a *A* ou *B*"). Para editar, clica-se nela, e só uma fica aberta por vez.
+  - **Na condição aberta:** campo agrupado por tema, operador em botões segmentados (igual a / diferente de; maior que, maior ou igual a, igual a, menor ou igual a, menor que; contém / não contém), valores em chips marcáveis e o botão "Pronto".
+  - **"Adicionar condição":** abre a lista de campos por grupo, com o tipo de cada campo e a marca "em uso".
+  - **Ligação:** um conector **E** visual liga as condições.
+  - **Vários valores:** "igual a" e "contém" ligam com "ou"; "diferente de" e "contém todos" com "e"; "não contém" com "nem".
+  - **Prévia ao vivo:** "Atendem hoje: 2 de 4 projetos", com os nomes. Em situações, a frase é "Se a situação acontecesse hoje, atenderiam…". Campos que só existem na hora da situação, como o motivo do churn, ficam fora da conta e são avisados.
+  - **Erro ao salvar:** a condição incompleta abre sozinha com o erro.
+- **Gaveta de 560px**, que pode ser expandida até 1040px. Expandida, o resumo vira uma coluna fixa à direita.
+  - **Automação:** passos 1. Quando, 2. Se, 3. Então e 4. Alcance, mais um resumo da regra em frase.
+  - **Pacote:** nome, para que serve e tarefas (cada linha escolhe uma tarefa padrão), com adicionar e tirar tarefa.
+  - **Tarefas padrão (aba nova, 03/12/2026):** lista com busca; cada tarefa padrão tem título, descrição opcional, função e prioridade, e mostra em quantos pacotes e automações é usada. Mudar uma tarefa padrão vale para as próximas tarefas criadas. Não dá para excluir uma tarefa padrão em uso. A ação "Criar uma tarefa" também escolhe uma tarefa padrão.
+  - **Nome da automação (03/12/2026):** campo opcional no topo do formulário. Aparece como título na lista, na busca e na descrição das tarefas criadas ("Criada pela automação “Kick Off de Start e Sprint”"). Sem nome, a lista mostra a situação, como antes.
+- **Aba Pacotes:** cartões com as tarefas de cada pacote, onde ele é usado, editar e excluir.
+- **Estados:**
+  - nenhuma automação ou nenhum pacote;
+  - nada encontrado na busca ou no filtro;
+  - sem permissão;
+  - pacote em uso, que não pode ser excluído;
+  - condição sem valor ou título vazio, que impedem salvar.
+
+## Decisões provisórias
+
+1. **Tarefa sem ninguém com a função:** se ninguém no projeto tem a função escolhida, a tarefa vai para quem programou a automação.
+2. **Excluir não apaga:** excluir uma automação não apaga as tarefas que ela já criou. Para parar só por um tempo, a pessoa pausa.
+3. **Versão:** a tela entra na `v0.10.0`, junto com Tarefas. Por isso nenhuma situação ou ação depende de versão posterior: contratos e churn (`v0.5.0`), pausa (`v0.6.0`), exportação (`v0.8.0`) e recomendações de inativação (Beta) chegam antes.
+
+## Em aberto
+
+1. **Offboarding:** o PRD (§9, "Churn") cria um checklist fixo de offboarding, com três itens, na efetivação do churn, e diz que ele "não é motor de workflow". Um pacote de offboarding disparado pelo churn efetivado faz o mesmo papel. Ele substitui o checklist ou os dois convivem?
+2. **Quem programou perde a permissão ou é inativado:** a automação pausa ou passa para outra pessoa? Sugestão: pausar e avisar quem administra.
+3. **Grupos de condições ligados por OU**, como "(A e B) ou C": só se houver um caso real que precise.
+4. **Listas de valores reais:** motivos de churn, categorias de produto, formas de pagamento e status do projeto. No protótipo, os valores são fictícios.
+5. **Quando a conta volta a atender:** com "Só uma vez", uma conta que sai do risco e volta a ficar em risco deve receber o pacote de novo? Sugestão: sim, quando houver uma nova avaliação Em risco.
+6. **Etapas do onboarding e serviços da conta:** no protótipo, as etapas vêm do pipeline "Onboarding de seller" e os serviços são os produtos dos contratos ativos. Confirmar se "serviço" é isso ou outro cadastro.
+7. **Menu da tela de Tarefas:** incluir o item "Automações".
+8. **Mudanças no PRD:** a §6 (incluir Automações na `v0.10.0`), a §8 (tirar "Automações" de fora do escopo, ou restringir o item) e a §15 (incluir a tela). O texto será proposto para aprovação antes de qualquer edição.
+
+## Tarefas padrão que já existem no NestOps (03/12/2026)
+
+Lidas no Gerenciador de Tarefas, só para consulta. O formulário "Nova Tarefa Personalizada" foi aberto só para ler a lista e fechado em Cancelar, sem salvar.
+
+**Modelos de tarefa (28):**
+- ADS de Display e Mídia Programática, ADS de Marca, ADS de Produto;
+- Aplicação de Conteúdo Enriquecido, Aplicação de Imagem Complementar;
+- Configuração Envio Direto, Configuração Envio Fulfillment, Configuração Envio Rápido;
+- Criação de Conteúdo Enriquecido, Criação de Imagem Complementar;
+- Criação e Configuração Canal de Transmissão, Criação e Configuração de Afiliados, Criação e Configuração do FAQ;
+- Cupom da Loja, Oferta em Combo, Oferta Relâmpago, Promoções, Sugestão de Ofertas, Programa de Fidelidade;
+- Diagnóstico, Plano de Negócio, Revisão de Negócio;
+- Otimização de Descrição, Otimização de Ficha Técnica;
+- Planejamento Envio Fulfillment;
+- Relatório de ADS, Relatório de Performance, Relatório de Preços.
+
+**Pacote padrão:** toda conta recebe ADS de Produto, Promoções e Planejamento Envio Fulfillment, todas com impacto Alto e sem dia, repetidas nas Semanas A a D.
+
+**Campos da tarefa no NestOps:**
+- modelo, tipo de tarefa (escopo, que depende do modelo) e impacto (Indefinido, Baixo, Médio ou Alto);
+- data-chave e descrição de até 255 caracteres;
+- o canal aparece no card (ex.: Mercado Livre).
+
+**Modelo antigo:** a tela mostrou uma tarefa do modelo "Otimização de Anúncio (Ficha Técnica, Descrição, Imagens)", que não está mais na lista. Parece ter sido dividido em Otimização de Ficha Técnica, Otimização de Descrição e Imagem Complementar.
+
+**Diferença para o canvas:** no NestOps, o modelo não tem função. No NestCRM, a tarefa padrão tem função e prioridade. O impacto do NestOps (Baixo, Médio, Alto) se aproxima da prioridade, que no NestCRM vai até Urgente.

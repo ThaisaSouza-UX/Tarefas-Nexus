@@ -1,7 +1,7 @@
 # Proposta: tarefas filhas ao pedir parte do trabalho
 
 - **Módulo:** Tarefas (tarefa avulsa), `v0.10.0`
-- **Situação:** proposta em discussão. Nada aqui está decidido, e nada muda no PRD sem aprovação.
+- **Situação:** descartada em 03/12/2026. Ficou valendo o encaminhamento que troca o responsável, com registros por etapa: veja `encaminhamento-com-registros.md`.
 - **Data:** 02/12/2026
 
 ## Resumo
@@ -35,7 +35,7 @@ Tarefa (pai): "Campanha Black Friday — Cliente Exemplo"   Responsável: assess
 ```
 
 - **O pai é o caso.** Fica com quem pediu e aparece em "Minhas tarefas" dessa pessoa.
-- **Cada filha é um pedido**, com responsável, prazo, situação e Discussão próprios. A regra de um responsável por tarefa continua valendo.
+- **Cada filha é um pedido**, com responsável, prazo, situação e Comentários próprios. A regra de um responsável por tarefa continua valendo.
 - **"Devolver" deixa de existir.** Quando o responsável conclui a filha, o trabalho volta naturalmente para quem pediu, que nunca deixou de ter o pai.
 - **"Minhas solicitações"** passa a ser, na prática, as filhas que eu criei.
 - **Pedidos em paralelo:** várias filhas podem andar ao mesmo tempo.
