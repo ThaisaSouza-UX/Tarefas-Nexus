@@ -3,7 +3,7 @@
 - **Módulo:** Eventos, `v0.10.0` (a confirmar)
 - **Situação:** em discussão. O PRD não descreve a tela de Eventos; a mudança aguarda aprovação.
 - **Data:** 04/12/2026
-- **Protótipo:** canvas de Tarefas no Claude, linha "Eventos · edições, inscrições e presença" (artboards Eventos, visão da diretoria, detalhe do evento, inscrições, presença, novo evento, nova edição, detalhes da edição e ficha do participante).
+- **Protótipo:** canvas de Tarefas no Claude, linha "Eventos · edições, inscrições e presença" (artboards Eventos, visão da diretoria, detalhe do evento, inscrições, presença, novo evento, nova edição, detalhes da edição, ficha do participante e tabela de participantes).
 - **Fonte:** leitura, só em modo leitura, do Painel de Eventos do NestOps em 04/12/2026. Este documento registra só os nomes dos campos; os exemplos são fictícios.
 
 ## Resumo
@@ -98,6 +98,19 @@ São 21 colunas, que o usuário mostra ou esconde, mais Anotações. As linhas t
 | Comercial | Empresa, Faturamento, Serviço, Quando fechou o serviço?, Fez upsell?, Produto que fez Upsell, HealthScore |
 | Responsáveis e convite | Assessor, Closer, Etapa convite (ex.: Convidado) |
 
+## Tabela de participantes
+
+Página da edição (não cabe na gaveta), aberta por "Abrir em tabela" na aba Participantes. "Voltar para a edição" reabre a gaveta. O nome abre a ficha do participante, que volta para a tabela.
+
+- **Colunas configuráveis:** o botão "Colunas" lista as 21 colunas em cinco grupos (Convite e ingresso, Logística, Presença, Pessoa, Comercial). Nome fica sempre, fixo à esquerda junto com a seleção. A escolha é de cada pessoa e fica guardada (no protótipo, no navegador). "Restaurar padrão" volta para Etapa convite, Ingressos, Valor individual, Nº cadeira, Compareceu?, Empresa, Assessor, Closer e HealthScore.
+- **Ordenação:** clicar no título da coluna ordena; clicar de novo inverte.
+- **Busca e filtros:** por pessoa ou empresa; por etapa (Todos, Convidados, Inscritos, Confirmados, Presentes, Faltas, com a contagem); "Só a minha carteira" para o comercial.
+- **Seleção em lote:** antes da edição, Inscrever, Confirmar e Tirar da edição (respeita a capacidade: quem não cabe fica de fora e o aviso diz quantos); no dia ou depois, Marcar presentes e Marcar faltas; sempre, Exportar seleção.
+- **Compareceu?:** a equipe de eventos marca na própria tabela no dia ou depois da edição. Encerrar a presença continua na gaveta da edição.
+- **Quem seleciona:** a equipe de eventos, todos; o comercial, só os sellers da carteira (marcados com uma faixa); a diretoria só lê.
+- **Rodapé:** pessoas, ingressos e a receita de ingressos do que está na tela.
+- **Dados pessoais:** CPF, telefone e e-mail seguem a regra da ficha (decisão 11).
+
 ## Mapeamento NestOps → NestCRM
 
 Situação no canvas em 04/12/2026: **Feito** (já está no canvas), **Parcial** (está, com diferenças), **Falta** (ainda não está) ou **Decidir** (depende de um item de "Em aberto").
@@ -125,7 +138,7 @@ Situação no canvas em 04/12/2026: **Feito** (já está no canvas), **Parcial**
 | Nome, Lead, CPF, Telefone, Email, Função | Ficha do participante, seção Pessoa | Feito; quem vê é provisório (item 5) |
 | Empresa, Faturamento, Serviço, Quando fechou, upsell, HealthScore | Ficha do participante, seção Comercial (só leitura) | Feito |
 | Anotações | Ficha do participante, seção Anotações | Feito |
-| Selecionar colunas, ações em lote | Tabela de participantes com colunas | Falta |
+| Selecionar colunas, ações em lote | Tabela de participantes | Feito |
 | Criar convite, Importar | Ações da aba Participantes | Parcial: botões com aviso; o fluxo não roda |
 | Duplicar | "Duplicar" na gaveta da edição: copia tudo, menos data, participantes, prazos e observações | Feito |
 | Filtros (Lead, Comparecimento, Vai de carro, Upsell, Mês de fechamento, Serviço) | Filtros da tela | Falta: hoje só produto, situação e "minha carteira" |
@@ -141,7 +154,6 @@ Em ordem de prioridade.
 - O que são "Encantos" e "Configurar Tags" no NestOps.
 
 **2. Completar no canvas**
-- Tabela de participantes com colunas escolhidas pelo usuário e ações em lote (marcar presença, mudar etapa).
 - Filtros que faltam e busca por lead ou empresa.
 - Agrupar as edições por ano e mês na visão de lista (se o item 1 mantiver a categoria como agrupamento).
 - Staff ligado ao cadastro de pessoas, se o time quiser notificar quem tem cada função.
