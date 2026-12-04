@@ -25,7 +25,7 @@ QUANDO [situação]  →  SE [condições]  →  ENTÃO [ação]  →  ALCANCE [
 | Data | Data recorrente: diária, todo dia útil, semanal (um ou mais dias da semana), mensal (dia 1 a 28, último dia ou último dia útil) ou anual (dia e mês), "a cada N" dias, semanas, meses ou anos, num horário, com data de início e fim (nunca, numa data ou depois de N vezes) |
 | Ciclo do contrato | Contrato ativado, upgrade, downgrade, mudança de produto, retorno do cliente, contrato pausado |
 | Churn | Churn solicitado, churn efetivado |
-| Onboarding e risco | Conta muda de etapa do onboarding, risco de churn avaliado |
+| Onboarding e risco | Projeto muda de etapa no pipeline X (qualquer pipeline de projetos configurado na tela de Pipelines, ex.: "Onboarding de seller"; decisão de 04/12/2026), risco de churn avaliado |
 | Projeto e evento | Projeto criado, projeto muda de status, seller inscrito num evento |
 
 ### Se: condições
@@ -41,7 +41,7 @@ QUANDO [situação]  →  SE [condições]  →  ENTÃO [ação]  →  ALCANCE [
 
 | Grupo | Campos | Aparece em |
 |---|---|---|
-| Conta do cliente | Serviços da conta, risco de churn (Sem risco, Em risco, Risco revertido), sinal do risco (catálogo do PRD §9), etapa do onboarding | Todas as situações |
+| Conta do cliente | Serviços da conta, risco de churn (Sem risco, Em risco, Risco revertido), sinal do risco (catálogo do PRD §9), etapa do pipeline (as etapas do pipeline de projetos escolhido; decisão de 04/12/2026) | Todas as situações |
 | Contrato | Produto, categoria do produto, tipo de cobrança, forma de pagamento, valor do contrato | Todas as situações |
 | Projeto | Funções no projeto | Todas |
 | Empresa | Regime tributário | Todas |
@@ -76,7 +76,7 @@ Exemplos:
 
 - **Contrato ativado:** se a linha dos serviços da conta **contém Platinum ou Enterprise** → aplicar o pacote "Aceleração" (Otimização de Descrição; Otimização em massa: Curva C e sem vendas; Imagens completas; Estruturação de Minha Página), só uma vez por conta. O gatilho é provisório (04/12/2026).
 - **Data recorrente, toda segunda:** se o risco de churn **igual a Em risco** E o sinal **igual a Questionou o preço ou Pouco engajamento** E os serviços da conta **contém Gestão de Ads ou Consultoria** → aplicar o pacote "Plano de retenção".
-- **Conta muda de etapa do onboarding:** se a etapa **igual a Kickoff** E os serviços da conta **contém Gestão de marketplace ou Consultoria** → aplicar o pacote "Kickoff do onboarding".
+- **Projeto muda de etapa no pipeline "Onboarding de seller":** se a etapa **igual a Kickoff** E os serviços da conta **contém Gestão de marketplace ou Consultoria** → aplicar o pacote "Kickoff do onboarding".
 
 **Repetição para a mesma conta** (em pacotes e tarefas), em três modos:
 
@@ -166,7 +166,7 @@ Cartão da aba Pacotes:
 
   - **A regra em etapas:** um bloco de fundo suave mostra **Quando → Se → Então** em três linhas ligadas por uma linha vertical, na mesma ordem dos passos da gaveta.
     - **Quando:** a tag do grupo da situação e o gatilho ("Ciclo do contrato" · "Quando o contrato é ativado"). A tag do grupo fica aqui, e não no cabeçalho.
-    - **Se:** as condições em chips ligados por "e". Sem condição, aparece "Sem condição: vale para todos os casos".
+    - **Se:** as condições em chips ligados por "e". No máximo duas; as outras viram um "+N" com a lista no texto de apoio, e todas aparecem nos detalhes. Os cartões têm a mesma altura (04/12/2026). Sem condição, aparece "Sem condição: vale para todos os casos".
     - **Então:** a ação, com o link para o pacote e a quantidade de tarefas; em "Criar uma tarefa", a função de quem recebe. Nas ações que criam tarefas, um chip mostra o pipeline ("Pipeline Listing").
   - **Rodapé:** repetição por conta, em nome de quem roda e a última execução. O alcance só aparece em Data recorrente, em que a pessoa o escolhe; nas situações, ele é fixo e fica nos detalhes (04/12/2026).
   - **Pausada:** a regra e o rodapé ficam esmaecidos; o cabeçalho continua legível.
@@ -220,7 +220,7 @@ Cartão da aba Pacotes:
 7. **Menu:** resolvido em 04/12/2026. Tarefas e Automações ficam juntas no grupo Operação do menu lateral, com o mesmo menu nas duas telas. O item Automações só aparece para quem tem `automations:manage` (decisão de 04/12/2026).
 8. **Mudanças no PRD:** a §6 (incluir Automações na `v0.10.0`), a §8 (tirar "Automações" de fora do escopo, ou restringir o item) e a §15 (incluir a tela). Os pipelines de tarefas por setor também não estão no PRD. O texto será proposto para aprovação antes de qualquer edição.
 9. **Quadro de Tarefas com pipelines:** já está no protótipo desde 04/12/2026 (ver `pipelines-de-tarefas.md`). Falta a tela em que os gestores editam os pipelines.
-10. **Colunas e situação:** cada coluna conta como uma situação (A fazer, Em andamento ou Concluída). Usado no protótipo como decisão provisória; ver `pipelines-de-tarefas.md`.
+10. **Colunas e situação:** resolvido em 04/12/2026: os nomes das colunas são as situações; a primeira é a entrada e a última conclui a tarefa (ver `pipelines-de-tarefas.md`).
 11. **Pacote com tarefas de setores diferentes:** um pipeline por automação leva todas as tarefas do pacote ao mesmo setor. No exemplo da Aceleração, as tarefas de Designer entram no pipeline Listing. Como as tarefas não mudam de setor, há três saídas: pacotes de um setor só, dividir o pacote ou permitir um pipeline por tarefa.
 12. **Tarefa pessoal:** em qual pipeline ela entra quando a pessoa a cria? Por exemplo, o pipeline do setor da pessoa, ou um que ela escolhe.
 
