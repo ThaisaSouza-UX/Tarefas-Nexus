@@ -2,7 +2,7 @@
 
 - **Módulo:** Automações, junto com Tarefas (`v0.10.0`, a confirmar)
 - **Situação:** em discussão. O PRD ainda lista "Automações" fora do escopo inicial (§8); a mudança aguarda aprovação.
-- **Data:** 03/12/2026
+- **Data:** 03/12/2026 (cartões revistos e pipelines incluídos em 04/12/2026)
 - **Protótipo:** canvas de Tarefas no Claude, na linha "Automações · pacotes por situação e condição" (artboards Automações, Nova automação, Pacotes e Editar pacote). A base veio da tela Automações do protótipo do time (`NvAutomacoes`).
 
 ## Resumo
@@ -62,6 +62,8 @@ QUANDO [situação]  →  SE [condições]  →  ENTÃO [ação]  →  ALCANCE [
 
 As ações que geram tarefas criam **tarefas avulsas** com origem "automação". O histórico de cada tarefa registra "A automação … criou a tarefa".
 
+**Aplicar no pipeline** (decisão de 04/12/2026): "Aplicar um pacote" e "Criar uma tarefa" pedem o pipeline em que as tarefas entram. O campo é obrigatório, e as tarefas entram na **primeira coluna** do pipeline. Ver "Pipelines de tarefas por setor".
+
 A exportação segue a regra da exportação de planilhas (§9): só traz o que quem programou pode ver, vai para Minhas exportações e não é enviada por e-mail. As recomendações de inativação só recomendam: ninguém é inativado sem uma pessoa confirmar.
 
 ### Alcance
@@ -72,6 +74,7 @@ A exportação segue a regra da exportação de planilhas (§9): só traz o que 
 
 Exemplos:
 
+- **Contrato ativado:** se a linha dos serviços da conta **contém Platinum ou Enterprise** → aplicar o pacote "Aceleração" (Otimização de Descrição; Otimização em massa: Curva C e sem vendas; Imagens completas; Estruturação de Minha Página), só uma vez por conta. O gatilho é provisório (04/12/2026).
 - **Data recorrente, toda segunda:** se o risco de churn **igual a Em risco** E o sinal **igual a Questionou o preço ou Pouco engajamento** E os serviços da conta **contém Gestão de Ads ou Consultoria** → aplicar o pacote "Plano de retenção".
 - **Conta muda de etapa do onboarding:** se a etapa **igual a Kickoff** E os serviços da conta **contém Gestão de marketplace ou Consultoria** → aplicar o pacote "Kickoff do onboarding".
 
@@ -93,6 +96,18 @@ O cartão mostra a repetição e quantas contas já receberam. A prévia avisa q
 - **Mudanças:** valem para as próximas vezes; as tarefas já criadas não mudam.
 - **Exclusão:** um pacote em uso não pode ser excluído. Antes, troca-se o pacote nas automações ou excluem-se as automações.
 
+## Pipelines de tarefas por setor
+
+Decisões de 04/12/2026:
+
+- **Um pipeline por setor:** cada setor tem o seu pipeline (kanban) de tarefas, com colunas próprias. Exemplos fictícios no protótipo: Performance, Listing, Design, Customer Success e Financeiro.
+- **Quem edita:** os pipelines e as colunas são editados pelos **gestores**. A tela de Automações só escolhe um pipeline que já existe.
+- **Tarefa pessoal:** também entra num pipeline criado.
+- **Sem transferência entre setores:** não é recomendado que uma tarefa mude de pipeline depois de criada.
+- **Na automação:** o pipeline é escolhido no **Então**, no campo "Aplicar no pipeline". Ele vale para todas as tarefas que a automação cria. A alternativa de definir o pipeline no cadastro da tarefa padrão, como a função e a prioridade, foi considerada e não escolhida.
+- **Coluna de entrada:** a primeira coluna do pipeline. Escolher outra coluna fica para depois, só se houver um caso real.
+- **No protótipo:** a tarefa criada por "Executar agora" guarda o pipeline. O card mostra o chip "Pipeline …" na linha Então, e o resumo da regra diz "… no pipeline …".
+
 ## Formato da tela
 
 ```
@@ -104,10 +119,32 @@ Pacotes de tarefas que aparecem sozinhos…  só com automations:manage
 [Todas 7 | Ativas 6 | Pausadas 1]   [Buscar situação, pacote, condição]
 
 ┌──────────────────────────────────────────────────────────────┐
-│ (●) [Ciclo do contrato] Quando o contrato é ativado    ▶ ✎ 🗑 │
-│     SE [Produto igual a A ou B] E [Valor ≥ R$ 3.000] E [CS]   │
-│     → Aplicar o pacote “Onboarding de seller”  5 tarefas       │
-│     O projeto do contrato · Em nome de… · Última vez…          │
+│ (●) Onboarding de seller  [Pausada]                   ▶ ✎ 🗑 │
+│  ┌────────────────────────────────────────────────────────┐  │
+│  │ ⚡ QUANDO  [Ciclo do contrato] Quando o contrato é ativado │  │
+│  │ │                                                        │  │
+│  │ ⏷ SE      [Produto igual a A ou B] e [Valor ≥ R$ 3.000]  │  │
+│  │ │                                                        │  │
+│  │ ⬡ ENTÃO   Aplicar o pacote “Onboarding de seller”  5 tarefas │
+│  │           [Pipeline Customer Success]                   │  │
+│  └────────────────────────────────────────────────────────┘  │
+│  O projeto do contrato · Só uma vez · Em nome de… · Última vez… │
+└──────────────────────────────────────────────────────────────┘
+```
+
+Cartão da aba Pacotes:
+
+```
+┌──────────────────────────────────────────────────────────────┐
+│ [⬡] Aceleração                                    [4 tarefas] │
+│     Para contas com serviço Platinum ou Enterprise.          │
+│ ┌────────────────────────────────────────────────────────┐   │
+│ │ ① Otimização de Descrição                      [Alta]  │   │
+│ │ ② Otimização em massa: Curva C e sem vendas    [Alta]  │   │
+│ │ ③ Imagens completas                            [Média] │   │
+│ │ ④ Estruturação de Minha Página                 [Média] │   │
+│ └────────────────────────────────────────────────────────┘   │
+│ ⚡ Usado em 1 automação: [● Aceleração para Platinum…]  ✎ 🗑  │
 └──────────────────────────────────────────────────────────────┘
 ```
 
@@ -115,13 +152,25 @@ Pacotes de tarefas que aparecem sozinhos…  só com automations:manage
 - **Aba Automações:**
   - filtro Todas, Ativas e Pausadas, com contagem;
   - busca por situação, pacote ou condição.
-- **Cartão da automação:**
-  - botão para ativar ou pausar;
-  - grupo da situação e o gatilho;
-  - condições em chips;
-  - a ação, com link para o pacote;
-  - alcance, dono e última execução;
-  - ações: ▶ ("Executar agora" em Data recorrente, "Simular a situação" nas outras), editar e excluir.
+- **Cartão da automação** (revisto em 04/12/2026):
+  - **Cabeçalho:** botão para ativar ou pausar, o título, a tag "Pausada" quando for o caso e as ações: ▶ ("Executar agora" em Data recorrente, "Simular a situação" nas outras), editar e excluir.
+  - **Título:** o nome da automação. Sem nome, o título mostra só o que a ação produz, e o verbo fica na linha Então:
+
+    | Ação | Título sem nome |
+    |---|---|
+    | Aplicar um pacote | o nome do pacote ("Onboarding de seller") |
+    | Criar uma tarefa | o título da tarefa padrão ("Reunião de kickoff") |
+    | Criar as OS que faltam | "OS do mês atual" ou "OS do próximo mês" |
+    | Exportar uma lista | "Exportação de “nome da lista”" |
+    | Recomendar inativações | "Recomendações de inativação" |
+
+  - **A regra em etapas:** um bloco de fundo suave mostra **Quando → Se → Então** em três linhas ligadas por uma linha vertical, na mesma ordem dos passos da gaveta.
+    - **Quando:** a tag do grupo da situação e o gatilho ("Ciclo do contrato" · "Quando o contrato é ativado"). A tag do grupo fica aqui, e não no cabeçalho.
+    - **Se:** as condições em chips ligados por "e". Sem condição, aparece "Sem condição: vale para todos os casos".
+    - **Então:** a ação, com o link para o pacote e a quantidade de tarefas; em "Criar uma tarefa", a função de quem recebe. Nas ações que criam tarefas, um chip mostra o pipeline ("Pipeline Listing").
+  - **Rodapé:** alcance, repetição por conta, em nome de quem roda e a última execução.
+  - **Pausada:** a regra e o rodapé ficam esmaecidos; o cabeçalho continua legível.
+  - **Por que o Quando vem primeiro** (análise de UX e de negócio, 04/12/2026): é a ordem em que a regra acontece e em que se lê ("Quando…, se…, então…"), é a ordem dos passos da gaveta e das ferramentas de automação conhecidas, e a situação define quais condições e ações existem. Quem pensa a partir do pacote, como no NestOps, tem a aba Pacotes, que mostra onde cada pacote é usado.
 - **Condições na gaveta:**
   - **Leitura e edição:** cada condição aparece como uma frase legível ("**Produto do contrato** igual a *A* ou *B*"). Para editar, clica-se nela, e só uma fica aberta por vez.
   - **Na condição aberta:** campo agrupado por tema, operador em botões segmentados (igual a / diferente de; maior que, maior ou igual a, igual a, menor ou igual a, menor que; contém / não contém), valores em chips marcáveis e o botão "Pronto".
@@ -131,17 +180,21 @@ Pacotes de tarefas que aparecem sozinhos…  só com automations:manage
   - **Prévia ao vivo:** "Atendem hoje: 2 de 4 projetos", com os nomes. Em situações, a frase é "Se a situação acontecesse hoje, atenderiam…". Campos que só existem na hora da situação, como o motivo do churn, ficam fora da conta e são avisados.
   - **Erro ao salvar:** a condição incompleta abre sozinha com o erro.
 - **Gaveta de 560px**, que pode ser expandida até 1040px. Expandida, o resumo vira uma coluna fixa à direita.
-  - **Automação:** passos 1. Quando, 2. Se, 3. Então e 4. Alcance, mais um resumo da regra em frase.
-  - **Pacote:** nome, para que serve e tarefas (cada linha escolhe uma tarefa padrão), com adicionar e tirar tarefa.
+  - **Automação:** passos 1. Quando, 2. Se, 3. Então e 4. Alcance, mais um resumo da regra em frase. No passo Então, as ações que criam tarefas têm o campo obrigatório **Aplicar no pipeline**, com a ajuda "As tarefas entram na primeira coluna do pipeline e não mudam de setor depois. Os pipelines e as colunas são editados pelos gestores."
+  - **Pacote:** nome, para que serve e tarefas, com adicionar e tirar tarefa. Cada linha tem só o campo da tarefa padrão: a função e a prioridade vêm do cadastro dela, na aba Tarefas padrão (decisão de 04/12/2026).
   - **Tarefas padrão (aba nova, 03/12/2026):** lista com busca; cada tarefa padrão tem título, descrição opcional, função e prioridade, e mostra em quantos pacotes e automações é usada. Mudar uma tarefa padrão vale para as próximas tarefas criadas. Não dá para excluir uma tarefa padrão em uso. A ação "Criar uma tarefa" também escolhe uma tarefa padrão.
-  - **Nome da automação (03/12/2026):** campo opcional no topo do formulário. Aparece como título na lista, na busca e na descrição das tarefas criadas ("Criada pela automação “Kick Off de Start e Sprint”"). Sem nome, a lista mostra a situação, como antes.
-- **Aba Pacotes:** cartões com as tarefas de cada pacote, onde ele é usado, editar e excluir.
+  - **Nome da automação (03/12/2026):** campo opcional no topo do formulário. Aparece como título na lista, na busca e na descrição das tarefas criadas ("Criada pela automação “Kick Off de Start e Sprint”"). Sem nome, o cartão mostra o que a ação produz (ver "Cartão da automação").
+- **Aba Pacotes** (cartões revistos em 04/12/2026):
+  - **Cabeçalho:** ícone do pacote num quadrado lilás, nome, descrição e a quantidade de tarefas.
+  - **Tarefas em etapas:** numeradas e ligadas por uma linha vertical; cada uma mostra o título e a prioridade (Alta e Urgente em destaque). A função não aparece no pacote: ela é definida no cadastro da tarefa padrão (decisão de 04/12/2026).
+  - **Onde é usado:** "Usado em N automações", com até duas pelo nome (ponto verde se ativa, cinza se pausada) e "+N" para as demais; sem uso, "Ainda não é usado em nenhuma automação".
+  - **Ações:** editar e excluir.
 - **Estados:**
   - nenhuma automação ou nenhum pacote;
   - nada encontrado na busca ou no filtro;
   - sem permissão;
   - pacote em uso, que não pode ser excluído;
-  - condição sem valor ou título vazio, que impedem salvar.
+  - condição sem valor, título vazio ou pipeline não escolhido, que impedem salvar.
 
 ## Decisões provisórias
 
@@ -158,7 +211,11 @@ Pacotes de tarefas que aparecem sozinhos…  só com automations:manage
 5. **Quando a conta volta a atender:** com "Só uma vez", uma conta que sai do risco e volta a ficar em risco deve receber o pacote de novo? Sugestão: sim, quando houver uma nova avaliação Em risco.
 6. **Etapas do onboarding e serviços da conta:** no protótipo, as etapas vêm do pipeline "Onboarding de seller" e os serviços são os produtos dos contratos ativos. Confirmar se "serviço" é isso ou outro cadastro.
 7. **Menu da tela de Tarefas:** incluir o item "Automações".
-8. **Mudanças no PRD:** a §6 (incluir Automações na `v0.10.0`), a §8 (tirar "Automações" de fora do escopo, ou restringir o item) e a §15 (incluir a tela). O texto será proposto para aprovação antes de qualquer edição.
+8. **Mudanças no PRD:** a §6 (incluir Automações na `v0.10.0`), a §8 (tirar "Automações" de fora do escopo, ou restringir o item) e a §15 (incluir a tela). Os pipelines de tarefas por setor também não estão no PRD. O texto será proposto para aprovação antes de qualquer edição.
+9. **Quadro de Tarefas com pipelines:** a tela de Tarefas ainda mostra só o Quadro por situação. Faltam o seletor de pipeline, as colunas de cada setor e a tela em que os gestores editam os pipelines.
+10. **Colunas e situação:** sugestão de mapear cada coluna para uma situação (A fazer, Em andamento ou Concluída), para a Lista, o Resumo, os prazos e o To do continuarem funcionando. A decisão ainda não foi tomada.
+11. **Pacote com tarefas de setores diferentes:** um pipeline por automação leva todas as tarefas do pacote ao mesmo setor. No exemplo da Aceleração, as tarefas de Designer entram no pipeline Listing. Como as tarefas não mudam de setor, há três saídas: pacotes de um setor só, dividir o pacote ou permitir um pipeline por tarefa.
+12. **Tarefa pessoal:** em qual pipeline ela entra quando a pessoa a cria? Por exemplo, o pipeline do setor da pessoa, ou um que ela escolhe.
 
 ## Tarefas padrão que já existem no NestOps (03/12/2026)
 
