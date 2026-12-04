@@ -98,7 +98,7 @@ O cartão mostra a repetição e quantas contas já receberam. A prévia avisa q
 
 ## Pipelines de tarefas por setor
 
-Decisões de 04/12/2026:
+A proposta completa dos pipelines, incluindo o Quadro de Tarefas, está em `pipelines-de-tarefas.md`. Decisões de 04/12/2026 que tocam as Automações:
 
 - **Um pipeline por setor:** cada setor tem o seu pipeline (kanban) de tarefas, com colunas próprias. Exemplos fictícios no protótipo: Performance, Listing, Design, Customer Success e Financeiro.
 - **Quem edita:** os pipelines e as colunas são editados pelos **gestores**. A tela de Automações só escolhe um pipeline que já existe.
@@ -128,7 +128,7 @@ Pacotes de tarefas que aparecem sozinhos…  só com automations:manage
 │  │ ⬡ ENTÃO   Aplicar o pacote “Onboarding de seller”  5 tarefas │
 │  │           [Pipeline Customer Success]                   │  │
 │  └────────────────────────────────────────────────────────┘  │
-│  O projeto do contrato · Só uma vez · Em nome de… · Última vez… │
+│  Só uma vez · Em nome de… · Última vez…                        │
 └──────────────────────────────────────────────────────────────┘
 ```
 
@@ -168,8 +168,15 @@ Cartão da aba Pacotes:
     - **Quando:** a tag do grupo da situação e o gatilho ("Ciclo do contrato" · "Quando o contrato é ativado"). A tag do grupo fica aqui, e não no cabeçalho.
     - **Se:** as condições em chips ligados por "e". Sem condição, aparece "Sem condição: vale para todos os casos".
     - **Então:** a ação, com o link para o pacote e a quantidade de tarefas; em "Criar uma tarefa", a função de quem recebe. Nas ações que criam tarefas, um chip mostra o pipeline ("Pipeline Listing").
-  - **Rodapé:** alcance, repetição por conta, em nome de quem roda e a última execução.
+  - **Rodapé:** repetição por conta, em nome de quem roda e a última execução. O alcance só aparece em Data recorrente, em que a pessoa o escolhe; nas situações, ele é fixo e fica nos detalhes (04/12/2026).
   - **Pausada:** a regra e o rodapé ficam esmaecidos; o cabeçalho continua legível.
+  - **Clicar no cartão** (04/12/2026) abre a gaveta de **detalhes da automação**, só de leitura. Os botões do cartão (ativar, executar, editar, excluir e o link do pacote) continuam fazendo a ação deles, sem abrir o detalhe.
+- **Detalhes da automação** (gaveta de 560px, 04/12/2026):
+  - **Topo:** o título do cartão, o botão para ativar ou pausar, o estado e em nome de quem roda.
+  - **Regra:** Quando, Se, Então (com o pipeline) e **Alcance**, nas mesmas etapas do cartão.
+  - **Tarefas:** as tarefas do pacote, ou a tarefa padrão, com função e prioridade; diz em qual pipeline entram e que nascem sem prazo; link "Abrir o pacote".
+  - **Execução:** última execução (com quantas tarefas criou), repetição por conta, quantas contas já receberam e, em Data recorrente, as próximas quatro execuções (nenhuma se estiver pausada).
+  - **Rodapé:** Excluir, "Executar agora" (ou "Simular a situação agora") e **Editar**, que abre o formulário.
   - **Por que o Quando vem primeiro** (análise de UX e de negócio, 04/12/2026): é a ordem em que a regra acontece e em que se lê ("Quando…, se…, então…"), é a ordem dos passos da gaveta e das ferramentas de automação conhecidas, e a situação define quais condições e ações existem. Quem pensa a partir do pacote, como no NestOps, tem a aba Pacotes, que mostra onde cada pacote é usado.
 - **Condições na gaveta:**
   - **Leitura e edição:** cada condição aparece como uma frase legível ("**Produto do contrato** igual a *A* ou *B*"). Para editar, clica-se nela, e só uma fica aberta por vez.
@@ -210,10 +217,10 @@ Cartão da aba Pacotes:
 4. **Listas de valores reais:** motivos de churn, categorias de produto, formas de pagamento e status do projeto. No protótipo, os valores são fictícios.
 5. **Quando a conta volta a atender:** com "Só uma vez", uma conta que sai do risco e volta a ficar em risco deve receber o pacote de novo? Sugestão: sim, quando houver uma nova avaliação Em risco.
 6. **Etapas do onboarding e serviços da conta:** no protótipo, as etapas vêm do pipeline "Onboarding de seller" e os serviços são os produtos dos contratos ativos. Confirmar se "serviço" é isso ou outro cadastro.
-7. **Menu da tela de Tarefas:** incluir o item "Automações".
+7. **Menu:** resolvido em 04/12/2026. Tarefas e Automações ficam juntas no grupo Operação do menu lateral, com o mesmo menu nas duas telas. O item Automações só aparece para quem tem `automations:manage` (decisão de 04/12/2026).
 8. **Mudanças no PRD:** a §6 (incluir Automações na `v0.10.0`), a §8 (tirar "Automações" de fora do escopo, ou restringir o item) e a §15 (incluir a tela). Os pipelines de tarefas por setor também não estão no PRD. O texto será proposto para aprovação antes de qualquer edição.
-9. **Quadro de Tarefas com pipelines:** a tela de Tarefas ainda mostra só o Quadro por situação. Faltam o seletor de pipeline, as colunas de cada setor e a tela em que os gestores editam os pipelines.
-10. **Colunas e situação:** sugestão de mapear cada coluna para uma situação (A fazer, Em andamento ou Concluída), para a Lista, o Resumo, os prazos e o To do continuarem funcionando. A decisão ainda não foi tomada.
+9. **Quadro de Tarefas com pipelines:** já está no protótipo desde 04/12/2026 (ver `pipelines-de-tarefas.md`). Falta a tela em que os gestores editam os pipelines.
+10. **Colunas e situação:** cada coluna conta como uma situação (A fazer, Em andamento ou Concluída). Usado no protótipo como decisão provisória; ver `pipelines-de-tarefas.md`.
 11. **Pacote com tarefas de setores diferentes:** um pipeline por automação leva todas as tarefas do pacote ao mesmo setor. No exemplo da Aceleração, as tarefas de Designer entram no pipeline Listing. Como as tarefas não mudam de setor, há três saídas: pacotes de um setor só, dividir o pacote ou permitir um pipeline por tarefa.
 12. **Tarefa pessoal:** em qual pipeline ela entra quando a pessoa a cria? Por exemplo, o pipeline do setor da pessoa, ou um que ela escolhe.
 
