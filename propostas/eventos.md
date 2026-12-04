@@ -3,7 +3,7 @@
 - **Módulo:** Eventos, `v0.10.0` (a confirmar)
 - **Situação:** em discussão. O PRD não descreve a tela de Eventos; a mudança aguarda aprovação.
 - **Data:** 04/12/2026
-- **Protótipo:** canvas de Tarefas no Claude, linha "Eventos · edições, inscrições e presença" (artboards Eventos, visão da diretoria, detalhe do evento, inscrições, presença, novo evento, nova edição e detalhes da edição).
+- **Protótipo:** canvas de Tarefas no Claude, linha "Eventos · edições, inscrições e presença" (artboards Eventos, visão da diretoria, detalhe do evento, inscrições, presença, novo evento, nova edição, detalhes da edição e ficha do participante).
 - **Fonte:** leitura, só em modo leitura, do Painel de Eventos do NestOps em 04/12/2026. Este documento registra só os nomes dos campos; os exemplos são fictícios.
 
 ## Resumo
@@ -26,12 +26,36 @@ Decididas em 04/12/2026:
 
 5. **Edição com os campos do NestOps:** a gaveta da edição tem as abas Detalhes, Participantes, Observações e Anexos. Detalhes tem as seções Informações do evento, Ingressos e presença, Recursos, Staff e Prazos. O formulário da edição tem os mesmos campos.
 
+6. **Ficha do participante:** abre pelo nome da pessoa na aba Participantes, numa gaveta com link de volta para a edição (ver "Ficha do participante").
+
 Provisórias, usadas no protótipo:
 
-6. **Categoria = produto:** Academy, Master, Onboarding, Partida Acelerada e Virada.
-7. **Capacidade em ingressos:** um participante pode ter de 1 a 3 ingressos; a ocupação conta ingressos, não pessoas.
-8. **Presença pendente:** uma edição que já passou e ainda tem participantes sem marca aparece como "Presença pendente". O NestOps não tem esse estado.
-9. **Cancelar edição** pede o motivo. **Excluir evento** só é possível quando ele não tem edições.
+7. **Categoria = produto:** Academy, Master, Onboarding, Partida Acelerada e Virada.
+8. **Capacidade em ingressos:** um participante pode ter de 1 a 3 ingressos; a ocupação conta ingressos, não pessoas.
+9. **Presença pendente:** uma edição que já passou e ainda tem participantes sem marca aparece como "Presença pendente". O NestOps não tem esse estado.
+10. **Cancelar edição** pede o motivo. **Excluir evento** só é possível quando ele não tem edições.
+11. **Quem vê os dados pessoais:** CPF, telefone e e-mail aparecem para a equipe de eventos e para o assessor e o closer da pessoa. Para os outros, aparecem mascarados (ex.: "***.***.***-03").
+12. **Quem edita a ficha:** a equipe de eventos, sempre (menos em edição cancelada). O comercial edita os sellers da própria carteira até o dia da edição; depois, só vê. A diretoria só vê.
+
+## Ficha do participante
+
+Gaveta de 560px, aberta pelo nome da pessoa. No topo: link de volta para a edição, nome, função, empresa e a etapa do convite.
+
+| Seção | Campos | Quem edita |
+|---|---|---|
+| Pessoa | Nome, Lead, CPF, Telefone, E-mail, Função | Ninguém aqui: vêm do contato no CRM |
+| Convite e ingresso | Etapa do convite; Ingressos (1 a 3); Valor individual; Nº da cadeira e "Vai de carro?" (só em edição presencial ou híbrida) | Equipe de eventos e comercial (ver decisão 12) |
+| Comercial | Empresa, Faturamento, Serviço, Quando fechou o serviço, Fez upsell?, Produto do upsell, Assessor, Closer e o HealthScore no título | Ninguém aqui: vêm da conta do seller |
+| Anotações | Texto livre desta pessoa nesta edição (ex.: restrição alimentar, acompanhante) | Equipe de eventos e comercial |
+| Outras edições | As outras edições em que a pessoa está, com a etapa; cada uma abre a ficha naquela edição | — |
+
+Regras:
+- **Etapa do convite:** antes da edição, Convidado, Inscrito ou Confirmado. A partir do dia da edição, a equipe de eventos marca Presente ou Faltou.
+- **Ingressos:** não passa da capacidade. Os números que não cabem ficam desabilitados.
+- **Valor individual:** vazio usa ingressos × valor do ingresso. Muda só em caso de desconto ou cortesia.
+- **Nº da cadeira:** não pode repetir na mesma edição nem passar da capacidade.
+- **Salvar** só fica ativo quando algo muda; "Descartar" volta ao que estava. "Tirar da edição" só aparece antes do dia da edição.
+
 
 ## Como é o Painel de Eventos do NestOps
 
@@ -93,10 +117,11 @@ Situação no canvas em 04/12/2026: **Feito** (já está no canvas), **Parcial**
 | Compareceu? | Presente / Faltou por participante, encerrar presença | Feito |
 | Etapa convite | Situação do participante (convidado, inscrito, confirmado, presente, faltou) | Feito |
 | Assessor, Closer | Participante: assessor e closer | Feito |
-| Valor individual do Ingresso, Nº Cadeira, Vai de carro? | Linha do participante: ingressos, valor, cadeira e "vai de carro" | Parcial: só leitura; sem editar por participante |
+| Valor individual do Ingresso, Nº Cadeira, Vai de carro? | Linha do participante e ficha do participante | Feito |
 | Encantos | — | Falta: confirmar o que é |
-| Nome, Lead, CPF, Telefone, Email, Função | Ficha do participante | Falta; decidir quem vê (item 5) |
-| Empresa, Faturamento, Serviço, Quando fechou, upsell, HealthScore | Vêm do cadastro da conta, só leitura | Parcial: só a empresa |
+| Nome, Lead, CPF, Telefone, Email, Função | Ficha do participante, seção Pessoa | Feito; quem vê é provisório (item 5) |
+| Empresa, Faturamento, Serviço, Quando fechou, upsell, HealthScore | Ficha do participante, seção Comercial (só leitura) | Feito |
+| Anotações | Ficha do participante, seção Anotações | Feito |
 | Selecionar colunas, ações em lote | Tabela de participantes com colunas | Falta |
 | Criar convite, Importar | Ações da aba Participantes | Parcial: botões com aviso; o fluxo não roda |
 | Duplicar | "Duplicar" na gaveta da edição: copia tudo, menos data, participantes, prazos e observações | Feito |
@@ -113,7 +138,6 @@ Em ordem de prioridade.
 - O que são "Encantos" e "Configurar Tags" no NestOps.
 
 **2. Completar no canvas**
-- Ficha do participante (abre pela linha): nome, lead, contato, função, ingressos, valor, cadeira, "vai de carro" e etapa, editáveis pela equipe de eventos; dados comerciais só leitura.
 - Tabela de participantes com colunas escolhidas pelo usuário e ações em lote (marcar presença, mudar etapa).
 - Filtros que faltam e busca por lead ou empresa.
 - Agrupar as edições por ano e mês na visão de lista (se o item 1 mantiver a categoria como agrupamento).
