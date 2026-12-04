@@ -3,7 +3,7 @@
 - **Módulo:** Eventos, `v0.10.0` (a confirmar)
 - **Situação:** em discussão. O PRD não descreve a tela de Eventos; a mudança aguarda aprovação.
 - **Data:** 04/12/2026
-- **Protótipo:** canvas de Tarefas no Claude, linha "Eventos · edições, inscrições e presença" (artboards Eventos, visão da diretoria, detalhe do evento, inscrições, presença, novo evento e nova edição).
+- **Protótipo:** canvas de Tarefas no Claude, linha "Eventos · edições, inscrições e presença" (artboards Eventos, visão da diretoria, detalhe do evento, inscrições, presença, novo evento, nova edição e detalhes da edição).
 - **Fonte:** leitura, só em modo leitura, do Painel de Eventos do NestOps em 04/12/2026. Este documento registra só os nomes dos campos; os exemplos são fictícios.
 
 ## Resumo
@@ -24,12 +24,14 @@ Decididas em 04/12/2026:
    - **diretoria:** só leitura.
 4. **Fluxo completo na primeira entrega:** lista, detalhe em gaveta, criar evento, criar edição, inscrições e presença.
 
+5. **Edição com os campos do NestOps:** a gaveta da edição tem as abas Detalhes, Participantes, Observações e Anexos. Detalhes tem as seções Informações do evento, Ingressos e presença, Recursos, Staff e Prazos. O formulário da edição tem os mesmos campos.
+
 Provisórias, usadas no protótipo:
 
-5. **Categoria = produto:** Academy, Master, Onboarding, Partida Acelerada e Virada.
-6. **Capacidade em ingressos:** um participante pode ter de 1 a 3 ingressos; a ocupação conta ingressos, não pessoas.
-7. **Presença pendente:** uma edição que já passou e ainda tem participantes sem marca aparece como "Presença pendente". O NestOps não tem esse estado.
-8. **Cancelar edição** pede o motivo. **Excluir evento** só é possível quando ele não tem edições.
+6. **Categoria = produto:** Academy, Master, Onboarding, Partida Acelerada e Virada.
+7. **Capacidade em ingressos:** um participante pode ter de 1 a 3 ingressos; a ocupação conta ingressos, não pessoas.
+8. **Presença pendente:** uma edição que já passou e ainda tem participantes sem marca aparece como "Presença pendente". O NestOps não tem esse estado.
+9. **Cancelar edição** pede o motivo. **Excluir evento** só é possível quando ele não tem edições.
 
 ## Como é o Painel de Eventos do NestOps
 
@@ -71,23 +73,56 @@ São 21 colunas, que o usuário mostra ou esconde, mais Anotações. As linhas t
 
 ## Mapeamento NestOps → NestCRM
 
+Situação no canvas em 04/12/2026: **Feito** (já está no canvas), **Parcial** (está, com diferenças), **Falta** (ainda não está) ou **Decidir** (depende de um item de "Em aberto").
+
 | NestOps | NestCRM | Situação |
 |---|---|---|
-| Evento ("Nome \| dd/mm/aaaa") | Edição do evento | Proposto |
-| Categoria | Produto do evento (e, de forma aproximada, o próprio evento) | Proposto |
-| Data do Evento, Início, Término, Local | Edição: data, início, término, local | No canvas: data e local; início e término faltam |
-| Capacidade (ingressos), Valor do ingresso | Edição: capacidade em ingressos; valor do ingresso | Capacidade no canvas; valor falta |
-| Convidados, ocupadas, confirmados, compareceram | Edição: convidados, inscritos, presentes, faltas | No canvas com outros nomes; alinhar os termos |
-| Conteúdo, Marketplace, Público-alvo, Produtos, Objetivo, Proposta, Temática | Edição: seção Informações | Falta no canvas |
-| Recursos, Staff, Prazos | Edição: seções próprias na gaveta | Falta no canvas |
-| Observações, Anexos | Abas da gaveta da edição | Falta no canvas |
-| Compareceu? | Presente / Faltou por participante | No canvas |
-| Etapa convite | Situação do participante (convidado, inscrito, confirmado, presente, faltou) | No canvas |
-| Assessor, Closer | Participante: assessor e closer | No canvas |
-| Valor individual do Ingresso, Nº Cadeira, Vai de carro?, Encantos | Participante: ingresso e logística | Falta no canvas |
-| Empresa, Faturamento, Serviço, upsell, HealthScore | Vêm do cadastro da conta, não da edição | Proposto: só leitura na tabela |
-| Criar convite, Importar | Ações da edição | Falta no canvas |
-| Duplicar | "Nova edição" a partir de outra edição | Proposto |
+| Evento ("Nome \| dd/mm/aaaa") | Edição do evento | Feito |
+| Categoria | Produto do evento (e, de forma aproximada, o próprio evento) | Decidir (item 1) |
+| Agrupamento Categoria > Ano > Mês | Cards por evento, com as edições dentro | Parcial: sem agrupar por ano e mês |
+| Data do Evento, Início, Término, Local | Edição: data, início, término, formato, local ou link | Feito |
+| Capacidade (ingressos), Valor do ingresso | Edição: capacidade em ingressos, valor do ingresso e receita de ingressos | Feito |
+| Presença atual | "X presentes de Y convidados" na seção Ingressos e presença | Feito |
+| Convidados, ocupadas, confirmados, compareceram | Ingressos, pessoas, presentes, faltas | Decidir (item 3) |
+| Conteúdo, Marketplace, Público-alvo, Produtos, Objetivo, Proposta, Temática | Seção Informações do evento (aba Detalhes e formulário) | Feito |
+| Recursos | Seção Recursos: valet e comercial (Sim/Não) e cinco campos de texto | Feito |
+| Staff | Seção Staff: 12 funções, com texto livre | Parcial: texto livre, sem escolher pessoas do cadastro |
+| Prazos | Seção Prazos: data de cada entrega e marca Feito, No prazo, Hoje ou Atrasado | Feito; decidir se vira tarefa (item 2) |
+| Observações | Aba Observações: texto de até 5.000 caracteres, com autor e data | Feito |
+| Anexos | Aba Anexos: tipo e link | Feito |
+| Compareceu? | Presente / Faltou por participante, encerrar presença | Feito |
+| Etapa convite | Situação do participante (convidado, inscrito, confirmado, presente, faltou) | Feito |
+| Assessor, Closer | Participante: assessor e closer | Feito |
+| Valor individual do Ingresso, Nº Cadeira, Vai de carro? | Linha do participante: ingressos, valor, cadeira e "vai de carro" | Parcial: só leitura; sem editar por participante |
+| Encantos | — | Falta: confirmar o que é |
+| Nome, Lead, CPF, Telefone, Email, Função | Ficha do participante | Falta; decidir quem vê (item 5) |
+| Empresa, Faturamento, Serviço, Quando fechou, upsell, HealthScore | Vêm do cadastro da conta, só leitura | Parcial: só a empresa |
+| Selecionar colunas, ações em lote | Tabela de participantes com colunas | Falta |
+| Criar convite, Importar | Ações da aba Participantes | Parcial: botões com aviso; o fluxo não roda |
+| Duplicar | "Duplicar" na gaveta da edição: copia tudo, menos data, participantes, prazos e observações | Feito |
+| Filtros (Lead, Comparecimento, Vai de carro, Upsell, Mês de fechamento, Serviço) | Filtros da tela | Falta: hoje só produto, situação e "minha carteira" |
+| Busca por lead ou empresa | Busca da tela | Falta: hoje só nome do evento e local |
+| Configurar Tags | — | Falta: confirmar para que servem |
+
+## O que fazer
+
+Em ordem de prioridade.
+
+**1. Decidir (com o time de eventos e a diretoria)**
+- Itens 1 a 6 de "Em aberto": evento × categoria, prazos como tarefas, nomes dos números, dados pessoais, migração.
+- O que são "Encantos" e "Configurar Tags" no NestOps.
+
+**2. Completar no canvas**
+- Ficha do participante (abre pela linha): nome, lead, contato, função, ingressos, valor, cadeira, "vai de carro" e etapa, editáveis pela equipe de eventos; dados comerciais só leitura.
+- Tabela de participantes com colunas escolhidas pelo usuário e ações em lote (marcar presença, mudar etapa).
+- Filtros que faltam e busca por lead ou empresa.
+- Agrupar as edições por ano e mês na visão de lista (se o item 1 mantiver a categoria como agrupamento).
+- Staff ligado ao cadastro de pessoas, se o time quiser notificar quem tem cada função.
+- Fluxos de Criar convite (link e mensagem) e Importar (planilha, conferência e erros).
+
+**3. Documentar**
+- Propor o texto do PRD (§6, `v0.10.0`, e o modelo de dados de evento, edição e participante) para aprovação.
+- Plano de migração do NestOps: cada evento vira uma edição; a categoria e o nome sem a data definem o evento.
 
 ## Em aberto
 
