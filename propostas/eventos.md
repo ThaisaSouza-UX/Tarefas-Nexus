@@ -8,7 +8,7 @@
 
 ## Resumo
 
-No NestCRM, um **evento** é o formato que se repete (ex.: "Imersão Academy") e cada **edição** é uma ocorrência com data, local, capacidade e participantes. Eventos e edições ficam na **mesma tela, em cards**: cada card é um evento com as suas próximas e últimas edições. O detalhe abre numa gaveta de 560px.
+No NestCRM, um **evento** é o formato que se repete (ex.: "Imersão Academy") e cada **edição** é uma ocorrência com data, local, capacidade e participantes. Eventos e edições ficam na **mesma tela, em lista e detalhe**: a lista de eventos fica à esquerda e o evento escolhido aparece à direita, com os números, as edições e as tarefas ligadas. A edição e a ficha do participante abrem numa gaveta de 560px.
 
 O NestOps não separa evento e edição: cada item da lista já é uma ocorrência com a data no nome (formato "Nome | dd/mm/aaaa"), agrupada por Categoria > Ano > Mês. Na migração, **cada evento do NestOps vira uma edição** no NestCRM, e a Categoria do NestOps fica perto do que é o nosso evento.
 
@@ -17,7 +17,10 @@ O NestOps não separa evento e edição: cada item da lista já é uma ocorrênc
 Decididas em 04/12/2026:
 
 1. **Evento com edições:** o evento é o formato; os números (convidados, presentes, faltas) são sempre por edição.
-2. **Mesma tela, em cards:** sem abas separadas para eventos e edições. O card mostra até 4 edições (as próximas primeiro) e um link para ver todas.
+2. **Mesma tela, em lista e detalhe** (substitui os cards em 04/12/2026): sem abas separadas para eventos e edições.
+   - **Lista (à esquerda):** busca por nome ou local, filtro de produto e, para o comercial, "Só com sellers da minha carteira". Cada evento mostra o produto, quantas edições tem e um selo: Presença pendente, Hoje, "Próxima dd/mm" ou Sem próxima.
+   - **Evento escolhido (à direita):** nome, produto, formato, equipe e descrição; os números (edições, última edição, convidados, presença média e faltas); todas as edições, com o filtro Todas, Próximas, Presença pendente e Realizadas; e as tarefas ligadas. Editar, Nova edição e Excluir ficam aqui.
+   - **Números do topo:** continuam e filtram as edições; a lista passa a mostrar só os eventos com edições nesse filtro.
 3. **Quem usa:**
    - **time de eventos e marketing:** cria e edita eventos e edições, inscreve e marca presença;
    - **comercial (assessores e closers):** inscreve os sellers da própria carteira e vê a presença deles;
@@ -103,7 +106,7 @@ Situação no canvas em 04/12/2026: **Feito** (já está no canvas), **Parcial**
 |---|---|---|
 | Evento ("Nome \| dd/mm/aaaa") | Edição do evento | Feito |
 | Categoria | Produto do evento (e, de forma aproximada, o próprio evento) | Decidir (item 1) |
-| Agrupamento Categoria > Ano > Mês | Cards por evento, com as edições dentro | Parcial: sem agrupar por ano e mês |
+| Agrupamento Categoria > Ano > Mês | Lista de eventos à esquerda, com filtro de produto; edições do evento à direita | Parcial: sem agrupar por ano e mês |
 | Data do Evento, Início, Término, Local | Edição: data, início, término, formato, local ou link | Feito |
 | Capacidade (ingressos), Valor do ingresso | Edição: capacidade em ingressos, valor do ingresso e receita de ingressos | Feito |
 | Presença atual | "X presentes de Y convidados" na seção Ingressos e presença | Feito |
