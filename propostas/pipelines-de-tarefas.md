@@ -8,7 +8,7 @@
 
 ## Resumo
 
-Cada setor passa a ter o seu **pipeline** de tarefas: um quadro com colunas próprias, que os gestores definem. A tela de Tarefas é separada por pipeline em **todas as abas** (Resumo, Lista, Quadro, Calendário e Movimentação), e a pessoa só escolhe entre **os pipelines em que está alocada**. Cada coluna conta como uma **situação** da tarefa (A fazer, Em andamento ou Concluída), para que a Lista, o Resumo, os prazos e o To do continuem funcionando como hoje.
+Cada setor passa a ter o seu **pipeline** de tarefas: um quadro com colunas próprias, que os gestores definem. A tela de Tarefas é separada por pipeline em **todas as abas** (Resumo, Lista, Quadro, Calendário e Movimentação), e a pessoa só escolhe entre **os pipelines em que está alocada**. O **nome da coluna é a situação** da tarefa. A posição define o papel da coluna (entrada, em andamento ou conclusão), para que o Resumo, os prazos e o To do saibam o que está em aberto e o que foi concluído.
 
 ## Decisões
 
@@ -27,7 +27,7 @@ Decididas em 04/12/2026:
 
 Provisórias, usadas no protótipo:
 
-11. **Os nomes das colunas são as situações** (decisão de 04/12/2026, substitui o mapeamento de cada coluna para A fazer, Em andamento ou Concluída): o cadastro do pipeline só tem os nomes. A posição define o papel: a primeira coluna é a entrada, a última conclui a tarefa, e as do meio contam como em andamento. Cancelada continua fixa no fim. Na Lista (coluna Situação, troca rápida e filtro), no Resumo ("Por situação", uma barra por coluna) e no histórico da tarefa aparece o nome da coluna (04/12/2026). A tarefa atrasada continua marcada pelo prazo em destaque. Em aberto: o To do.
+11. **Os nomes das colunas são as situações** (decisão de 04/12/2026, substitui o mapeamento de cada coluna para A fazer, Em andamento ou Concluída): o cadastro do pipeline só tem os nomes. A posição define o papel: a primeira coluna é a entrada, a última conclui a tarefa, e as do meio contam como em andamento. Cancelada continua fixa no fim. Na Lista (coluna Situação, troca rápida e filtro), no Resumo ("Por situação", uma barra por coluna) e no histórico da tarefa aparece o nome da coluna (04/12/2026). A tarefa atrasada continua marcada pelo prazo em destaque. O To do está em aberto (item 9).
 12. **Cancelada é fixa:** todo pipeline termina na coluna Cancelada, que o gestor não edita. Cancelar continua pedindo o motivo.
 13. **Coluna de entrada:** a tarefa nova entra na **primeira coluna** do pipeline.
 14. **Tarefa sem pipeline gravado** (as que já existem): aparece no primeiro pipeline do **responsável**.
@@ -57,17 +57,17 @@ Pipeline  [ Customer Success | Listing ]   Todas as abas mostram só as tarefas 
 └──────────────┘ └──────────────┘ └──────────────────────┘ └─────────────┘ └─────────────┘
 ```
 
-- **Colunas:** as do pipeline escolhido, com a cor da situação a que pertencem, mais Cancelada no fim.
+- **Colunas:** as do pipeline escolhido, com a cor do papel de cada uma (entrada, em andamento ou conclusão), mais Cancelada no fim.
 - **Arrastar:**
-  - para uma coluna de **outra situação**: muda a situação, como hoje (com desfazer);
-  - para uma coluna da **mesma situação**: só muda a coluna, e o histórico registra "moveu a tarefa para …".
-- **Mudar a situação pelo seletor do card:** a tarefa vai para a primeira coluna daquela situação.
+  - para uma coluna de **outro papel** (ex.: da entrada para o meio, ou para a última): o histórico registra a mudança de situação, com desfazer;
+  - para uma coluna do **mesmo papel** (entre colunas do meio): o histórico registra "moveu a tarefa para …".
+- **Seletor de situação do card:** lista as colunas do pipeline e Cancelada.
 - **Nova tarefa:** o atalho fica na primeira coluna e cria a tarefa no pipeline aberto.
 - **Agrupar por projeto:** continua valendo, com as colunas do pipeline em cada grupo.
 
 ### Outras abas
 
-- **Lista, Calendário e Resumo:** continuam organizados pela situação (a da coluna), só com as tarefas do pipeline.
+- **Lista, Calendário e Resumo:** mostram só as tarefas do pipeline, com o nome da coluna como situação (decisão 11).
 - **Movimentação:** mostra só o que mudou nas tarefas do pipeline escolhido.
 
 ## Exemplo do protótipo (fictício)
@@ -89,12 +89,12 @@ Hoje o protótipo do time tem uma tela de Pipelines (Área de Trabalho > Pipelin
 - **O que sai da tela:** o quadro, a lista, a faixa de resumo (registros, ganho, perda, taxa), os filtros que definem os registros e a gaveta do registro. Ver e mover registros fica na tela de cada um: tarefas na tela de Tarefas; os funis de Projetos (ex.: "Onboarding de seller", "Funil comercial") precisam de um lugar próprio, a definir.
 - **O que fica:** a lista de pipelines e o formulário de cada um. Ganha **editar** e **excluir**, que hoje não existem.
 - **Pipeline de Tarefas** (entidade nova na lista de entidades):
-  - nome e setor;
+  - nome (o do setor; não há um campo de setor separado);
   - **gestores** (quem edita) e **pessoas alocadas** (quem vê na tela de Tarefas);
-  - colunas em ordem, cada uma com a **situação** (A fazer, Em andamento ou Concluída) no lugar de Etapa, Ganho ou Perda; a coluna **Cancelada** vem fixa no fim;
+  - colunas em ordem, só com o nome, no lugar de Etapa, Ganho ou Perda; a posição define o papel (decisão 11), e a coluna **Cancelada** vem fixa no fim;
   - sem filtros de entrada: a tarefa entra ao ser criada ou pela automação.
 - **Pipeline de registros** (Projetos e outras entidades): fica fora desta página (decisão de 04/12/2026). Onde os funis de projetos são configurados fica em aberto (item 11).
-- **Excluir uma coluna em uso:** pede a coluna de destino para as tarefas (ver "Em aberto", item 4).
+- **Excluir uma coluna em uso:** as tarefas vão para a coluna anterior (provisório; ver "Em aberto", item 4).
 - **Ligações com Automações:** "Aplicar no pipeline" lê os pipelines de Tarefas desta tela, e a situação "Projeto muda de etapa no pipeline X" lê os pipelines de Projetos. O protótipo do time chama a etapa do onboarding de "Kickoff", e o canvas, de "Kick Off": falta confirmar o nome real.
 - **Design system:** a tela do time usa PrimeIcons, cores fixas, um diálogo modal para criar e uma gaveta de 420px. No NestCRM: ícones Solar, tokens, e criar e editar numa gaveta de 560px.
 - **Termos:** o protótipo do time diz "a pipeline" e, no estado vazio, "campo do tipo Stage", embora o tipo se chame "Pipeline". Fica "o pipeline" (decisão 10), e "Stage" sai dos textos da tela.
@@ -125,21 +125,21 @@ A página **Pipelines** está no menu, no grupo Operação, depois de Tarefas e 
 
 ## Dados
 
-- **Pipeline:** nome, setor, gestores, pessoas alocadas e colunas em ordem.
-- **Coluna:** nome, ordem e situação (A fazer, Em andamento ou Concluída).
-- **Tarefa:** ganha o pipeline e a coluna. A situação continua existindo e é a da coluna.
-- **Histórico:** mudança de coluna e de situação entram no histórico da tarefa.
+- **Pipeline:** nome, gestores, pessoas alocadas e colunas em ordem.
+- **Coluna:** nome e ordem. O papel (entrada, em andamento ou conclusão) vem da posição.
+- **Tarefa:** ganha o pipeline e a coluna. A situação é o nome da coluna, ou Cancelada.
+- **Histórico:** as mudanças de coluna e o cancelamento entram no histórico da tarefa.
 
 ## Em aberto
 
 1. **Tarefa de outro setor some para quem pediu:** se a pessoa pede uma tarefa para alguém de outro setor, ela entra no pipeline desse setor. Como o pipeline separa todas as abas, quem pediu deixa de ver a tarefa em qualquer aba, a não ser que também esteja alocada nesse pipeline. É o esperado, ou quem pediu deve acompanhar a tarefa de alguma forma (ex.: uma visão "Pedidas por mim" fora dos pipelines)?
 2. **Em qual pipeline a tarefa pessoal entra:** no pipeline do setor da pessoa, ou num que ela escolhe? E quando a pessoa está em mais de um?
-3. **Tela dos gestores:** decidido que é a tela de Pipelines, só de configuração (decisão 8 e seção "Tela de Pipelines"). Ainda não existe no canvas.
-4. **Mudar uma coluna em uso:** o que acontece com as tarefas quando o gestor exclui ou renomeia uma coluna, ou muda a situação dela? Sugestão: excluir pede uma coluna de destino para as tarefas.
+3. **Tela dos gestores:** resolvido em 04/12/2026: é a tela de Pipelines, só de configuração, já no canvas (decisão 8 e seção "Tela de Pipelines").
+4. **Mudar uma coluna em uso:** o provisório é mandar as tarefas da coluna excluída para a anterior. Confirmar se basta ou se o gestor escolhe o destino. Falta definir o que acontece ao renomear ou reordenar (sugestão: renomear mantém as tarefas na coluna).
 5. **Alocação:** é por pessoa ou pela função (ex.: todo Designer entra em Design)? E quem cuida quando alguém troca de setor?
 6. **Pacote com tarefas de vários setores:** um pipeline por automação leva todas as tarefas do pacote ao mesmo setor (ver `automacoes.md`, "Em aberto").
 7. **Detalhe da tarefa:** mostrar o pipeline e a coluna no detalhe e no formulário Nova tarefa.
 8. **Permissão:** "gestor" é uma permissão nova (ex.: `task_pipelines:manage`) ou vem de outro cadastro?
-9. **To do:** o espelhamento futuro lê a situação, e não a coluna; confirmar quando o To do entrar no escopo.
+9. **To do:** a sugestão é o espelhamento futuro ler o papel da coluna (entrada, em andamento ou conclusão), e não o nome; confirmar quando o To do entrar no escopo.
 10. **Mudanças no PRD:** incluir os pipelines de tarefas no modelo da tarefa avulsa (§9) e na `v0.10.0` (§6). O texto será proposto para aprovação antes de qualquer edição.
 11. **Onde ficam os quadros de Projetos:** as tarefas são acessadas pelo módulo de Tarefas. Falta definir onde a equipe vê e move os projetos nos funis (ex.: "Onboarding de seller"), por exemplo um modo quadro na lista de Projetos.

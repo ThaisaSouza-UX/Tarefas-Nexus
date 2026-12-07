@@ -219,7 +219,7 @@ Cartão da aba Pacotes:
 6. **Etapas do onboarding e serviços da conta:** no protótipo, as etapas vêm do pipeline "Onboarding de seller" e os serviços são os produtos dos contratos ativos. Confirmar se "serviço" é isso ou outro cadastro.
 7. **Menu:** resolvido em 04/12/2026. Tarefas e Automações ficam juntas no grupo Operação do menu lateral, com o mesmo menu nas duas telas. O item Automações só aparece para quem tem `automations:manage` (decisão de 04/12/2026).
 8. **Mudanças no PRD:** a §6 (incluir Automações na `v0.10.0`), a §8 (tirar "Automações" de fora do escopo, ou restringir o item) e a §15 (incluir a tela). Os pipelines de tarefas por setor também não estão no PRD. O texto será proposto para aprovação antes de qualquer edição.
-9. **Quadro de Tarefas com pipelines:** já está no protótipo desde 04/12/2026 (ver `pipelines-de-tarefas.md`). Falta a tela em que os gestores editam os pipelines.
+9. **Quadro de Tarefas com pipelines:** resolvido em 04/12/2026: o Quadro e a tela de Pipelines, em que os gestores editam os pipelines, já estão no protótipo (ver `pipelines-de-tarefas.md`).
 10. **Colunas e situação:** resolvido em 04/12/2026: os nomes das colunas são as situações; a primeira é a entrada e a última conclui a tarefa (ver `pipelines-de-tarefas.md`).
 11. **Pacote com tarefas de setores diferentes:** um pipeline por automação leva todas as tarefas do pacote ao mesmo setor. No exemplo da Aceleração, as tarefas de Designer entram no pipeline Listing. Como as tarefas não mudam de setor, há três saídas: pacotes de um setor só, dividir o pacote ou permitir um pipeline por tarefa.
 12. **Tarefa pessoal:** em qual pipeline ela entra quando a pessoa a cria? Por exemplo, o pipeline do setor da pessoa, ou um que ela escolhe.
