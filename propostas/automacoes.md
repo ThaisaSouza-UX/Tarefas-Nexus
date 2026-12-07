@@ -2,12 +2,12 @@
 
 - **Módulo:** Automações, junto com Tarefas (`v0.10.0`, a confirmar)
 - **Situação:** em discussão. O PRD ainda lista "Automações" fora do escopo inicial (§8); a mudança aguarda aprovação.
-- **Data:** 03/12/2026 (cartões revistos e pipelines incluídos em 04/12/2026)
+- **Data:** 03/12/2026 (cartões revistos e pipelines incluídos em 04/12/2026; ações e alcance revistos em 07/12/2026)
 - **Protótipo:** canvas de Tarefas no Claude, na linha "Automações · pacotes por situação e condição" (artboards Automações, Nova automação, Pacotes e Editar pacote). A base veio da tela Automações do protótipo do time (`NvAutomacoes`).
 
 ## Resumo
 
-Automações é a tela onde se programa **o que o sistema faz sozinho**. O uso principal é fazer **pacotes de tarefas aparecerem em certas situações e condições**, com cada tarefa já atribuída à função certa de cada projeto. A mesma tela também guarda ações de rotina do sistema: criar as OS que faltam, exportar listas e recomendar inativações.
+Automações é a tela onde se programa **o que o sistema faz sozinho**: fazer **tarefas aparecerem em certas situações e condições**, em pacote ou uma só, cada uma já atribuída à função certa de cada projeto. As ações de rotina do sistema (criar OS, exportar listas e recomendar inativações) saíram da tela em 07/12/2026.
 
 - **Acesso:** só quem tem a permissão **Gerenciar automações** (`automations:manage`).
 - **Execução:** cada automação roda **em nome de quem a programou**, com as permissões e a leitura dessa pessoa.
@@ -23,6 +23,7 @@ QUANDO [situação]  →  SE [condições]  →  ENTÃO [ação]  →  ALCANCE [
 | Grupo | Situações |
 |---|---|
 | Data | Data recorrente: diária, todo dia útil, semanal (um ou mais dias da semana), mensal (dia 1 a 28, último dia ou último dia útil) ou anual (dia e mês), "a cada N" dias, semanas, meses ou anos, num horário, com data de início e fim (nunca, numa data ou depois de N vezes) |
+| Data do contrato (07/12/2026) | N dias antes do fim da vigência (padrão 30), N dias depois do início (padrão 90) e vencimento (N dias antes, no dia ou N dias depois; padrão 3 antes). Contratos sem a data ficam de fora. A repetição vem em "Toda vez" |
 | Ciclo do contrato | Contrato ativado, upgrade, downgrade, mudança de produto, retorno do cliente, contrato pausado |
 | Churn | Churn solicitado, churn efetivado |
 | Onboarding e risco | Projeto muda de etapa no pipeline X (qualquer pipeline de projetos configurado na tela de Pipelines, ex.: "Onboarding de seller"; decisão de 04/12/2026), risco de churn avaliado |
@@ -30,11 +31,16 @@ QUANDO [situação]  →  SE [condições]  →  ENTÃO [ação]  →  ALCANCE [
 
 ### Se: condições
 
-- **Quatro tipos de condição:**
+- **Conta nova pelo Tempo de casa** (07/12/2026): a condição **Tempo de casa** repete o filtro da Carteira de Cliente do NestOps: **mais de**, **menos de** ou **entre**, em **dias**, **meses** ou **anos**. Começa em "menos de 3 meses". Conta do início do primeiro contrato ("Cliente desde", PRD) e vale em qualquer situação. Substitui as condições "Conta nova" e "Cliente desde".
+- **Tipos de condição** (revistos em 07/12/2026):
   - **Lista:** **igual a** ou **diferente de**. Marca-se um ou mais valores. Com "igual a", basta um valer ("Produto do contrato igual a A ou B"). Com "diferente de", não pode ser nenhum deles ("diferente de A e B").
-  - **Valor em R$:** maior que, maior ou igual a, igual a, menor ou igual a, menor que.
+  - **Vários valores** (serviços e tags): **contém** (algum dos marcados), **contém todos** ou **não contém** (nenhum deles).
+  - **Valor em R$** e **número:** maior que, maior ou igual a, igual a, menor ou igual a, menor que.
+  - **Tempo:** **mais de**, **menos de** ou **entre**, em dias, meses ou anos. Vale para o tempo de casa, no contrato atual, no stage atual e na situação de churn.
+  - **Sim ou não:** "Conta está / não está inadimplente".
   - **Funções no projeto:** **contém** ou **não contém** a função X.
-  - **Serviços da conta:** **contém** (algum dos marcados), **contém todos** ou **não contém** (nenhum deles).
+  - **Está vazio** e **está preenchido:** nos campos que podem não ter dado, como o regime tributário.
+- **Dado vazio** (07/12/2026): a conta **não atende** à condição, a não ser em "está vazio". A prévia diz quantas contas ficaram de fora por falta do dado e em qual campo. Nos campos de vários valores e nas funções, não ter nenhum é uma resposta válida: "não contém" atende.
 - **Combinação:** entre condições diferentes vale **E**, como nos filtros das telas (PRD §9, "Visualizações salvas"). Não há limite de quantidade.
 - **Sem condição:** a regra vale para todos os casos da situação.
 - **Campos por situação:** os campos mudam conforme a situação.
@@ -43,12 +49,15 @@ QUANDO [situação]  →  SE [condições]  →  ENTÃO [ação]  →  ALCANCE [
 |---|---|---|
 | Conta do cliente | Serviços da conta, risco de churn (Sem risco, Em risco, Risco revertido), sinal do risco (catálogo do PRD §9), etapa do pipeline (as etapas do pipeline de projetos escolhido; decisão de 04/12/2026) | Todas as situações |
 | Contrato | Produto, categoria do produto, tipo de cobrança, forma de pagamento, valor do contrato | Todas as situações |
-| Projeto | Funções no projeto | Todas |
+| Projeto | Funções no projeto, usuários no projeto (07/12/2026) | Todas |
 | Empresa | Regime tributário | Todas |
+| Churn e financeiro (07/12/2026) | Situação de churn (as do PRD), tempo na situação de churn, inadimplente | Todas |
 | Movimentação do contrato | Produto anterior | Upgrade, downgrade, mudança de produto |
 | Churn | Motivo do churn | Churn solicitado ou efetivado |
 | Projeto | Novo status do projeto | Projeto muda de status |
 | Evento | Evento, categoria do evento | Seller inscrito num evento |
+
+O canvas tem ainda campos trazidos do NestOps a pedido, em 03/12/2026, como tags, stage, Health Score, NPS e fluxo de churn. Parte deles não está no PRD ou vai contra ele. A lista e as ressalvas estão em `automacoes-campos-condicoes.md`, e a análise em `condicoes-de-automacao.md`.
 
 ### Então: ações
 
@@ -56,21 +65,19 @@ QUANDO [situação]  →  SE [condições]  →  ENTÃO [ação]  →  ALCANCE [
 |---|---|
 | **Aplicar um pacote** (principal) | Todas as situações |
 | Criar uma tarefa (título, função, prioridade) | Todas as situações |
-| Criar as OS que faltam do mês (atual ou próximo) | Só Data recorrente |
-| Exportar uma lista (lista + visualização salva) | Só Data recorrente |
-| Recomendar inativações | Só Data recorrente |
+
+São as **únicas duas ações** (decisão de 07/12/2026).
 
 As ações que geram tarefas criam **tarefas avulsas** com origem "automação". O histórico de cada tarefa registra "A automação … criou a tarefa".
 
 **Aplicar no pipeline** (decisão de 04/12/2026): "Aplicar um pacote" e "Criar uma tarefa" pedem o pipeline em que as tarefas entram. O campo é obrigatório, e as tarefas entram na **primeira coluna** do pipeline. Ver "Pipelines de tarefas por setor".
 
-A exportação segue a regra da exportação de planilhas (§9): só traz o que quem programou pode ver, vai para Minhas exportações e não é enviada por e-mail. As recomendações de inativação só recomendam: ninguém é inativado sem uma pessoa confirmar.
-
 ### Alcance
 
-- **Data recorrente:** todos os projetos ativos (incluindo os que entrarem depois) ou só os escolhidos.
-- **Situação:** só o projeto em que a situação aconteceu, e só se as condições valerem.
-- **Exportação e inativações:** alcance fixo. A exportação traz o que quem programou pode ver; as recomendações cobrem todos os usuários e vínculos.
+As mesmas duas opções aparecem **sempre**, em qualquer situação e ação (decisão de 07/12/2026):
+
+- **Todas as contas aplicáveis** (padrão): as que atenderem à situação e às condições, inclusive as que entrarem depois.
+- **Somente as selecionadas:** só as contas marcadas, e só se as condições valerem. Numa situação, a automação só age quando ela acontece numa das marcadas. É preciso marcar pelo menos uma. A lista tem busca (ignora acentos), mantém as marcadas visíveis durante a busca e mostra o contador "N de M selecionadas".
 
 Exemplos:
 
@@ -160,15 +167,12 @@ Cartão da aba Pacotes:
     |---|---|
     | Aplicar um pacote | o nome do pacote ("Onboarding de seller") |
     | Criar uma tarefa | o título da tarefa padrão ("Reunião de kickoff") |
-    | Criar as OS que faltam | "OS do mês atual" ou "OS do próximo mês" |
-    | Exportar uma lista | "Exportação de “nome da lista”" |
-    | Recomendar inativações | "Recomendações de inativação" |
 
   - **A regra em etapas:** um bloco de fundo suave mostra **Quando → Se → Então** em três linhas ligadas por uma linha vertical, na mesma ordem dos passos da gaveta.
     - **Quando:** a tag do grupo da situação e o gatilho ("Ciclo do contrato" · "Quando o contrato é ativado"). A tag do grupo fica aqui, e não no cabeçalho.
     - **Se:** as condições em chips ligados por "e". No máximo duas; as outras viram um "+N" com a lista no texto de apoio, e todas aparecem nos detalhes. Os cartões têm a mesma altura (04/12/2026). Sem condição, aparece "Sem condição: vale para todos os casos".
     - **Então:** a ação, com o link para o pacote e a quantidade de tarefas; em "Criar uma tarefa", a função de quem recebe. Nas ações que criam tarefas, um chip mostra o pipeline ("Pipeline Listing").
-  - **Rodapé:** repetição por conta, em nome de quem roda e a última execução. O alcance só aparece em Data recorrente, em que a pessoa o escolhe; nas situações, ele é fixo e fica nos detalhes (04/12/2026).
+  - **Rodapé:** alcance, repetição por conta, em nome de quem roda e a última execução. O alcance aparece em todos os cartões (07/12/2026).
   - **Pausada:** a regra e o rodapé ficam esmaecidos; o cabeçalho continua legível.
   - **Clicar no cartão** (04/12/2026) abre a gaveta de **detalhes da automação**, só de leitura. Os botões do cartão (ativar, executar, editar, excluir e o link do pacote) continuam fazendo a ação deles, sem abrir o detalhe.
 - **Detalhes da automação** (gaveta de 560px, 04/12/2026):
@@ -207,7 +211,7 @@ Cartão da aba Pacotes:
 
 1. **Tarefa sem ninguém com a função:** se ninguém no projeto tem a função escolhida, a tarefa vai para quem programou a automação.
 2. **Excluir não apaga:** excluir uma automação não apaga as tarefas que ela já criou. Para parar só por um tempo, a pessoa pausa.
-3. **Versão:** a tela entra na `v0.10.0`, junto com Tarefas. Por isso nenhuma situação ou ação depende de versão posterior: contratos e churn (`v0.5.0`), pausa (`v0.6.0`), exportação (`v0.8.0`) e recomendações de inativação (Beta) chegam antes.
+3. **Versão:** a tela entra na `v0.10.0`, junto com Tarefas. Por isso nenhuma situação ou ação depende de versão posterior: contratos e churn (`v0.5.0`) e pausa (`v0.6.0`) chegam antes.
 
 ## Em aberto
 
