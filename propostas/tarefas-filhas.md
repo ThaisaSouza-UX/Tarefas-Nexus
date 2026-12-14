@@ -1,7 +1,7 @@
 # Proposta: tarefas filhas ao pedir parte do trabalho
 
 - **Módulo:** Tarefas (tarefa avulsa), `v0.10.0`
-- **Situação:** descartada em 03/12/2026. Ficou valendo o encaminhamento que troca o responsável, com registros por etapa: veja `encaminhamento-com-registros.md`.
+- **Situação:** descartada em 03/12/2026. Ficou valendo o encaminhamento que troca o responsável, com registros por etapa: veja `encaminhamento-com-registros.md`. Em 10/12/2026 o botão Encaminhar saiu do detalhe da tarefa no canvas; ver `encaminhamento-com-registros.md`.
 - **Data:** 02/12/2026
 
 ## Resumo

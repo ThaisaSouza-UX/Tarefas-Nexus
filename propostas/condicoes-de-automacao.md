@@ -2,6 +2,7 @@
 
 - **Módulo:** Automações (complementa `automacoes.md`)
 - **Situação:** a opção recomendada (opção 2, só E, dado vazio não atende) foi aplicada na proposta e no canvas em 07/12/2026. O restante segue em discussão.
+- **Atualização de 09/12/2026:** a regra não tem mais o "Quando" (ver `automacoes.md`). Onde este texto fala em situação ou gatilho, leia como condição de estado. A seção 6 ficou superada, e os campos que só existiam na hora do evento (motivo do churn, produto anterior, novo status) saíram do `v0.10.0`.
 - **Ressalva:** as colunas "Na proposta?" descrevem a proposta antes dessa aplicação. O canvas já tinha, desde 03/12, campos das seções 3.2 e 3.3 (tags, stage, Health Score, NPS, fluxo de churn, entre outros), pedidos na época e registrados em `automacoes-campos-condicoes.md`. Decisão de 07/12/2026: **esses campos continuam no canvas**, mesmo os que o PRD não prevê ou não aceita.
 - **Data:** 07/12/2026
 - **Base:** a Carteira de Cliente do NestOps (colunas e filtros), o PRD do NestCRM (§6 e §9) e a proposta de Automações.

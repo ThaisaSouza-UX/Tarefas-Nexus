@@ -4,6 +4,7 @@
 - **Fonte:** o protótipo do time, em `nestops-data.js`, `nestops-app.js`, `nestops-risco.js`, `nestops-oportunidades.js` e `nestops-financeiro.js`, comparado com o PRD.
 - **Data:** 03/12/2026
 - **Situação:** é um levantamento. Nada aqui é decisão, e o PRD não muda.
+- **Atualização de 09/12/2026:** a regra não tem mais o "Quando" (ver `automacoes.md`). Onde este texto fala em "situação" ou "só na situação X", todos os campos valem sempre; produto anterior, motivo do churn e novo status do projeto saíram do `v0.10.0`.
 
 Este documento não traz nenhum valor real de cliente: só os nomes dos campos e as categorias genéricas.
 

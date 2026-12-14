@@ -6,6 +6,16 @@
 - **Protótipo:** canvas de Tarefas no Claude, linha "Eventos · edições, inscrições e presença" (artboards Eventos, visão da diretoria, detalhe do evento, inscrições, presença, novo evento, nova edição, detalhes da edição, ficha do participante e tabela de participantes).
 - **Fonte:** leitura, só em modo leitura, do Painel de Eventos do NestOps em 04/12/2026. Este documento registra só os nomes dos campos; os exemplos são fictícios.
 
+## Nomes e regras decididos em 08/12/2026
+
+Valem sobre o restante deste documento, que ainda usa os nomes antigos.
+
+- **Categoria** (ex.: Virada de Jogo, Partida Acelerada, Onboarding) reúne os eventos. É o que antes se chamava "evento".
+- **Evento** é cada data criada numa categoria. É o que antes se chamava "edição".
+- Uma pessoa pode ser **incluída e confirmada em qualquer momento**, antes, no dia ou depois (menos em evento cancelado). A capacidade continua valendo.
+- A **presença também é marcada no celular**.
+- Na lista, o evento do dia ou já passado, sem presença encerrada, tem **Registrar presença**; o realizado tem **Corrigir presença** no painel.
+
 ## Resumo
 
 No NestCRM, um **evento** é o formato que se repete (ex.: "Imersão Academy") e cada **edição** é uma ocorrência com data, local, capacidade e participantes. Eventos e edições ficam na **mesma tela, em lista e detalhe**: a lista de eventos fica à esquerda e o evento escolhido aparece à direita, com os números, as edições e as tarefas ligadas. A edição e a ficha do participante abrem numa gaveta de 560px.
@@ -19,7 +29,7 @@ Decididas em 04/12/2026:
 1. **Evento com edições:** o evento é o formato; os números (convidados, presentes, faltas) são sempre por edição.
 2. **Mesma tela, em lista e detalhe** (substitui os cards em 04/12/2026): sem abas separadas para eventos e edições.
    - **Lista (à esquerda):** busca por nome ou local, filtro de produto e, para o comercial, "Só com sellers da minha carteira". Cada evento mostra o produto, quantas edições tem e um selo: Presença pendente, Hoje, "Próxima dd/mm" ou Sem próxima.
-   - **Evento escolhido (à direita):** nome, produto, formato, equipe e descrição; os números (edições, última edição, convidados, presença média e faltas); todas as edições, com o filtro Todas, Próximas, Presença pendente e Realizadas; e as tarefas ligadas. Editar, Nova edição e Excluir ficam aqui.
+   - **Evento escolhido (à direita):** nome, produto, formato, equipe e descrição; os números (edições, última edição, convidados, presença média e faltas); e todas as edições. **Clicar numa edição abre os Detalhes dela ali mesmo, somente leitura** (Informações do evento, Ingressos e presença, Recursos, Staff e Prazos); clicar de novo fecha, e só uma fica aberta por vez. Recursos, Staff e Prazos vêm recolhidos; o título de Prazos mostra quantos foram feitos e quantos estão atrasados. O botão "Abrir edição" leva à gaveta. Editar, Nova edição e Excluir ficam aqui. Em 08/12/2026 saíram o filtro Todas, Próximas, Presença pendente e Realizadas e o bloco de tarefas ligadas.
    - **Números do topo:** continuam e filtram as edições; a lista passa a mostrar só os eventos com edições nesse filtro.
 3. **Quem usa:**
    - **time de eventos e marketing:** cria e edita eventos e edições, inscreve e marca presença;
@@ -47,13 +57,15 @@ Gaveta de 560px, aberta pelo nome da pessoa. No topo: link de volta para a ediç
 | Seção | Campos | Quem edita |
 |---|---|---|
 | Pessoa | Nome, Lead, CPF, Telefone, E-mail, Função | Ninguém aqui: vêm do contato no CRM |
-| Convite e ingresso | Etapa do convite; Ingressos (1 a 3); Valor individual; Nº da cadeira e "Vai de carro?" (só em edição presencial ou híbrida) | Equipe de eventos e comercial (ver decisão 12) |
+| Convite e ingresso | Resposta ao convite; Presença (a partir do dia da edição); Ingressos (1 a 3); Valor individual; Nº da cadeira e "Vai de carro?" (só em edição presencial ou híbrida) | Equipe de eventos e comercial (ver decisão 12); a Presença, só a equipe de eventos |
 | Comercial | Empresa, Faturamento, Serviço, Quando fechou o serviço, Fez upsell?, Produto do upsell, Assessor, Closer e o HealthScore no título | Ninguém aqui: vêm da conta do seller |
 | Anotações | Texto livre desta pessoa nesta edição (ex.: restrição alimentar, acompanhante) | Equipe de eventos e comercial |
 | Outras edições | As outras edições em que a pessoa está, com a etapa; cada uma abre a ficha naquela edição | — |
 
 Regras:
-- **Etapa do convite:** antes da edição, Convidado, Inscrito ou Confirmado. A partir do dia da edição, a equipe de eventos marca Presente ou Faltou.
+- **Resposta ao convite** (decidido em 08/12/2026): Pendente, Confirmado ou Recusado. "Inscrito" deixou de existir. Quem entra na edição começa como Pendente.
+- **Presença:** campo separado da resposta, com Presente ou Faltou, marcado pela equipe de eventos a partir do dia da edição. Quem apareceu sem confirmar pode ser marcado como Presente. **Falta é só de quem confirmou e não foi**; encerrar a presença marca como Faltou os confirmados sem marca.
+- **Vagas:** só confirmados ocupam lugar, além de quem apareceu sem confirmar.
 - **Ingressos:** não passa da capacidade. Os números que não cabem ficam desabilitados.
 - **Valor individual:** vazio usa ingressos × valor do ingresso. Muda só em caso de desconto ou cortesia.
 - **Nº da cadeira:** não pode repetir na mesma edição nem passar da capacidade.
@@ -98,15 +110,22 @@ São 21 colunas, que o usuário mostra ou esconde, mais Anotações. As linhas t
 | Comercial | Empresa, Faturamento, Serviço, Quando fechou o serviço?, Fez upsell?, Produto que fez Upsell, HealthScore |
 | Responsáveis e convite | Assessor, Closer, Etapa convite (ex.: Convidado) |
 
-## Tabela de participantes
+## Lista de edições e painel lateral (08/12/2026)
 
-Página da edição (não cabe na gaveta), aberta por "Abrir em tabela" na aba Participantes. "Voltar para a edição" reabre a gaveta. O nome abre a ficha do participante, que volta para a tabela.
+- A lista de eventos não tem filtro por produto: os próprios itens filtram as edições.
+- Cada edição da lista tem **Editar** e **Duplicar** como botões de ícone, e **Ver detalhes** (ghost). Nada de detalhes abaixo da linha.
+- Os detalhes aparecem só no painel lateral, sem Editar e Duplicar; Recursos, Staff e Prazos começam recolhidos.
+- **Nova edição** fica só no evento escolhido.
 
-- **Colunas configuráveis:** o botão "Colunas" lista as 21 colunas em cinco grupos (Convite e ingresso, Logística, Presença, Pessoa, Comercial). Nome fica sempre, fixo à esquerda junto com a seleção. A escolha é de cada pessoa e fica guardada (no protótipo, no navegador). "Restaurar padrão" volta para Etapa convite, Ingressos, Valor individual, Nº cadeira, Compareceu?, Empresa, Assessor, Closer e HealthScore.
+## Página de convidados
+
+**Fora do fluxo desde 08/12/2026:** os convidados ficam só na lista do painel lateral, e não há mais "Abrir em tabela". O que está abaixo fica como registro, caso a tabela volte (colunas extras, ações em lote e Exportar CSV).
+
+- **Colunas:** entram só Nome, Empresa, Resposta ao convite e Assessor; no dia e depois, Presença no lugar do Assessor. O botão "Colunas" oferece as 21, em cinco grupos, com Nome fixo; a escolha é de cada pessoa e "Restaurar padrão" volta ao padrão do momento.
 - **Ordenação:** clicar no título da coluna ordena; clicar de novo inverte.
-- **Busca e filtros:** por pessoa ou empresa; por etapa (Todos, Convidados, Inscritos, Confirmados, Presentes, Faltas, com a contagem); "Só a minha carteira" para o comercial.
-- **Seleção em lote:** antes da edição, Inscrever, Confirmar e Tirar da edição (respeita a capacidade: quem não cabe fica de fora e o aviso diz quantos); no dia ou depois, Marcar presentes e Marcar faltas; sempre, Exportar seleção.
-- **Compareceu?:** a equipe de eventos marca na própria tabela no dia ou depois da edição. Encerrar a presença continua na gaveta da edição.
+- **Busca e filtros:** por pessoa ou empresa; por resposta (Todos, Confirmados, Convidados, Não vão) e, a partir do dia da edição, por presença (Todas, Presentes, Faltas, Sem marca), com contagem; "Só a minha carteira" para o comercial.
+- **Seleção em lote:** antes da edição, Confirmar, Recusar e Tirar da edição (Confirmar respeita a capacidade: quem não cabe fica de fora e o aviso diz quantos); no dia ou depois, Marcar presentes e Marcar faltas (falta só para confirmados); sempre, Exportar seleção.
+- **Presença:** a equipe de eventos marca na própria página no dia ou depois, uma a uma ou em lote, e encerra por ali.
 - **Quem seleciona:** a equipe de eventos, todos; o comercial, só os sellers da carteira (marcados com uma faixa); a diretoria só lê.
 - **Rodapé:** pessoas, ingressos e a receita de ingressos do que está na tela.
 - **Dados pessoais:** CPF, telefone e e-mail seguem a regra da ficha (decisão 11).
@@ -131,7 +150,7 @@ Situação no canvas em 04/12/2026: **Feito** (já está no canvas), **Parcial**
 | Observações | Aba Observações: texto de até 5.000 caracteres, com autor e data | Feito |
 | Anexos | Aba Anexos: tipo e link | Feito |
 | Compareceu? | Presente / Faltou por participante, encerrar presença | Feito |
-| Etapa convite | Situação do participante (convidado, inscrito, confirmado, presente, faltou) | Feito |
+| Etapa convite | Resposta ao convite (convidado, confirmado, não vai); a presença é outro campo | Feito |
 | Assessor, Closer | Participante: assessor e closer | Feito |
 | Valor individual do Ingresso, Nº Cadeira, Vai de carro? | Linha do participante e ficha do participante | Feito |
 | Encantos | — | Falta: confirmar o que é |
