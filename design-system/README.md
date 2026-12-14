@@ -132,4 +132,4 @@ O que já existe e deve ser reaproveitado:
 
 ## Pendências conhecidas
 
-A revisão visual de 01/12/2026 encontrou pontos a corrigir na página viva. Eles estão na seção **Revisão visual**.
+A revisão visual de 01/12/2026 encontrou pontos a corrigir na página viva. Eles estão na [revisão visual](analises/revisao-visual-2026-12-01.md). As demais análises, como a de [tipografia e escalas](analises/tipografia-e-escalas-2026-12-08.md), estão em [`analises/`](analises/README.md).
