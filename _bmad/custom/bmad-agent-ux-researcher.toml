@@ -1,0 +1,9 @@
+# Override do time para Lia (bmad-agent-ux-researcher) — NestCRM
+# Mesmas regras de merge dos outros agentes: textos substituem, listas adicionam,
+# [[agent.menu]] com o mesmo `code` substitui e `code` novo adiciona.
+# Versão pessoal (fora do git): bmad-agent-ux-researcher.user.toml
+# Padrão completo: .claude/skills/bmad-agent-ux-researcher/customize.toml
+
+[agent]
+# persistent_facts = []
+# principles = []

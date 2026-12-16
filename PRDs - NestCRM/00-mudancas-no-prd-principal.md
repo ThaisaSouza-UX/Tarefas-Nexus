@@ -82,7 +82,7 @@ Os itens 3 e 4 entram no fim da §9, antes de "## 10. Fluxo principal".
 > * **Forma da regra.** Se (condições), então (ação), frequência e contas. Não há gatilho nem evento.
 > * **Condições.** Entre condições diferentes vale E, sem limite. Sem condição, a regra vale para todas as contas do alcance. Quando o dado está vazio, a conta não atende, exceto em "está vazio".
 > * **Ações.** Só duas: aplicar um pacote e criar uma tarefa.
-> * **Tarefa criada.** É uma tarefa avulsa com origem "automação". Nasce sem prazo, com a função definida na tarefa cadastrada, sem prioridade, e entra na primeira coluna do pipeline escolhido no campo obrigatório "Aplicar no pipeline". O histórico da tarefa registra que a automação a criou.
+> * **Tarefa criada.** É uma tarefa avulsa com origem "automação". Leva a função definida na tarefa cadastrada, não tem prioridade e entra na primeira coluna do pipeline escolhido no campo obrigatório "Aplicar no pipeline". Se a automação repete, o prazo vai do dia da criação até a véspera da próxima repetição (sexta, se cair no fim de semana) e não pode ser trocado; se é só uma vez por conta, nasce sem data final. O histórico da tarefa registra que a automação a criou.
 > * **Frequência.** Só uma vez por conta (padrão) ou repetir a cada N dias, semanas ou meses, enquanto a conta atender às condições. A repetição para quando a conta deixa de atender, depois de N vezes ou numa data.
 > * **Contas.** Todas as aplicáveis (padrão) ou somente as selecionadas, pelo menos uma.
 > * **Pacotes e tarefas cadastradas.** O pacote é um modelo de tarefas, montado com tarefas cadastradas (título, descrição e função). Um pacote em uso não pode ser excluído, e uma tarefa cadastrada em uso também não. Mudar um pacote vale só para as próximas vezes.

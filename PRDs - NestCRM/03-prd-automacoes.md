@@ -129,7 +129,7 @@ Em voz alta: "Se a conta tem Platinum e está em risco, então aplicar o pacote 
 - **RN-06.** Situações que eram "Quando" viram estado: contrato ativado vira Tempo de casa ou início do contrato; fim da vigência vira Fim da vigência; churn solicitado ou efetivado vira Situação de churn; mudança de etapa vira Etapa do pipeline; mudança de status vira Status do projeto; inscrito num evento vira Inscrito no evento; risco avaliado vira Risco de churn.
 
 ### Ação e tarefa criada
-- **RN-07.** A tarefa criada é uma **tarefa avulsa** com origem "automação". Nasce **sem prazo** (o responsável define a data quando for o caso), **sem prioridade**, na **primeira coluna** do pipeline escolhido, e **não muda de pipeline** depois.
+- **RN-07.** A tarefa criada é uma **tarefa avulsa** com origem "automação", **sem prioridade**, na **primeira coluna** do pipeline escolhido, e **não muda de pipeline** depois. Se a automação **repete**, o prazo vai do dia da criação até a véspera da próxima repetição (sexta, se cair no fim de semana) e não pode ser trocado. Se é **só uma vez por conta**, nasce sem data final, e o responsável a define quando for o caso.
 - **RN-08.** O histórico da tarefa registra "A automação … criou a tarefa".
 - **RN-09.** A função vem da tarefa cadastrada. Se ninguém no projeto tem a função, a tarefa vai para quem programou a automação.
 - **RN-10.** **Aplicar no pipeline** é obrigatório e vale para todas as tarefas que a automação cria. Um pipeline usado por uma automação não pode ser excluído.
@@ -184,7 +184,7 @@ Armazenamento do protótipo: automações em `nestcrm-automacoes-prototipo-v17`.
 3. A prévia mostra "Atendem hoje: N de M", quantas recebem na próxima verificação, quantas ficam de fora pela frequência e quantas por falta de dado.
 4. Uma conta com o dado vazio não atende à condição, a não ser em "está vazio".
 5. Com "Só uma vez por conta", a conta que já recebeu não recebe de novo; com "Repetir a cada 2 semanas", recebe de novo após 2 semanas e para quando deixa de atender.
-6. A tarefa criada fica na primeira coluna do pipeline escolhido, sem prazo, sem prioridade, com o histórico "A automação … criou a tarefa".
+6. A tarefa criada fica na primeira coluna do pipeline escolhido, sem prioridade, com o prazo calculado se a automação repete (sem data final se é só uma vez por conta) e com o histórico "A automação … criou a tarefa".
 7. Mudar um pacote não altera as tarefas já criadas.
 8. Um pacote ou uma tarefa cadastrada em uso não pode ser excluído; um pipeline usado por automação também não.
 9. Excluir uma automação mantém as tarefas que ela criou.

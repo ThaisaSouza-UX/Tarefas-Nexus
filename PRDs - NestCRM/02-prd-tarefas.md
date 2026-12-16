@@ -79,7 +79,7 @@ Escopo desta versão: **só a tarefa avulsa**. A tela To do (espelho do Calendá
 - **RF-15.** Arrastar um card:
   - para uma coluna de **outro papel**: o histórico registra a mudança de status, com desfazer;
   - para uma coluna do **mesmo papel**: o histórico registra "moveu a tarefa para …".
-- **RF-16.** O seletor de status do card lista as colunas do pipeline e Cancelada. Cancelar pede o motivo.
+- **RF-16.** O seletor de status do card lista as colunas do pipeline e Cancelada. Cancelar pede o motivo. A tarefa recorrente não tem a opção Cancelada; arrastá-la para essa coluna só mostra um aviso.
 - **RF-17.** O atalho "Nova tarefa" fica na primeira coluna e cria a tarefa no pipeline aberto.
 - **RF-18.** Os cards não mostram prioridade nem a tag "Atrasada".
 
@@ -93,7 +93,7 @@ Escopo desta versão: **só a tarefa avulsa**. A tela To do (espelho do Calendá
 - **RF-23.** Gaveta de **560px**, com: status, vínculo (**Conta** ou Evento), tags, responsável, prazo, anotações, descrição, subtarefas, discussão e histórico.
 - **RF-24.** O selo de status mostra o nome da coluna. **Aguardando aprovação** aparece em laranja.
 - **RF-25.** O detalhe não tem prioridade, Encaminhar, "Pedida por", "Participantes", "Encaminhamentos" nem a tag "Atrasada".
-- **RF-26.** Os campos de título, descrição, vínculo e prazo são editáveis.
+- **RF-26.** Os campos de título, descrição, vínculo e prazo são editáveis. Na tarefa recorrente, o prazo não é editável.
 
 ### 6.6 Nova tarefa
 - **RF-27.** Campos: título, responsável, vínculo (**Nenhum**, **Conta** ou **Evento**), prazo, tags, descrição e pipeline.
@@ -114,8 +114,8 @@ Escopo desta versão: **só a tarefa avulsa**. A tela To do (espelho do Calendá
 - **RN-02.** O nome da coluna é o status. A posição define o papel (entrada, em andamento, conclusão). Cancelada é fixa.
 - **RN-03.** A tarefa só aparece para quem está alocado no pipeline dela, exceto em Solicitações (quem pediu acompanha em qualquer pipeline).
 - **RN-04.** A tarefa não tem prioridade.
-- **RN-05.** Cancelar pede o motivo.
-- **RN-06.** Tarefa criada por automação é uma tarefa avulsa com origem "automação", sem prazo, e o histórico registra que a automação a criou.
+- **RN-05.** Cancelar pede o motivo. A tarefa recorrente não é cancelada: pode ser pausada somente dessa vez ou tirada da recorrência, e nesse caso fica em Cancelada.
+- **RN-06.** Tarefa criada por automação é uma tarefa avulsa com origem "automação", e o histórico registra que a automação a criou. Se a automação repete, o prazo é calculado e não muda (RN-07 de `03-prd-automacoes.md`); se é só uma vez por conta, nasce sem data final.
 - **RN-07.** Cores de status: Em andamento é azul e Aguardando aprovação é laranja, na Lista, no Quadro, no Calendário e na Gaveta.
 
 ### Exemplo de pipeline: Operações (coluna Aguardando aprovação)
@@ -162,7 +162,7 @@ Armazenamento do protótipo: tarefas em `nestcrm-tarefas-prototipo-v9`.
 9. A Gaveta não tem Encaminhar, "Pedida por", "Participantes" nem "Encaminhamentos".
 10. Pedir a tarefa a outra pessoa exige conta ou evento, e só quem está ligado a ele pode ser escolhido.
 11. Mover um card para outra coluna do mesmo papel registra "moveu a tarefa para …"; para outro papel, registra a mudança de status com desfazer.
-12. A tarefa criada por uma automação aparece na primeira coluna do pipeline escolhido, sem prazo, com o histórico "A automação … criou a tarefa".
+12. A tarefa criada por uma automação aparece na primeira coluna do pipeline escolhido, com o histórico "A automação … criou a tarefa". Se a automação repete, ela já vem com o prazo calculado; se é só uma vez por conta, vem sem data final.
 13. "Aguardando aprovação" aparece em laranja em todas as visões.
 
 ## 12. Fora desta versão
