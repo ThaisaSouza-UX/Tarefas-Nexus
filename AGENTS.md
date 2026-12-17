@@ -18,16 +18,17 @@ Espaço de design de produto do NestCRM, o CRM interno da Mamba. Não é o códi
 - Protótipo: abra `NestCRM-Prototype/NestCRM PrimeVue - Kauan.dc.html`. As telas estão em `nestops-*.js`.
 - Módulo de Tarefas: a base é a tela Tarefas (`NvTarefas`, em `NestCRM-Prototype/nestops-screens.js`), com os dados `TASKS`, `PRIO` e `STAGE` em `nestops-app.js`. O escopo atual é só a tarefa avulsa.
 - `NestCRM-Prototype/nestops-todo.js` (To do List) copia o Calendário do NestOps. Fica fora do escopo atual: mantenha a tarefa avulsa compatível com um espelhamento futuro entre as duas telas.
-- Como o NestOps funciona hoje: `modulo-tarefas/00-estrutura-atual-nestops.md` e `01-investigacao-codigo-nestops.md`.
+- Documentos organizados por feature em `features/<feature>/` (`tarefas`, `eventos`, `automacoes`, `pipelines`), cada uma com `prd/`, `propostas/`, `pesquisa/`, `revisoes-ux/` e um `README.md` de índice. O que vale para o projeto todo fica em `geral/` (análise do projeto, mudanças no PRD principal). Documento novo vai para a pasta da feature, não para `_bmad-output/`.
+- Como o NestOps funciona hoje: `features/tarefas/_privado/nestops/00-estrutura-atual-nestops.md` e `01-investigacao-codigo-nestops.md`.
 - Módulo de Eventos: não tem tela própria no protótipo. Usa a lista genérica `NvEntity` (rota `eventos`) e o detalhe `NvRecord`, com os dados da entidade `eventos` em `nestops-data.js`. Como `REC_META` não tem `eventos`, o detalhe de um evento não tem configuração. Eventos também aparece em Pipelines, no vínculo da tarefa (Tarefas), no agrupamento do To do e nos campos "Último evento", "Categoria evento" e "Ingressos" do lead.
-- Propostas em discussão: `propostas/` (por exemplo, `tarefas-filhas.md`: pedir parte do trabalho cria uma tarefa filha). Não são decisões; o PRD só muda com aprovação.
-- Revisões de usabilidade (Sally, BMad): `_bmad-output/ux-audit-tarefas/` e `_bmad-output/ux-audit-eventos/`. A de Eventos está em rascunho, parada na abertura.
+- Propostas em discussão: `features/<feature>/propostas/` (por exemplo, `features/tarefas/propostas/tarefas-filhas.md`: pedir parte do trabalho cria uma tarefa filha). Não são decisões; o PRD só muda com aprovação.
+- Revisões de usabilidade (Sally, BMad): `features/tarefas/revisoes-ux/` e `features/eventos/revisoes-ux/`. A de Eventos está em rascunho, parada na abertura.
 
 ## Repository
 
 - Remoto: `https://github.com/ThaisaSouza-UX/Tarefas-Nexus.git`, branch `main`. O repositório é **público**.
-- Ficam fora, pelo `.gitignore`: `NestCRM-Prototype/` e `_ds/` (dados reais de clientes e participantes), `modulo-tarefas/` (capturas e textos do NestOps com clientes, leads e contas reais) e `design-system/fonts/` (a licença da Satoshi não permite redistribuir).
-- `modulo-tarefas-publico/` é a cópia pública dos dois documentos de `modulo-tarefas/`: clientes trocados por exemplos fictícios, sem o domínio e sem os endereços de API do NestOps, e sem as capturas. A fonte de verdade continua em `modulo-tarefas/`: quando ela mudar, refaça a cópia com o mesmo cuidado.
+- Ficam fora, pelo `.gitignore`: `NestCRM-Prototype/` e `_ds/` (dados reais de clientes e participantes), `features/*/_privado/` (capturas e textos do NestOps e transcrições de entrevistas, com clientes, leads e contas reais) e `design-system/fonts/` (a licença da Satoshi não permite redistribuir).
+- `features/tarefas/nestops/` é a cópia pública dos dois documentos de `features/tarefas/_privado/nestops/`: clientes trocados por exemplos fictícios, sem o domínio e sem os endereços de API do NestOps, e sem as capturas. A fonte de verdade continua em `_privado/`: quando ela mudar, refaça a cópia com o mesmo cuidado.
 - Nunca faça commit de nomes de clientes, sellers, leads, contas ou participantes reais. Em textos que vão para o repositório, use exemplos fictícios.
 - Autor dos commits, configurado só neste repositório: `ThaisaSouza-UX` com o e-mail `noreply` do GitHub, nunca o e-mail pessoal.
 

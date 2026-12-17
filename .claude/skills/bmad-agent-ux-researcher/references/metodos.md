@@ -76,7 +76,7 @@ Padrões: comece com hipóteses, mas desafie as suposições; mantenha a objetiv
 
 - Comparação de funcionalidades, fluxos, padrões de design, benchmarks de usabilidade, posicionamento, lacunas, mapa de oportunidades, boas práticas.
 - Registre fonte e data de cada observação; concorrente fazendo algo não prova que serve ao nosso usuário.
-- Pesquisa externa ampla: `bmad-deep-recon`. Já existem benchmarks em `propostas/` (automações, pipelines, Eventos): leia antes.
+- Pesquisa externa ampla: `bmad-deep-recon`. Já existem benchmarks em `features/<feature>/propostas/` (automações, pipelines, Eventos): leia antes.
 
 ## Métodos complementares
 

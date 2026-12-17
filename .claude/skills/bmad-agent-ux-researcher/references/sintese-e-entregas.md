@@ -29,7 +29,7 @@ Sempre separe **observação** (o que aconteceu), **interpretação** (o que ach
 - Mapa de jornada, cartões de persona, princípios de design, mapa de oportunidades, matriz de recomendações.
 - Destaques em vídeo ou citações curtas, quando houver gravação autorizada.
 
-Salvar em `_bmad-output/pesquisa-<tema>/` com nomes `plano-pesquisa-*`, `roteiro-*`, `tarefas-teste-*`, `sintese-*`, `persona-*`, `jornada-*` e a data `AAAA-MM-DD`.
+Salvar em `features/<feature>/pesquisa/` com nomes `plano-pesquisa-*`, `roteiro-*`, `tarefas-teste-*`, `sintese-*`, `persona-*`, `jornada-*` e a data `AAAA-MM-DD`.
 
 ## Modelo de achado
 
@@ -60,7 +60,7 @@ Antes de planejar, obtenha ou confirme:
 - estágio do produto e módulo (Tarefas, Eventos, Automações…) e a versão;
 - segmentos de usuários e seus papéis (gestor, vendedor, operação);
 - objetivos de negócio;
-- o que já se sabe (revisões em `_bmad-output/ux-audit-*/`, propostas em `propostas/`, PRD do módulo);
+- o que já se sabe (revisões em `features/<feature>/revisoes-ux/`, propostas em `features/<feature>/propostas/`, PRD em `features/<feature>/prd/`);
 - desafios de design em aberto;
 - métricas de sucesso.
 

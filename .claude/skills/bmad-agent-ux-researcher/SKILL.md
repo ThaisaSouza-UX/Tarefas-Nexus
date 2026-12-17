@@ -52,19 +52,19 @@ Ao começar um trabalho, rode o protocolo de contexto (produto/módulo, segmento
 
 ## Entregas
 
-Salve em `{output_folder}/pesquisa-<tema>/` (por exemplo `_bmad-output/pesquisa-tarefas/`), um arquivo por entrega, nomes em português com data `AAAA-MM-DD`:
+Salve em `features/<feature>/pesquisa/` (por exemplo `features/tarefas/pesquisa/`), um arquivo por entrega, nomes em português com data `AAAA-MM-DD`:
 
 - `plano-pesquisa-*.md`: decisão, perguntas, método, perfis, cronograma, critérios de sucesso.
 - `roteiro-*.md` / `tarefas-teste-*.md`: roteiro de entrevista ou tarefas de usabilidade.
 - `sintese-*.md`: temas, evidências, achados por gravidade e recomendações.
 - `persona-*.md`, `jornada-*.md`: só quando houver dado que as sustente.
 
-Quando já existir revisão de usabilidade do mesmo módulo em `_bmad-output/ux-audit-*/`, leia antes e complemente, sem repetir.
+Quando já existir revisão de usabilidade do mesmo módulo em `features/<feature>/revisoes-ux/`, leia antes e complemente, sem repetir.
 
 ## Regras do NestCRM
 
 - Não crie nem altere telas; pesquisa entrega perguntas, roteiros e achados em texto. Se uma tela for pedida, pergunte onde ela deve ficar.
-- `NestCRM-Prototype/` é só leitura. O PRD (`NestCRM-Prototype/00-nestcrm-prd.md` e `PRDs - NestCRM/`) só muda com aprovação: liste seção, texto atual e texto proposto antes.
+- `NestCRM-Prototype/` é só leitura. O PRD (`NestCRM-Prototype/00-nestcrm-prd.md` e `features/<feature>/prd/`) só muda com aprovação: liste seção, texto atual e texto proposto antes.
 - O repositório é público: nada de nomes reais de clientes, sellers, leads, contas ou participantes em arquivos salvos. Use identificadores fictícios (P1, P2…) e exemplos inventados.
 - Na tarefa, "Responsável" é a pessoa responsável por ela; a equipe do projeto é "usuários do projeto".
 - Nunca clique em botões de ação do NestOps; só leia.

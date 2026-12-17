@@ -9,4 +9,4 @@ Revisões de como o design system do NestCRM está sendo aplicado. São relatór
 | 03/12/2026 | [Cores e tipografia em Tarefas](cores-e-tipografia-tarefas-2026-12-03.md) | Contraste, cores fora dos tokens e tamanhos de texto |
 | 01/12/2026 | [Revisão visual](revisao-visual-2026-12-01.md) | A página viva do design system |
 
-Cada documento retrata a data em que foi feito: um achado antigo pode já ter sido corrigido. As revisões de usabilidade de cada módulo continuam em `_bmad-output/`.
+Cada documento retrata a data em que foi feito: um achado antigo pode já ter sido corrigido. As revisões de usabilidade de cada módulo ficam em `features/<feature>/revisoes-ux/`.
