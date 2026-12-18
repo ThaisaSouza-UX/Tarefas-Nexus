@@ -3,7 +3,7 @@ title: "Tarefas — relatório geral das entrevistas"
 status: draft
 created: "2026-12-18"
 sources:
-  - "features/tarefas/_privado/entrevistas/ (seis transcrições, privadas)"
+  - "features/tarefas/_privado/entrevistas/ (sete transcrições, privadas)"
 substitui_parcialmente: "sintese-entrevistas-2026-12-15.md (que cobria só duas conversas)"
 ---
 
@@ -11,7 +11,7 @@ substitui_parcialmente: "sintese-entrevistas-2026-12-15.md (que cobria só duas 
 
 ## Como ler
 
-Seis conversas, com nove pessoas. Os nomes não aparecem porque o repositório é público.
+Sete conversas, com dez pessoas. Os nomes não aparecem porque o repositório é público.
 
 | Código | Quem (papel) | Formato |
 |---|---|---|
@@ -20,15 +20,16 @@ Seis conversas, com nove pessoas. Os nomes não aparecem porque o repositório �
 | E3 | Líder em São Paulo (usa muito o gerenciador de tarefas e os tickets) | Pedidos dele + demonstração |
 | E4 | Liderança e analista do Listing | Uso de hoje + demonstração |
 | E5 | Líder de squad (reunião semanal com gestores, Performance Score) | Uso de hoje + demonstração |
-| E6 | Gestor, ex-assessor estratégico | Dores de hoje + demonstração |
+| E6 | Assessor (cerca de 45 contas), também com atividades de gestor | Dores de hoje + demonstração |
+| E7 | Assessora da linha de frente, ex-gestora (cerca de 60 contas; organiza os pedidos ao gestor no Trello) | Uso de hoje + demonstração |
 
-**Limites:** as transcrições são automáticas e têm muitos erros. Algumas citações foram reconstruídas pelo sentido. Todas as conversas terminaram mostrando a proposta, e isso puxa para a concordância. A amostra é quase toda de liderança: **nenhum assessor da linha de frente foi ouvido**. E2 indicou uma assessora que usa Kanban, Notion e anotações em paralelo, e ela é a próxima entrevista óbvia.
+**Limites:** as transcrições são automáticas e têm muitos erros. Algumas citações foram reconstruídas pelo sentido. Todas as conversas terminaram mostrando a proposta, e isso puxa para a concordância. A amostra é quase toda de liderança. Há **dois assessores** (E6 e E7, esta indicada por E2), e os dois têm experiência como gestores. Ainda é pouco para representar os assessores.
 
 ---
 
 ## 1. Resumo
 
-1. **A dor número um é o cronômetro de 1min30 e a janelinha do timer.** Apareceu nas seis conversas. Ele trava quem faz tarefas rápidas, a janela não fecha e volta, e o pessoal acaba juntando os Brians para enviar no fim do dia. Com isso, a métrica de tempo que o cronômetro deveria gerar sai falsa (E2).
+1. **A dor número um é o cronômetro de 1min30 e a janelinha do timer.** Apareceu nas sete conversas. Ele trava quem faz tarefas rápidas, a janela não fecha e volta, e o pessoal acaba juntando os Brians para enviar no fim do dia. Com isso, a métrica de tempo que o cronômetro deveria gerar sai falsa (E2).
 2. **Os 100% semanais são inflados pelo "dono interno".** Quando a tarefa não se aplica (seller sem Full, com PriceBot ou que pediu para não mexer), ela fica na lista e alguém precisa dar "dono interno" para fechar o percentual. Tirar a tarefa da recorrência é difícil. O resultado são métricas imprecisas e tempo perdido (E1, E2, E5).
 3. **A priorização acontece fora do Nest.** Contas em queda ou platô, risco de churn, vencimento e reunião do assessor, tempo sem atendimento (no Listing): tudo isso vai para planilhas (uma por dia, a fila do Listing, uma planilha gerada por IA). Todos os perfis pediram ver isso **dentro** de Tarefas.
 4. **O contexto da conta está espalhado.** Para saber o que fazer, a pessoa consulta o log da semana anterior, o painel da conta, o Obsidian ou o Notion. A tela de Estratégia existe, mas está "escondida" e quase ninguém usa (E1, E2).
@@ -57,11 +58,12 @@ Seis conversas, com nove pessoas. Os nomes não aparecem porque o repositório �
 
 Ordenadas por quantas conversas trouxeram cada uma.
 
-### 3.1 Cronômetro de 1min30 e janela do timer (6 de 6)
+### 3.1 Cronômetro de 1min30 e janela do timer (7 de 7)
 - A espera de 1min30 trava tarefas que levam segundos: só avisar o seller, Full já feito, tirar banners de 700 contas (E1, E4).
 - Durante a espera a pessoa abre outra conta, se dispersa, e o "1min30 vira 15 minutos" (E1).
 - A janelinha "não fecha no X", volta quando a pessoa sai e entra na tela e às vezes prende o Alt+Tab (E1, E3, E6).
 - **Efeito colateral:** muitos guardam os Brians e enviam todos no fim do dia. O tempo registrado sai de ~1 min e não serve como métrica (E2). E4 diz que o ideal é "fazer a tarefa, mandar o Brian".
+- Quem trabalha com o bloco de notas termina a promoção e já segue para Ads; o cronômetro quebra esse ritmo e "a métrica veio poluída" (E7).
 - Ideias que surgiram: só medir a partir de X minutos (E1), botão "não mostrar mais" (E3), descartar os extremos na média (isso já é feito hoje, E1).
 
 ### 3.2 Tarefa que não se aplica precisa de "dono interno" (3 de 6, forte)
@@ -116,8 +118,15 @@ Ordenadas por quantas conversas trouxeram cada uma.
 - A partir de janeiro, a criação de imagens em massa (50 por conta) deixa esse fluxo inviável (E4).
 - A pré-visualização de imagens no Slack é a única coisa elogiada (E2).
 
-### 3.10 Ferramentas paralelas usadas hoje
-Obsidian (contexto por conta), Notion e Trello (organização e cópia dos Brians enviados, "por segurança"), Google Sheets (carteira dividida por dia, prioridade por cor), planilha montada por IA a partir da agenda do assessor, bloco de notas (Brians do dia), canvas e links fixados no Slack, documento de produtividade diária do Listing.
+### 3.10 Pedido do assessor fica sem retorno (1 de 7, E7)
+- O assessor abre o ticket, o gestor não responde e o pedido fica "num limbo". O Slack também não serve: "uma mensagem em cima da outra" (E7).
+- Para cobrar, E7 usa o Trello com o gestor: A fazer, Em execução, Aguardando, Em validação, Concluído, mais uma tag de prioridade.
+- No Trello, a descrição pode ser apagada sem deixar rastro. Por isso E7 registra tudo em comentários, que mostram quem apagou.
+- O aviso "não concluí os clientes X e Y" chega na sexta às 16h59 e se perde. E7 pede um alerta de **conta sem tarefa** há uma semana, sobretudo no "vale da morte". Tarefa atrasada não cobre esse caso.
+- O sistema de semanas A, B, C "voltava para a semana A" ao atualizar. A estratégia muda por mês (11/11, Black Friday), e o combinado com o seller é "até o dia tal" (E7).
+
+### 3.11 Ferramentas paralelas usadas hoje
+Obsidian (contexto por conta), Kanban no Trello para os pedidos ao gestor (E7), Notion e Trello (organização e cópia dos Brians enviados, "por segurança"), Google Sheets (carteira dividida por dia, prioridade por cor), planilha montada por IA a partir da agenda do assessor, bloco de notas (Brians do dia), canvas e links fixados no Slack, documento de produtividade diária do Listing.
 
 ---
 
@@ -148,6 +157,8 @@ Obsidian (contexto por conta), Notion e Trello (organização e cópia dos Brian
 - **Visão mensal do gerenciador**, que mostra o cronograma da conta como um todo (E4).
 - **Editar o Brian** (E4) e o **botão de contexto da conta** dentro da tarefa (E1).
 - Para os gestores de E1, o calendário "é a tela de conforto".
+- **Filtros salvos** do Nest, como um "Vale da morte" (contas que entraram há uns 4 meses) criado pela própria assessora (E7).
+- **Contexto da conta** como lugar único do registro: é ali que quem cobre as férias vai olhar (E7).
 
 ---
 
@@ -165,6 +176,8 @@ Obsidian (contexto por conta), Notion e Trello (organização e cópia dos Brian
 | Comentários com o Listing e aviso no Slack | "muito bom" (E1). Para E3, o encaminhamento "é complexo, mas o de hoje é muito confuso" |
 | Responsável preenchido pela função (designer da carteira) | "perfeito" (E4, E6) |
 | Kanban | Pedido espontâneo do Listing (E4) |
+| Anotações por conta e por tarefa (E7) | "maravilhoso", substituiria o Trello |
+| Tela como um todo (E7) | "muito, muito incrível", "muito visual" |
 | Visual parecido com o de hoje | "mais clean", "parecido com o ClickUp, só que sem limitação" (E5, E6) |
 
 ### Ajustes pedidos
@@ -182,11 +195,26 @@ Obsidian (contexto por conta), Notion e Trello (organização e cópia dos Brian
 12. **Brian revisado ao lado da anotação original**, para não perder o texto (E4).
 13. **Link fixado na anotação** para abrir páginas rápido em tarefas em massa (E4).
 14. **Encadear tarefas por função** (criar imagem → aprovar → aplicar) como alternativa a encaminhar, com SLA por etapa (debate em E4, E3 pediu o SLA).
+15. **Quadro só com os pedidos extras**: para o assessor, lista e quadro iguais é redundante. Combinado na conversa: um filtro para mostrar ou esconder as tarefas padrão (E7).
+16. **Status de acompanhamento** do pedido (aguardando, em validação), para o assessor cobrar (E7).
+17. **Alerta de conta sem tarefa** há uma semana ou mais (E7).
+18. **Filtros salvos** e tag de fase da conta (vale da morte), com ordem de prioridade combinada entre assessor e gestor: vale da morte antes de queda (E7).
+19. **Prioridade por cor** na linha da tarefa e poucas tags, idealmente uma por tarefa (E7).
+20. **Tag "Alinhado em reunião"**: uma tarefa avulsa da reunião junta os pedidos, e o gestor a conclui quando terminar tudo. Os gestores preferem receber tudo num só pedido, não um por tema (E7). Conversa com `../propostas/tarefas-filhas.md`.
+21. **Histórico da descrição e das anotações**: a estratégia muda, e o texto apagado precisa deixar rastro (E7).
 
 ### Preocupações
 - **Migração e histórico**: o que acontece com o que está aberto no fluxo antigo. E2 sugeriu dar um prazo para os assessores zerarem o fluxo, em vez de migrar à mão.
 - **Curva de adoção**: "o pessoal vai bater cabeça no começo" (E3), mas ninguém viu barreira grande (E5).
 - **Esconder de novo**: menções e estratégia correm o risco de ficar escondidas como hoje (E2).
+- **Confiança no sistema**: a instabilidade do NestOps faz as pessoas manterem ferramentas paralelas e pode frear a adoção (E7).
+
+### Contradições entre as conversas
+| Tema | Uma posição | Outra posição |
+|---|---|---|
+| Menções e comentários | Menções separadas e em destaque (E2) | Divisão confusa; prefere ver todos os comentários da conta juntos. Nem sabia que havia comentários nas tarefas (E7) |
+| Brian a partir das anotações | Pedido por E1 e E4. E6 pede outra coisa: autocompletar com dados do banco | Contra gerar das anotações: o trabalho é repetitivo e o bloco de notas já é o modelo. Na conversa, ficou decidido tirar a função (E7). O autocompletar de E6 não conflita com isso |
+| Onde registrar a comunicação | Comentários na tarefa (E1, E3) | Contexto da conta, lugar único (E7) |
 
 ---
 
@@ -214,12 +242,16 @@ Prioridade sugerida pela frequência e pelo impacto. **A decisão continua sendo
 | Média | Menções em destaque e notificação (sino e Slack) | E2, E3 |
 | Média | Brian com padrões editáveis e gerado das anotações, sem perder o original | E1, E4, E6 |
 | Média | Tarefa multiconta ou por seller; tarefa sem conta | E1, E5 |
+| Média | Acompanhar o pedido feito ao gestor (status, alerta de conta sem tarefa) | E7 |
+| Média | Filtros salvos e fase da conta (vale da morte) na priorização | E7 |
 | Média | Kanban | E4 (e o uso de Trello/Notion relatado por todos) |
 | Média | Formulário que não perde o conteúdo ao clicar fora | E1 |
 | Média | Revisar o catálogo de tarefas (juntar as otimizações, tirar a configuração do Full da recorrência) | E3 |
 | Baixa | Recorrência em tarefa extra; tarefa em massa ou sazonal | E4 |
 | Baixa | Performance Score por item e retroativo | E5 |
 | Baixa | Links fixados nas anotações | E4 |
+| Baixa | Prioridade por cor, limite de tags e tag "Alinhado em reunião" | E7 |
+| Baixa | Histórico da descrição e das anotações | E7 |
 
 ### Fora do escopo de Tarefas (registrar para outros módulos)
 - Fluxo de imagens do Listing em massa e aprovação pelo seller (E4, E5, E2).
@@ -234,7 +266,8 @@ Prioridade sugerida pela frequência e pelo impacto. **A decisão continua sendo
 
 ## 9. Próximos passos sugeridos
 
-1. **Ouvir assessores da linha de frente**, começando pela assessora indicada em E2. Hoje é a maior lacuna da amostra.
-2. Decidir o que fazer com o cronômetro. É a dor universal, e qualquer solução precisa preservar alguma métrica (E4 e a gestão querem comparar).
-3. Validar o bloco de prioridade no Resumo e a lista como fila com gestores e com o Listing, que têm critérios diferentes.
-4. Atualizar o mapa de pain points (`mapa-pain-points-2026-12-15.md`) e o plano de ação com as quatro conversas novas, **depois da aprovação**.
+1. **Ouvir mais assessores da linha de frente.** E6 e E7 concordam nos alertas de priorização. Os pontos que só E7 trouxe (quadro só com extras, alerta de conta sem tarefa) precisam ser confirmados com outros.
+2. **Resolver as contradições** (menções, Brian a partir das anotações, onde registrar a comunicação) antes de fechar a tela.
+3. Decidir o que fazer com o cronômetro. É a dor universal, e qualquer solução precisa preservar alguma métrica (E4 e a gestão querem comparar).
+4. Validar o bloco de prioridade no Resumo e a lista como fila com gestores e com o Listing, que têm critérios diferentes.
+5. Atualizar o mapa de pain points (`mapa-pain-points-2026-12-15.md`) e o plano de ação com as cinco conversas novas, **depois da aprovação**.
