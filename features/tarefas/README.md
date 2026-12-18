@@ -16,7 +16,8 @@ Estado: desenho da v0.10.0 fechado em 17/12/2026, no canvas "NestCRM — Tarefas
 
 ## Pesquisa
 - Roteiros: [completo](pesquisa/roteiro-entrevista-uso-atual-2026-12-15.md) · [30 min](pesquisa/roteiro-entrevista-uso-atual-30min-2026-12-15.md)
-- [Síntese das entrevistas](pesquisa/sintese-entrevistas-2026-12-15.md)
+- [Relatório geral das seis entrevistas](pesquisa/relatorio-geral-entrevistas-2026-12-18.md) (18/12)
+- [Síntese das entrevistas](pesquisa/sintese-entrevistas-2026-12-15.md) (só as duas primeiras)
 - [Mapa de pain points](pesquisa/mapa-pain-points-2026-12-15.md) · [Reavaliação](pesquisa/reavaliacao-pain-points-2026-12-16.md)
 - [Plano de ação — dores em comum](pesquisa/plano-acao-dores-comuns-2026-12-16.md)
 - Transcrições: `_privado/entrevistas/` (fora do git)

@@ -61,6 +61,9 @@ Quando nenhuma tarefa da pessoa tem prazo no período, a tabela mostra "Nada no 
   - **Pedir aprovação**
   - **Pedir feedback** (nota de 0 a 10)
   - **Pedir uma informação**
+- **Tipo de envio:** há só duas opções, e não existe envio diário.
+  - **Envio programado:** a mensagem vai para o seller às 6h30 do dia seguinte à conclusão.
+  - **Registro interno:** a mensagem não vai para o seller e fica só registrada na tarefa.
 - O texto pode ser editado. "Restaurar o modelo" desfaz as edições e "Copiar" copia a mensagem.
 - O botão final diz **"Concluir e enviar"**. Se o envio for desmarcado, ele volta a ser "Concluir tarefa".
 - A mensagem fica registrada na Discussão como "Enviou ao seller" e entra no histórico da tarefa.
