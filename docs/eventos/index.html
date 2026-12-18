@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NestCRM · Eventos (protótipo)</title>
+<meta name="description" content="Protótipo navegável da tela de Eventos do NestCRM, com dados fictícios.">
+<style>
+:root{
+  --bg-app:#FAFAFA;--bg-surface:#FFFFFF;--bg-subtle:#F5F5F5;--border:#E5E5E5;--text:#171717;--muted:#737373;
+  --primary:#4C10AD;--primary-hover:#440E9A;--on-primary:#FFFFFF;--hl-bg:#F3ECFD;--hl-text:#440E9A;--hover:rgba(0,0,0,.045);
+  --input-border:#8A8A8A;--ok-bg:#DCFCE7;--ok-fg:#15803D;--info-bg:#E0F2FE;--info-fg:#0369A1;--warn-bg:#FFEDD5;--warn-fg:#C2410C;
+  --neu-bg:#F5F5F5;--neu-fg:#525252;--err-fg:#B91C1C;--danger-solid:#B91C1C;--scrim:rgba(0,0,0,.5);
+  --shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:20px;color:var(--text);background:var(--bg-app)}
+button{font:inherit;color:inherit}
+h1,h2,h3{margin:0}
+.proto{background:var(--hl-bg);color:var(--hl-text);font-size:12px;line-height:16px;padding:8px 24px;text-align:center}
+.app{max-width:1280px;margin:0 auto;padding:24px;display:flex;flex-direction:column;gap:16px}
+.ph{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ph h1{font-size:24px;line-height:32px;flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--border);background:var(--bg-surface);cursor:pointer;white-space:nowrap;font-weight:500}
+.btn:hover{background:var(--bg-subtle)}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}.btn.primary:hover{background:var(--primary-hover)}
+.btn.ghost{border-color:transparent;background:transparent}.btn.ghost:hover{background:var(--hover)}
+.btn.sm{height:32px;padding:0 12px;font-size:13px}
+.btn.icon{width:40px;padding:0}.btn.sm.icon{width:32px}
+.btn.danger{background:var(--danger-solid);border-color:var(--danger-solid);color:#fff}
+.btn.dout{color:var(--err-fg)}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;align-items:start}
+.card{background:var(--bg-surface);border:1px solid var(--border);border-radius:12px}
+.side{padding:8px;display:flex;flex-direction:column;gap:2px}
+.side button{display:flex;align-items:center;gap:8px;border:0;background:transparent;text-align:left;padding:8px 12px;border-radius:8px;cursor:pointer}
+.side button:hover{background:var(--hover)}.side button.on{background:var(--hl-bg);color:var(--hl-text);font-weight:600}
+.side .c{margin-left:auto;font-size:12px;color:var(--muted)}
+.main{padding:16px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border)}
+.tab{border:0;background:transparent;padding:8px 12px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;display:inline-flex;gap:6px;align-items:center;color:var(--muted);font-weight:500}
+.tab.on{color:var(--primary);border-bottom-color:var(--primary)}
+.tab .n{font-size:12px;line-height:16px;font-weight:700;background:var(--neu-bg);color:var(--neu-fg);border-radius:9999px;padding:0 8px}
+.tbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.inp{height:40px;border:1px solid var(--input-border);border-radius:8px;display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--muted);background:var(--bg-surface);flex:0 1 340px}
+.inp input{border:0;outline:0;background:transparent;font:inherit;color:var(--text);width:100%}
+.badge{background:var(--primary);color:var(--on-primary);font-size:12px;line-height:16px;font-weight:700;border-radius:9999px;padding:0 8px}
+.t{display:inline-flex;align-items:center;font-size:12px;line-height:16px;font-weight:600;border-radius:9999px;padding:2px 8px;white-space:nowrap}
+.t-ok{background:var(--ok-bg);color:var(--ok-fg)}.t-info{background:var(--info-bg);color:var(--info-fg)}.t-warn{background:var(--warn-bg);color:var(--warn-fg)}.t-neu{background:var(--neu-bg);color:var(--neu-fg)}.t-hl{background:var(--hl-bg);color:var(--hl-text)}
+.t-err{background:color-mix(in srgb,var(--err-fg) 12%,transparent);color:var(--err-fg)}
+.mut{color:var(--muted)}.help{font-size:12px;line-height:16px;color:var(--muted);margin:0}
+.lgh{align-self:flex-start;font-size:12px;line-height:16px;font-weight:700;padding:4px 12px;border-radius:9999px;margin:8px 0 4px}
+.lgh.fut{background:var(--hl-bg);color:var(--hl-text)}.lgh.past{background:var(--neu-bg);color:var(--neu-fg)}
+.elist{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.erow{display:grid;grid-template-columns:72px minmax(0,1fr) auto auto;gap:12px;align-items:center;min-height:64px;padding:8px 16px;border-top:1px solid var(--border)}
+.erow:first-child{border-top:0}.erow:hover{background:var(--hover)}
+.dt{display:flex;flex-direction:column;font-variant-numeric:tabular-nums}.dt span{font-size:12px;color:var(--neu-fg)}
+.mtt{display:flex;flex-direction:column;gap:2px;min-width:0}.mtt span{font-size:12px;color:var(--neu-fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rop{border:0;background:transparent;padding:0;text-align:left;font-weight:600;cursor:pointer}.rop:hover{color:var(--primary)}
+.erow.canc .rop{text-decoration:line-through;color:var(--muted)}
+.racts{display:flex}
+.empty{padding:32px;text-align:center;color:var(--muted)}
+/* página do evento */
+.dh{padding:16px 24px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:8px}
+.back{border:0;background:transparent;padding:0;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:4px;align-self:flex-start}
+.back:hover{color:var(--primary)}
+.dh h2{font-size:24px;line-height:32px}
+.hrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.db{padding:16px 24px;display:flex;flex-direction:column;gap:16px}
+.note{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;background:var(--neu-bg);color:var(--neu-fg)}
+.note.info{background:var(--info-bg);color:var(--info-fg)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{border:1px solid var(--border);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:4px}
+.kpi .k{font-size:12px;color:var(--muted)}.kpi .v{font-size:24px;line-height:32px;font-weight:700;font-variant-numeric:tabular-nums}.kpi .v small{font-size:14px;font-weight:400;color:var(--muted)}
+.meter{height:8px;border-radius:9999px;background:var(--bg-subtle);overflow:hidden;border:1px solid var(--border)}.meter i{display:block;height:100%;background:var(--primary)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.gcard{border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.gcard h3{font-size:16px;line-height:24px}
+.hbar{display:grid;grid-template-columns:120px minmax(0,1fr) 72px;gap:12px;align-items:center;font-size:13px}
+.hbar .vl{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}.hbar .vl b{color:var(--text)}
+.dnw{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.dnut{width:144px;height:144px;border-radius:50%;flex:none;display:grid;place-items:center;position:relative}
+.dnut::before{content:"";position:absolute;inset:24px;border-radius:50%;background:var(--bg-surface)}
+.dnut span{position:relative;display:flex;flex-direction:column;align-items:center}.dnut b{font-size:24px;line-height:32px}.dnut small{font-size:12px;color:var(--muted)}
+.dleg{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;flex:1;min-width:180px}
+.dleg li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center}
+.dleg i{width:12px;height:12px;border-radius:3px}.dleg .vl{color:var(--muted);font-variant-numeric:tabular-nums}.dleg .vl b{color:var(--text)}
+.kvl{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 16px}.kvl .k{color:var(--muted)}
+.chips{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fchip{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 4px 0 8px;border-radius:9999px;background:var(--hl-bg);color:var(--hl-text);font-size:12px;font-weight:500}
+.fchip button{border:0;background:transparent;width:22px;height:22px;border-radius:50%;cursor:pointer}
+.fchip button:hover{background:var(--hover)}
+/* listas */
+.lt{overflow-x:auto;border:1px solid var(--border);border-radius:12px}
+.lr{display:grid;align-items:center;gap:12px;padding:8px 12px;border-top:1px solid var(--border);min-width:max-content}
+.lr.lh{border-top:0;background:var(--bg-subtle);font-size:12px;line-height:16px;font-weight:700;color:var(--muted)}
+.lr.lc{grid-template-columns:200px 180px 210px 100px 130px 96px 150px 130px 140px 96px}
+.lr.lp{grid-template-columns:20px 200px 180px 210px 100px 130px 96px 150px 130px 140px 110px 190px}
+.lr>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.lnm{display:flex;flex-direction:column}.lnm small{font-size:12px;line-height:16px;color:var(--muted)}
+.tn{font-variant-numeric:tabular-nums}
+.lr input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:var(--primary)}
+.pact{display:flex;gap:4px;justify-content:flex-end}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.fbar{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:44;display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:calc(100vw - 32px);padding:8px 8px 8px 16px;border-radius:12px;background:var(--bg-subtle);border:1px solid var(--border);box-shadow:var(--shadow)}
+.fbar .sep{width:1px;height:24px;background:var(--border)}
+/* painéis */
+.scrim{position:fixed;inset:0;background:var(--scrim);z-index:40;border:0}
+.catch{position:fixed;inset:0;z-index:45;background:transparent;border:0}
+.fpop{position:fixed;top:0;right:0;bottom:0;width:360px;max-width:100vw;background:var(--bg-surface);border-left:1px solid var(--border);box-shadow:var(--shadow);z-index:47;display:flex;flex-direction:column}
+.fhd{display:flex;align-items:center;gap:8px;min-height:56px;padding:0 16px;border-bottom:1px solid var(--border);font-size:16px}.fhd .btn{margin-left:auto}
+.fbody{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.ffoot{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--border)}
+.fsec+.fsec{border-top:1px solid var(--border);padding-top:8px}
+.fah{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:4px 8px;border:0;border-radius:8px;background:transparent;font-weight:600;text-align:left;cursor:pointer}
+.fah:hover{background:var(--hover)}.fah .badge{margin-left:auto}.fah svg{margin-left:auto;transition:transform .12s}.fah .badge+svg{margin-left:8px}.fah.open svg{transform:rotate(180deg)}
+.fab{display:flex;flex-direction:column;gap:2px;padding:0 0 8px}
+.fab label{display:flex;align-items:center;gap:12px;min-height:40px;padding:0 8px;border-radius:8px;cursor:pointer}.fab label:hover{background:var(--hover)}
+.fdr{display:flex;gap:8px;padding:4px 8px}.fdr label{flex:1;display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.drw{position:fixed;top:0;right:0;bottom:0;width:560px;max-width:100%;background:var(--bg-surface);z-index:41;display:flex;flex-direction:column;box-shadow:var(--shadow);border-left:1px solid var(--border)}
+.drw .dbody{flex:1;overflow:auto;padding:16px 24px;display:flex;flex-direction:column;gap:16px}
+.drw .dfoot{display:flex;gap:8px;justify-content:flex-end;padding:16px 24px;border-top:1px solid var(--border)}
+.fld{display:flex;flex-direction:column;gap:4px}.fld>span{font-size:13px;font-weight:600}
+.tin,.fld select,.fdr input{height:40px;border:1px solid var(--input-border);border-radius:8px;background:var(--bg-surface);color:var(--text);font:inherit;padding:0 12px;width:100%}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.err{color:var(--err-fg);font-size:12px}
+.dlg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:50;background:var(--bg-surface);border-radius:12px;box-shadow:var(--shadow);padding:24px;width:440px;max-width:calc(100vw - 32px);display:flex;flex-direction:column;gap:12px}
+.dlg .acts{display:flex;gap:8px;justify-content:flex-end}
+.hm{position:absolute;right:0;top:44px;z-index:48;min-width:180px;background:var(--bg-surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);padding:4px;display:flex;flex-direction:column}
+.hm button{border:0;background:transparent;text-align:left;padding:8px 12px;border-radius:6px;cursor:pointer}.hm button:hover{background:var(--hover)}.hm .dout{color:var(--err-fg)}
+.toast{position:fixed;left:24px;bottom:24px;z-index:60;background:#171717;color:#fff;padding:12px 16px;border-radius:8px;box-shadow:var(--shadow);max-width:420px}
+@media (max-width:960px){.layout{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row;overflow-x:auto}.side button{white-space:nowrap}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:720px){.app{padding:12px}.erow{grid-template-columns:56px minmax(0,1fr)}.erow .ltag,.erow .racts{grid-column:2}.kvl{grid-template-columns:minmax(0,1fr)}.row2{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="proto">Protótipo navegável do NestCRM (módulo Eventos). Todos os dados são fictícios e nada é salvo: ao recarregar a página, tudo volta ao início.</div>
+<div class="app" id="app"></div>
+<script>
+(function(){
+'use strict';
+/* ---------- dados fictícios ---------- */
+var TODAY = '2026-12-18';
+var CATS = [
+  { id:'vj', n:'Virada de Jogo', regra:{ casa:'mesant' }, regraTxt:'clientes que entraram no mês anterior ao evento' },
+  { id:'pa', n:'Partida Acelerada', regra:{ prod:'Sprint' }, regraTxt:'clientes do Sprint (escolha a região)' },
+  { id:'mt', n:'Master', regra:{ prod:'Master' }, regraTxt:'clientes com o produto Master' },
+  { id:'ac', n:'Academy', regra:{ prod:'Academy' }, regraTxt:'clientes do Academy (exemplo a validar)' },
+  { id:'ob', n:'Onboarding', regra:{ casa:'0-3' }, regraTxt:'clientes com até 3 meses de casa (exemplo a validar)' }
+];
+var SEGS = ['Alimentos','Autopeças','Beleza','Casa e decoração','Distribuição','Eletrônicos','Infantil','Moda','Pet','Varejo'];
+var REGS = ['São Paulo/SP','Campinas/SP','Santos/SP','Curitiba/PR','Belo Horizonte/MG','Rio de Janeiro/RJ','Porto Alegre/RS','Florianópolis/SC'];
+var PRODS = ['Sprint','Assessoria','Academy','Master'];
+var FATS = ['Até R$ 50 mil','R$ 50 a 200 mil','R$ 200 a 500 mil','Acima de R$ 500 mil'];
+var FUNCS = ['Sócio','Sócia','Gerente de e-commerce','Analista de marketplace','Diretora comercial'];
+var ASSES = ['Ana B.','Bruno M.','Carla T.','Diego R.'];
+var FN = ['Lucas','Bianca','Tiago','Renata','Júlio','Sofia','Marcos','Helena','Igor','Paula','Rafael','Camila','André','Larissa','Pedro','Beatriz','Felipe','Mariana','Gustavo','Aline','Rodrigo','Natália','Eduardo','Vanessa','Fábio','Júlia','Leandro','Patrícia','Vitor','Débora','Caio','Isabela','Henrique','Lívia','Otávio','Tatiana'];
+var LN = ['Prado','Ferraz','Moura','Alves','Castro','Lins','Vidal','Duarte','Bastos','Reis','Torres','Nunes','Rocha','Lima','Freitas','Campos'];
+var EMP = ['Loja Horizonte','Empório Aurora','Ponto Primavera','Rede Nova Era','Casa Brisa','Vila Sol','Atelier Lumen','TechNorte','Mercado Ipê','Doce Vale','Estilo Leve','Pet Feliz','Auto Mais','Bebê Lua','Lar Doce','Bella Pele','Grão Fino','Moda Rio'];
+function p2(n){ return String(n).padStart(2,'0'); }
+function addM(s, m){ var a = s.split('-'), d = new Date(+a[0], +a[1] - 1 + m, Math.min(+a[2], 28)); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
+var CLIS = FN.map(function(f, i){
+  var ent = addM('2026-12-10', -((i * 7) % 30) - (i % 3 === 0 ? 0 : 1));
+  if (i % 9 === 4) ent = '';
+  return { id:'c' + i, nome:f + ' ' + LN[i % LN.length], func:FUNCS[i % FUNCS.length], resp: i % 4 === 0,
+    emp:EMP[i % EMP.length] + (i >= EMP.length ? ' ' + ['Digital','Store','Online'][i % 3] : ''),
+    tel:'(11) 90000-00' + p2(i), mail:f.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'') + '@exemplo.com',
+    as:ASSES[i % 4], ent:ent, prod:PRODS[i % 4], fat:FATS[i % 4], seg: i % 11 === 6 ? '' : SEGS[i % SEGS.length], reg:REGS[(i * 3) % REGS.length] };
+});
+var CLI = {}; CLIS.forEach(function(c){ CLI[c.id] = c; });
+var uid = 100;
+function mkPart(ids, kind){
+  return ids.map(function(cid, j){
+    var r = j % 5 === 0 ? 'conv' : (j % 7 === 3 ? 'nao' : 'conf');
+    var pr = kind === 'real' && r === 'conf' ? (j % 6 === 2 ? 'falt' : 'pres') : '';
+    return { c:cid, rsp:r, pr:pr };
+  });
+}
+function pick(n, off){ var r = []; for (var i = 0; i < n; i++) r.push('c' + ((off + i * 5) % CLIS.length)); return r.filter(function(v, i, a){ return a.indexOf(v) === i; }); }
+var INFO_BASE = { cont:'Diagnóstico e plano de ação', mkt:'Mercado Livre' };
+var EVS = [
+  { cat:'vj', t:'Virada de Jogo · Janeiro', data:'2027-01-14', hi:'09:00', hf:'18:00', fmt:'Presencial', local:'Auditório Centro, São Paulo', reg:'São Paulo/SP', cap:40, val:0, part:pick(22, 1) },
+  { cat:'pa', t:'Partida Acelerada · Curitiba', data:'2026-12-22', hi:'14:00', hf:'18:00', fmt:'Presencial', local:'Espaço Batel, Curitiba', reg:'Curitiba/PR', cap:25, val:150, part:pick(14, 3) },
+  { cat:'ac', t:'Academy · Turma de dezembro', data:'2026-12-18', hi:'19:00', hf:'21:00', fmt:'Online', local:'Sala virtual', reg:'', cap:0, val:0, part:pick(18, 2) },
+  { cat:'mt', t:'Master · Encontro anual', data:'2027-02-05', hi:'09:00', hf:'17:00', fmt:'Híbrido', local:'Hotel Paulista, São Paulo', reg:'São Paulo/SP', cap:60, val:490, part:pick(30, 4) },
+  { cat:'ob', t:'Onboarding · Boas-vindas', data:'2026-12-10', hi:'10:00', hf:'12:00', fmt:'Online', local:'Sala virtual', reg:'', cap:0, val:0, part:pick(12, 5), real:true },
+  { cat:'vj', t:'Virada de Jogo · Dezembro', data:'2026-12-03', hi:'09:00', hf:'18:00', fmt:'Presencial', local:'Auditório Centro, São Paulo', reg:'São Paulo/SP', cap:40, val:0, part:pick(26, 7), real:true },
+  { cat:'pa', t:'Partida Acelerada · Campinas', data:'2026-11-19', hi:'14:00', hf:'18:00', fmt:'Presencial', local:'Hub Cambuí, Campinas', reg:'Campinas/SP', cap:25, val:150, part:pick(16, 6), canc:'Baixa adesão' },
+  { cat:'ac', t:'Academy · Turma de novembro', data:'2026-11-12', hi:'19:00', hf:'21:00', fmt:'Online', local:'Sala virtual', reg:'', cap:0, val:0, part:pick(20, 8), real:true },
+  { cat:'mt', t:'Master · Mesa de resultados', data:'2026-12-16', hi:'15:00', hf:'17:00', fmt:'Presencial', local:'Escritório Vila Olímpia, São Paulo', reg:'São Paulo/SP', cap:20, val:0, part:pick(15, 9) }
+].map(function(e){
+  return { id:'e' + (uid++), cat:e.cat, t:e.t, data:e.data, hi:e.hi, hf:e.hf, fmt:e.fmt, local:e.local, reg:e.reg, cap:e.cap, val:e.val,
+    info:Object.assign({}, INFO_BASE), part:mkPart(e.part, e.real ? 'real' : ''), s: e.canc ? 'canc' : (e.real ? 'real' : ''), cancMot:e.canc || '', obs:[], anx:[] };
+});
+
+/* ---------- estado ---------- */
+var S = { cat:'', ltab:'prox', lq:'', view:null, etab:'det', hm:false, drw:null, dlg:null, toast:'',
+  gq:'', gf:'todos', gfOpen:false, gfAc:true, psel:[], pq:'', cf:null, cfOpen:false, cfAc:{} };
+var tt = null;
+function set(p){ Object.assign(S, p); render(); }
+function toast(t){ clearTimeout(tt); S.toast = t; render(); tt = setTimeout(function(){ S.toast = ''; render(); }, 3500); }
+
+/* ---------- utilidades ---------- */
+var MES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+var WD = ['dom','seg','ter','qua','qui','sex','sáb'];
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; }); }
+function dd(s){ if (!s) return '—'; var a = s.split('-'); return a[2] + '/' + a[1] + '/' + a[0]; }
+function ddS(s){ var a = s.split('-'); return a[2] + '/' + a[1]; }
+function wd(s){ var a = s.split('-'); return WD[new Date(+a[0], +a[1] - 1, +a[2]).getDay()]; }
+function catOf(id){ return CATS.filter(function(c){ return c.id === id; })[0] || { id:'av', n:'Avulso' }; }
+function evOf(id){ return EVS.filter(function(e){ return e.id === id; })[0] || null; }
+function sit(e){
+  if (e.s === 'canc') return ['canc','Cancelado','t-err'];
+  if (e.s === 'real') return ['real','Realizado','t-ok'];
+  if (e.data > TODAY) return ['prox','Próximo','t-info'];
+  if (e.data === TODAY) return ['hoje','Hoje','t-hl'];
+  return ['pend','Presença pendente','t-warn'];
+}
+function nums(e){ var n = { conv:0, conf:0, nao:0, pres:0, falt:0 }; e.part.forEach(function(p){ n[p.rsp]++; if (p.pr) n[p.pr]++; }); n.pess = e.part.length; return n; }
+function meses(s){ if (!s) return null; var a = s.split('-'), b = TODAY.split('-'); var m = (+b[0] - +a[0]) * 12 + (+b[1] - +a[1]); if (+b[2] < +a[2]) m--; return Math.max(0, m); }
+function casaTxt(m){ return m === null ? 'sem data' : (m < 1 ? 'menos de 1 mês' : (m < 12 ? m + (m === 1 ? ' mês' : ' meses') + ' de casa' : Math.floor(m / 12) + (m < 24 ? ' ano' : ' anos') + ' de casa')); }
+function ini(n){ return n.split(' ').map(function(x){ return x[0]; }).slice(0, 2).join(''); }
+function brl(v){ return v ? 'R$ ' + Number(v).toFixed(2).replace('.', ',') : 'Gratuito'; }
+var IC = {
+  search:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  fun:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16l-6 8v6l-4-2v-4z"/></svg>',
+  x:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  chev:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+  pen:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>',
+  dup:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
+  del:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
+  dots:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>',
+  plus:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  imp:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+  exp:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></svg>',
+  left:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>'
+};
+/* paleta de gráfico: fora dos tokens do DS; evita as cores de estado */
+var CHART = ['#6215E0','#0E7490','#BE185D','#475569','#A06EF2','#0F766E'];
+
+/* ---------- ações (delegação por data-a) ---------- */
+var A = {};
+document.addEventListener('click', function(ev){
+  var el = ev.target.closest('[data-a]'); if (!el) return;
+  var f = A[el.getAttribute('data-a')]; if (f) { ev.preventDefault(); f(el.getAttribute('data-v'), el); }
+});
+document.addEventListener('input', function(ev){
+  var el = ev.target; var k = el.getAttribute('data-in'); if (!k) return;
+  if (k === 'lq' || k === 'gq' || k === 'pq') { S[k] = el.value; render(); var n = document.querySelector('[data-in="' + k + '"]'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }
+});
+document.addEventListener('change', function(ev){
+  var el = ev.target; var k = el.getAttribute('data-ch'); if (!k) return;
+  var f = A[k]; if (f) f(el.value, el);
+});
+document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') { if (S.dlg) set({ dlg:null }); else if (S.drw) set({ drw:null }); else if (S.cfOpen || S.gfOpen || S.hm) set({ cfOpen:false, gfOpen:false, hm:false }); } });
+
+A.cat = function(v){ set({ cat:v }); };
+A.ltab = function(v){ set({ ltab:v }); };
+A.open = function(v){ set({ view:v, etab:'det', hm:false, psel:[], gq:'', gf:'todos', pq:'', cf:null }); window.scrollTo(0, 0); };
+A.back = function(){ set({ view:null, hm:false }); };
+A.etab = function(v){ set({ etab:v, psel:[] }); };
+A.hm = function(){ set({ hm:!S.hm }); };
+A.newEv = function(){ openForm(null, null); };
+A.edit = function(v){ openForm(v, null); };
+A.dup = function(v){ openForm(null, v); };
+A.del = function(v){ set({ hm:false, dlg:{ k:'del', id:v } }); };
+A.cancEv = function(v){ set({ hm:false, dlg:{ k:'canc', id:v, mot:'' } }); };
+A.reat = function(v){ var e = evOf(v); e.s = ''; e.cancMot = ''; S.hm = false; toast('Evento reativado. Os convidados e as respostas continuam como estavam.'); };
+A.dlgNo = function(){ set({ dlg:null }); };
+A.dlgYes = function(){
+  var d = S.dlg, e = evOf(d.id);
+  if (d.k === 'del') { EVS = EVS.filter(function(x){ return x.id !== d.id; }); S.dlg = null; S.view = null; toast('Evento excluído.'); return; }
+  if (d.k === 'canc') { var m = document.getElementById('cmot'); if (!m.value) { m.focus(); return; } e.s = 'canc'; e.cancMot = m.value; S.dlg = null; toast('Evento cancelado.'); return; }
+};
+A.imp = function(){ toast('Importar: envie uma planilha com nome e e-mail. No protótipo, a importação não roda.'); };
+A.expG = function(){ toast('CSV com ' + evOf(S.view).part.length + ' convidados e todas as colunas. No protótipo, o arquivo não é gerado.'); };
+A.expC = function(){ toast('CSV com ' + elegiveis(evOf(S.view)).length + ' clientes da lista. No protótipo, o arquivo não é gerado.'); };
+/* convidados */
+A.gfOpen = function(){ set({ gfOpen:!S.gfOpen }); };
+A.gfAc = function(){ set({ gfAc:!S.gfAc }); };
+A.gf = function(v){ set({ gf:v, psel:[] }); };
+A.gfReset = function(){ set({ gf:'todos', gq:'', psel:[] }); };
+A.gqX = function(){ set({ gq:'' }); };
+A.sel = function(v){ var i = S.psel.indexOf(v); if (i < 0) S.psel.push(v); else S.psel.splice(i, 1); render(); };
+A.selAll = function(){ var ids = convidadosVis(evOf(S.view)).map(function(p){ return p.c; }); S.psel = S.psel.length === ids.length ? [] : ids; render(); };
+A.selX = function(){ set({ psel:[] }); };
+A.lote = function(v){
+  var e = evOf(S.view), kv = v.split(':'), n = 0, semVaga = 0;
+  e.part.forEach(function(p){ if (S.psel.indexOf(p.c) < 0) return;
+    if (kv[0] === 'rsp' && kv[1] === 'conf' && p.rsp !== 'conf' && e.cap && nums(e).conf >= e.cap) { semVaga++; return; }
+    p[kv[0]] = kv[1]; n++; });
+  var rot = { 'rsp:conf':'confirmado', 'rsp:nao':'recusado', 'pr:pres':'compareceu', 'pr:falt':'faltou' }[v];
+  S.psel = []; toast(n + (n === 1 ? ' pessoa: ' : ' pessoas: ') + rot + '.' + (semVaga ? ' ' + semVaga + ' sem vaga.' : ''));
+};
+A.um = function(v){ var kv = v.split(':'), e = evOf(S.view); e.part.forEach(function(p){ if (p.c === kv[2]) p[kv[0]] = (p[kv[0]] === kv[1] && kv[0] === 'pr') ? '' : kv[1]; }); render(); };
+/* elegíveis */
+A.cfOpen = function(){ set({ cfOpen:!S.cfOpen }); };
+A.cfAc = function(v){ S.cfAc[v] = !acOpen(v); render(); };
+A.cfPick = function(v){ var kv = v.split(':'); var c = cfOf(evOf(S.view)); c[kv[0]] = kv[1]; S.cf = c; render(); };
+A.cfDate = function(v, el){ var c = cfOf(evOf(S.view)); c[el.getAttribute('data-k')] = el.value; S.cf = c; render(); };
+A.cfRegra = function(){ set({ cf:null }); };
+A.cfLimpar = function(){ set({ cf:{} , pq:'' }); };
+A.cfX = function(v){ var c = cfOf(evOf(S.view)); if (v === 'ent') { c.entDe = ''; c.entAte = ''; } else if (v === 'q') { S.pq = ''; } else c[v] = ''; S.cf = c; render(); };
+A.inv = function(v){ var e = evOf(S.view); e.part.push({ c:v, rsp:'conv', pr:'' }); toast(CLI[v].nome + ' foi convidado. Entra como Pendente.'); };
+A.invAll = function(){ var e = evOf(S.view), l = elegiveis(e); l.forEach(function(c){ e.part.push({ c:c.id, rsp:'conv', pr:'' }); }); toast(l.length + ' clientes convidados. Entram como Pendentes.'); };
+/* formulário */
+A.drwX = function(){ set({ drw:null }); };
+A.fCat = function(v){ var f = S.drw.f; f.cat = v; var t = tplOf(v); if (t && !S.drw.id && !S.drw.dup) Object.assign(f, fromEv(t), { cat:v, data:'' }); S.drw.tpl = t ? t.id : ''; render(); };
+A.fSave = function(){
+  var f = readForm(); var d = S.drw;
+  if (!f.cat || !f.data) { d.tried = true; d.f = f; render(); return; }
+  if (d.id) { Object.assign(evOf(d.id), f); S.drw = null; toast('Evento de ' + dd(f.data) + ' salvo.'); return; }
+  var ne = Object.assign({ id:'e' + (uid++), part:[], s:'', cancMot:'', obs:[], anx:[] }, f);
+  EVS.push(ne); S.drw = null; S.view = ne.id; S.etab = 'eleg'; S.cf = null; toast('Evento criado. Convide pela aba Clientes elegíveis.');
+};
+A.obs = function(){ var t = document.getElementById('obsT'); if (!t.value.trim()) return; evOf(S.view).obs.unshift({ t:t.value.trim(), q:'Você', d:TODAY }); render(); };
+A.anx = function(){ toast('Anexar arquivo: no protótipo, o envio não roda.'); };
+
+/* ---------- regras ---------- */
+function tplOf(cat){ return EVS.filter(function(e){ return e.cat === cat && e.s !== 'canc'; }).sort(function(a, b){ return a.data < b.data ? 1 : -1; })[0] || null; }
+function fromEv(e){ return { cat:e.cat, t:e.t, data:e.data, hi:e.hi, hf:e.hf, fmt:e.fmt, local:e.local, reg:e.reg, cap:e.cap, val:e.val, info:Object.assign({}, e.info) }; }
+function openForm(id, dupId){
+  var src = id ? evOf(id) : (dupId ? evOf(dupId) : null);
+  var cat = src ? src.cat : (S.cat || '');
+  var t = !src && cat ? tplOf(cat) : null;
+  var f = src ? fromEv(src) : (t ? Object.assign(fromEv(t), { data:'' }) : { cat:cat, t:'', data:'', hi:'14:00', hf:'15:00', fmt:'Presencial', local:'', reg:'', cap:'', val:'', info:{ cont:'', mkt:'' } });
+  if (dupId) f.data = '';
+  set({ drw:{ id:id, dup:dupId, f:f, tpl: t ? t.id : '', tried:false }, hm:false });
+}
+function readForm(){
+  var g = function(id){ var el = document.getElementById(id); return el ? el.value : ''; };
+  return { cat:g('fCat'), t:g('fT').trim(), data:g('fData'), hi:g('fHi'), hf:g('fHf'), fmt:g('fFmt'), local:g('fLocal').trim(), reg:g('fReg'),
+    cap: g('fCap') ? parseInt(g('fCap'), 10) || 0 : 0, val: g('fVal') ? parseFloat(g('fVal').replace(',', '.')) || 0 : 0, info:{ cont:g('fCont'), mkt:g('fMkt') } };
+}
+function mesAnt(e){ var a = e.data.split('-'), y = +a[0], m = +a[1] - 1; if (m < 1) { m = 12; y--; } return y + '-' + p2(m); }
+function cfOf(e){ if (S.cf) return S.cf; var c = catOf(e.cat), r = Object.assign({}, c.regra || {}); if (e.reg && !r.reg) r.reg = e.reg; return r; }
+function cfRegra(e){ var c = catOf(e.cat), r = Object.assign({}, c.regra || {}); if (e.reg && !r.reg) r.reg = e.reg; return r; }
+function casaOk(m, k){ if (!k) return true; if (m === null) return false; return k === '0-3' ? m < 3 : (k === '3-6' ? m >= 3 && m < 6 : (k === '6-12' ? m >= 6 && m < 12 : m >= 12)); }
+function elegiveis(e){
+  var cf = cfOf(e), inEv = e.part.map(function(p){ return p.c; }), q = S.pq.trim().toLowerCase();
+  return CLIS.filter(function(c){
+    if (inEv.indexOf(c.id) >= 0) return false;
+    if (cf.reg && c.reg !== cf.reg) return false;
+    if (cf.seg && (cf.seg === '__sem' ? c.seg : c.seg !== cf.seg)) return false;
+    if (cf.prod && c.prod !== cf.prod) return false;
+    if (cf.casa === 'mesant') { if (!c.ent || c.ent.slice(0, 7) !== mesAnt(e)) return false; } else if (!casaOk(meses(c.ent), cf.casa)) return false;
+    if (cf.entDe && (!c.ent || c.ent < cf.entDe)) return false;
+    if (cf.entAte && (!c.ent || c.ent > cf.entAte)) return false;
+    if (q && (c.nome + ' ' + c.emp + ' ' + c.tel + ' ' + c.mail).toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+}
+function presMode(e){ var k = sit(e)[0]; return k === 'hoje' || k === 'pend' || k === 'real'; }
+function convidadosVis(e){
+  var q = S.gq.trim().toLowerCase(), f = S.gf;
+  return e.part.filter(function(p){
+    var c = CLI[p.c]; if (q && (c.nome + ' ' + c.emp + ' ' + c.tel + ' ' + c.mail).toLowerCase().indexOf(q) < 0) return false;
+    if (f === 'todos') return true;
+    if (f === 'pres' || f === 'falt') return p.pr === f;
+    if (f === 'sem') return p.rsp === 'conf' && !p.pr;
+    return p.rsp === f;
+  });
+}
+function acOpen(k){ if (S.cfAc[k] !== undefined) return S.cfAc[k]; var c = cfOf(evOf(S.view)); return !!c[k] || (k === 'casa' && !!(c.entDe || c.entAte)); }
+
+/* ---------- telas ---------- */
+function vLista(){
+  var base = EVS.filter(function(e){ return !S.cat || e.cat === S.cat; });
+  var q = S.lq.trim().toLowerCase(); if (q) base = base.filter(function(e){ return (e.t + ' ' + catOf(e.cat).n + ' ' + e.local).toLowerCase().indexOf(q) >= 0; });
+  var isP = function(e){ var k = sit(e)[0]; return k === 'prox' || k === 'hoje'; };
+  var prox = base.filter(isP).sort(function(a, b){ return a.data < b.data ? -1 : 1; });
+  var past = base.filter(function(e){ return !isP(e); }).sort(function(a, b){ return a.data < b.data ? 1 : -1; });
+  var L = S.ltab === 'prox' ? prox : past, grp = [], gi = {};
+  L.forEach(function(e){ var key = e.data.slice(0, 7); if (!gi[key]) { gi[key] = { m: MES[+e.data.slice(5, 7) - 1] + ' de ' + e.data.slice(0, 4), evs:[] }; grp.push(gi[key]); } gi[key].evs.push(e); });
+  var side = '<nav class="card side" aria-label="Categorias"><button class="' + (!S.cat ? 'on' : '') + '" data-a="cat" data-v="">Todos os eventos<span class="c">' + EVS.length + '</span></button>' +
+    CATS.map(function(c){ var n = EVS.filter(function(e){ return e.cat === c.id; }).length; return '<button class="' + (S.cat === c.id ? 'on' : '') + '" data-a="cat" data-v="' + c.id + '">' + esc(c.n) + '<span class="c">' + n + '</span></button>'; }).join('') + '</nav>';
+  var rows = grp.length ? grp.map(function(g){
+    return '<h3 class="lgh ' + (S.ltab === 'prox' ? 'fut' : 'past') + '">' + esc(g.m) + '</h3><div class="elist">' + g.evs.map(function(e){
+      var s = sit(e);
+      return '<div class="erow ' + (s[0] === 'canc' ? 'canc' : '') + '"><div class="dt"><b>' + ddS(e.data) + '</b><span>' + wd(e.data) + ' · ' + esc(e.hi) + '</span></div>' +
+        '<div class="mtt"><button class="rop" data-a="open" data-v="' + e.id + '">' + esc(e.t || catOf(e.cat).n) + '</button><span>' + esc(catOf(e.cat).n) + ' · ' + esc(e.local || e.fmt) + '</span></div>' +
+        '<span class="ltag">' + (s[0] !== 'prox' ? '<span class="t ' + s[2] + '">' + s[1] + '</span>' : '') + '</span>' +
+        '<div class="racts"><button class="btn ghost icon" data-a="edit" data-v="' + e.id + '" aria-label="Editar o evento de ' + dd(e.data) + '" title="Editar evento">' + IC.pen + '</button>' +
+        '<button class="btn ghost icon" data-a="dup" data-v="' + e.id + '" aria-label="Duplicar o evento de ' + dd(e.data) + '" title="Duplicar evento">' + IC.dup + '</button>' +
+        '<button class="btn ghost icon" data-a="del" data-v="' + e.id + '" aria-label="Excluir o evento de ' + dd(e.data) + '" title="Excluir evento">' + IC.del + '</button></div></div>';
+    }).join('') + '</div>';
+  }).join('') : '<div class="empty"><b>Nenhum evento aqui</b><p>' + (q ? 'Nada encontrado para essa busca.' : 'Use “Novo evento” para marcar uma data.') + '</p></div>';
+  return '<div class="ph"><h1>Eventos</h1><button class="btn primary" data-a="newEv">' + IC.plus + 'Novo evento</button></div>' +
+    '<div class="layout">' + side + '<section class="card main"><div class="tabs" role="tablist">' +
+    [['prox','Próximos',prox.length],['real','Passados',past.length]].map(function(t){ return '<button class="tab ' + (S.ltab === t[0] ? 'on' : '') + '" role="tab" aria-selected="' + (S.ltab === t[0]) + '" data-a="ltab" data-v="' + t[0] + '">' + t[1] + '<span class="n">' + t[2] + '</span></button>'; }).join('') +
+    '</div><div class="tbar"><label class="inp">' + IC.search + '<input type="search" data-in="lq" placeholder="Pesquisar evento, categoria ou local" aria-label="Pesquisar eventos" value="' + esc(S.lq) + '"></label></div>' + rows + '</section></div>';
+}
+
+function barras(cont, semKey){
+  var tot = 0, mx = 0, ks = Object.keys(cont).sort(function(a, b){ return cont[b] - cont[a]; }).slice(0, 5);
+  Object.keys(cont).forEach(function(k){ tot += cont[k]; }); ks.forEach(function(k){ if (cont[k] > mx) mx = cont[k]; });
+  return ks.map(function(k, i){ return { n:k, v:cont[k], p:Math.round(cont[k] * 100 / (tot || 1)) + '%', w:Math.round(cont[k] * 100 / (mx || 1)), col: k === semKey ? 'var(--neu-fg)' : CHART[i % CHART.length] }; });
+}
+
+function vEvento(e){
+  var s = sit(e), k = s[0], n = nums(e), c = catOf(e.cat), pm = presMode(e);
+  var usa = e.part.filter(function(p){ return p.rsp === 'conf'; }); if (!usa.length) usa = e.part;
+  var cS = {}, cR = {}; usa.forEach(function(p){ var cl = CLI[p.c]; var sg = cl.seg || 'Sem segmento'; cS[sg] = (cS[sg] || 0) + 1; cR[cl.reg] = (cR[cl.reg] || 0) + 1; });
+  var bS = barras(cS, 'Sem segmento'), bR = barras(cR), tR = usa.length, acc = 0;
+  var rest = tR - bR.reduce(function(a, x){ return a + x.v; }, 0);
+  if (rest > 0) bR.push({ n:'Outras regiões', v:rest, p:Math.round(rest * 100 / tR) + '%', col:'var(--neu-fg)' });
+  var conic = tR ? 'conic-gradient(' + bR.map(function(x){ var a0 = acc; acc += x.v * 100 / tR; return x.col + ' ' + a0.toFixed(2) + '% ' + acc.toFixed(2) + '%'; }).join(',') + ')' : 'var(--bg-subtle)';
+  var base = usa === e.part ? 'entre os convidados' : 'entre os confirmados';
+  var ocP = e.cap ? Math.min(100, Math.round(n.conf * 100 / e.cap)) : 0;
+  var head = '<div class="dh"><button class="back" data-a="back">' + IC.left + 'Voltar para eventos</button><h2>' + esc(e.t || c.n) + '</h2>' +
+    '<div class="hrow"><span class="mut">' + dd(e.data) + ' · ' + wd(e.data) + ' · ' + esc(e.hi) + ' às ' + esc(e.hf) + ' · ' + esc(e.fmt) + '</span><span class="t ' + s[2] + '">' + s[1] + '</span>' +
+    '<span style="margin-left:auto"></span><button class="btn sm" data-a="edit" data-v="' + e.id + '">' + IC.pen + 'Editar</button>' +
+    '<div style="position:relative"><button class="btn sm icon" data-a="hm" aria-haspopup="menu" aria-expanded="' + S.hm + '" aria-label="Mais ações do evento" title="Mais ações">' + IC.dots + '</button>' +
+    (S.hm ? '<button class="catch" data-a="hm" aria-label="Fechar o menu"></button><div class="hm" role="menu">' +
+      (k === 'canc' ? '<button role="menuitem" data-a="reat" data-v="' + e.id + '">Reativar evento</button>' : '') +
+      '<button role="menuitem" data-a="dup" data-v="' + e.id + '">Duplicar evento</button>' +
+      (k === 'prox' ? '<button role="menuitem" class="dout" data-a="cancEv" data-v="' + e.id + '">Cancelar evento</button>' : '') +
+      '<button role="menuitem" class="dout" data-a="del" data-v="' + e.id + '">Excluir evento</button></div>' : '') + '</div></div></div>';
+  var body = '<div class="db">' +
+    (k === 'canc' ? '<div class="note"><span style="flex:1">Evento cancelado. Motivo: ' + esc(e.cancMot) + '</span><button class="btn sm" data-a="reat" data-v="' + e.id + '">Reativar evento</button></div>' : '') +
+    '<div class="kpis"><div class="kpi"><span class="k">Convidados</span><span class="v">' + n.pess + '</span></div>' +
+    '<div class="kpi"><span class="k">Confirmados / lugares</span><span class="v">' + n.conf + ' <small>' + (e.cap ? 'de ' + e.cap : 'sem limite') + '</small></span>' + (e.cap ? '<div class="meter" aria-hidden="true"><i style="width:' + ocP + '%"></i></div>' : '') + '</div>' +
+    '<div class="kpi"><span class="k">Vagas</span><span class="v">' + (e.cap ? Math.max(0, e.cap - n.conf) : '—') + '</span></div>' +
+    '<div class="kpi"><span class="k">Comparecimento</span><span class="v">' + (pm && (n.pres + n.falt) ? Math.round(n.pres * 100 / (n.pres + n.falt)) + '%' : '—') + '</span></div></div>' +
+    '<div class="grid2"><section class="gcard"><h3>Segmento</h3><p class="help">' + base.charAt(0).toUpperCase() + base.slice(1) + '</p>' +
+    (bS.length ? bS.map(function(x){ return '<div class="hbar"><span>' + esc(x.n) + '</span><div class="meter" role="img" aria-label="' + esc(x.n) + ': ' + x.v + '"><i style="width:' + x.w + '%;background:' + x.col + '"></i></div><span class="vl"><b>' + x.v + '</b> · ' + x.p + '</span></div>'; }).join('') : '<p class="help">Sem convidados ainda.</p>') + '</section>' +
+    '<section class="gcard"><h3>Região</h3><p class="help">' + base.charAt(0).toUpperCase() + base.slice(1) + '</p><div class="dnw"><div class="dnut" role="img" aria-label="Região: ' + esc(bR.map(function(x){ return x.n + ' ' + x.v; }).join(', ')) + '" style="background:' + conic + '"><span><b>' + tR + '</b><small>pessoas</small></span></div>' +
+    '<ul class="dleg">' + bR.map(function(x){ return '<li><i style="background:' + x.col + '"></i><span>' + esc(x.n) + '</span><span class="vl"><b>' + x.v + '</b> · ' + x.p + '</span></li>'; }).join('') + '</ul></div></section></div>';
+  var cands = elegiveis(e);
+  var TABS = [['det','Detalhes',null]].concat(k !== 'canc' ? [['eleg','Clientes elegíveis',cands.length]] : []).concat([['part','Convidados',n.pess],['obs','Observações',e.obs.length],['anx','Anexos',e.anx.length]]);
+  if (S.etab === 'eleg' && k === 'canc') S.etab = 'det';
+  body += '<div class="tabs" role="tablist" aria-label="Partes do evento">' + TABS.map(function(t){ return '<button class="tab ' + (S.etab === t[0] ? 'on' : '') + '" role="tab" aria-selected="' + (S.etab === t[0]) + '" data-a="etab" data-v="' + t[0] + '">' + t[1] + (t[2] !== null ? '<span class="n">' + t[2] + '</span>' : '') + '</button>'; }).join('') + '</div>';
+  if (S.etab === 'det') body += '<div class="kvl">' + [['Categoria', c.n], ['Nome do evento', e.t || '—'], ['Data', dd(e.data) + ' · ' + wd(e.data)], ['Horário', e.hi + ' às ' + e.hf], ['Formato', e.fmt], [e.fmt === 'Online' ? 'Link' : 'Local', e.local || '—'], ['Região do evento', e.reg || '—'], ['Capacidade', e.cap ? e.cap + ' pessoas' : 'Sem limite'], ['Valor do ingresso', brl(e.val)], ['Conteúdo do evento', e.info.cont || '—'], ['Marketplace do evento', e.info.mkt || '—']].map(function(r){ return '<span class="k">' + r[0] + '</span><span>' + esc(r[1]) + '</span>'; }).join('') + '</div>';
+  if (S.etab === 'eleg') body += vEleg(e, cands);
+  if (S.etab === 'part') body += vConv(e, k, pm);
+  if (S.etab === 'obs') body += '<div style="display:flex;flex-direction:column;gap:8px"><textarea id="obsT" class="tin" style="height:80px;padding:8px 12px" placeholder="Escreva uma observação sobre o evento"></textarea><div><button class="btn primary sm" data-a="obs">Enviar</button></div>' + e.obs.map(function(o){ return '<div class="note"><span><b>' + esc(o.q) + '</b> · ' + dd(o.d) + '<br>' + esc(o.t) + '</span></div>'; }).join('') + '</div>';
+  if (S.etab === 'anx') body += '<div style="display:flex;flex-direction:column;gap:8px"><p class="help">Contratos, listas de presença e materiais do evento.</p><div><button class="btn" data-a="anx">' + IC.plus + 'Adicionar</button></div></div>';
+  return '<section class="card">' + head + body + '</div></section>';
+}
+
+function fPanel(id, title, secs, extra, foot){
+  return '<button class="catch" data-a="' + id + 'Open" aria-label="Fechar os filtros"></button><div class="fpop" role="dialog" aria-label="' + title + '"><div class="fhd"><b>' + title + '</b><button class="btn ghost icon" data-a="' + id + 'Open" aria-label="Fechar os filtros">' + IC.x + '</button></div><div class="fbody">' + (extra || '') + secs + '</div><div class="ffoot">' + foot + '</div></div>';
+}
+function chips(list, resetA, resetL){ if (!list.length) return ''; return '<div class="chips"><span class="help">Filtros aplicados:</span>' + list.map(function(c){ return '<span class="fchip">' + esc(c[0]) + '<button data-a="' + c[1] + '" data-v="' + (c[2] || '') + '" aria-label="Tirar ' + esc(c[0]) + ' do filtro">×</button></span>'; }).join('') + '<button class="btn ghost sm" data-a="' + resetA + '">' + resetL + '</button></div>'; }
+
+function vEleg(e, cands){
+  var cf = cfOf(e), rg = cfRegra(e), c = catOf(e.cat), naRegra = JSON.stringify(cf) === JSON.stringify(rg);
+  var CF = [['reg','Região',[['','Todas']].concat(REGS.map(function(r){ return [r, r]; }))],
+    ['seg','Segmento',[['','Todos']].concat(SEGS.map(function(s2){ return [s2, s2]; })).concat([['__sem','Sem segmento no cadastro']])],
+    ['casa','Tempo de casa',[['','Qualquer'],['0-3','Até 3 meses'],['3-6','De 3 a 6 meses'],['6-12','De 6 a 12 meses'],['12+','Mais de 1 ano'],['mesant','Entrou no mês anterior ao evento']]],
+    ['prod','Produto',[['','Todos']].concat(PRODS.map(function(p){ return [p, p]; }))]];
+  var nAt = Object.keys(cf).filter(function(k5){ return cf[k5]; }).length;
+  var regraTxt = c.regraTxt ? (naRegra ? 'Lista pela regra de ' + c.n + ': ' + c.regraTxt + '.' : 'Filtros mudados. A regra de ' + c.n + ' é: ' + c.regraTxt + '.') : 'Evento sem regra: escolha os filtros.';
+  var secs = CF.map(function(f){ var open = acOpen(f[0]), has = !!cf[f[0]] || (f[0] === 'casa' && !!(cf.entDe || cf.entAte));
+    return '<div class="fsec"><button class="fah ' + (open ? 'open' : '') + '" aria-expanded="' + open + '" data-a="cfAc" data-v="' + f[0] + '"><span>' + f[1] + '</span>' + (has ? '<span class="badge">1</span>' : '') + IC.chev + '</button>' +
+      (open ? '<div class="fab">' + f[2].map(function(o){ return '<label><input type="radio" name="cf-' + f[0] + '" ' + ((cf[f[0]] || '') === o[0] ? 'checked' : '') + ' data-a="cfPick" data-v="' + f[0] + ':' + esc(o[0]) + '"><span>' + esc(o[1]) + '</span></label>'; }).join('') +
+        (f[0] === 'casa' ? '<span class="help" style="padding:8px 8px 0">Data de entrada</span><div class="fdr"><label>De<input type="date" data-ch="cfDate" data-k="entDe" value="' + (cf.entDe || '') + '"></label><label>Até<input type="date" data-ch="cfDate" data-k="entAte" value="' + (cf.entAte || '') + '"></label></div>' : '') + '</div>' : '') + '</div>'; }).join('');
+  var ch = CF.filter(function(f){ return cf[f[0]]; }).map(function(f){ var o = f[2].filter(function(o2){ return o2[0] === cf[f[0]]; })[0]; return [f[1] + ': ' + (o ? o[1] : cf[f[0]]), 'cfX', f[0]]; });
+  if (cf.entDe || cf.entAte) ch.unshift(['Entrada: ' + (cf.entDe ? dd(cf.entDe) : '…') + ' a ' + (cf.entAte ? dd(cf.entAte) : '…'), 'cfX', 'ent']);
+  if (S.pq) ch.push(['Busca: “' + S.pq + '”', 'cfX', 'q']);
+  var html = '<div class="tbar"><label class="inp">' + IC.search + '<input type="search" data-in="pq" placeholder="Pesquisar cliente, empresa ou contato" aria-label="Pesquisar clientes elegíveis" value="' + esc(S.pq) + '"></label>' +
+    '<div style="position:relative"><button class="btn" data-a="cfOpen" aria-haspopup="dialog" aria-expanded="' + S.cfOpen + '">' + IC.fun + 'Filtros' + (nAt ? '<span class="badge">' + nAt + '</span>' : '') + '</button>' +
+    (S.cfOpen ? fPanel('cf', 'Filtros', secs, '<p class="help" style="margin:0 8px 4px">' + esc(regraTxt) + '</p>', (c.regraTxt && !naRegra ? '<button class="btn ghost" data-a="cfRegra">Voltar à regra</button>' : '') + '<button class="btn ghost" data-a="cfLimpar">Limpar</button><button class="btn primary" style="margin-left:auto" data-a="cfOpen">Ver ' + cands.length + ' clientes</button>') : '') + '</div>' +
+    '<button class="btn" data-a="expC">' + IC.exp + 'Exportar</button></div>' + chips(ch, 'cfRegra', c.regraTxt ? 'Voltar à regra' : 'Redefinir') +
+    '<div class="tbar" style="justify-content:space-between"><span><b>' + cands.length + '</b> ' + (cands.length === 1 ? 'cliente elegível' : 'clientes elegíveis') + '</span>' + (cands.length ? '<button class="btn sm primary" data-a="invAll">Convidar todos</button>' : '') + '</div>';
+  if (!cands.length) return html + '<p class="help">Ninguém com esses filtros. Tire um filtro ou mude a busca.</p>';
+  return html + '<div class="lt" role="table" aria-label="Clientes elegíveis"><div class="lr lh lc" role="row">' + ['Nome e cargo','Empresa','Contato','Assessor','Entrada','Produto','Faturamento','Segmento','Região'].map(function(h){ return '<span role="columnheader">' + h + '</span>'; }).join('') + '<span role="columnheader"><span class="sr">Ação</span></span></div>' +
+    cands.map(function(c2){ return '<div class="lr lc" role="row">' + cellsCli(c2) + '<span role="cell"><button class="btn sm" data-a="inv" data-v="' + c2.id + '" aria-label="Convidar ' + esc(c2.nome) + '">Convidar</button></span></div>'; }).join('') + '</div>';
+}
+function cellsCli(c){
+  return '<span role="cell" class="lnm"><b>' + esc(c.nome) + '</b><small>' + esc(c.func) + (c.resp ? ' · <span class="t t-info">Resp. pelo projeto</span>' : '') + '</small></span>' +
+    '<span role="cell">' + esc(c.emp) + '</span><span role="cell" class="lnm"><span class="tn">' + c.tel + '</span><small>' + esc(c.mail) + '</small></span><span role="cell">' + esc(c.as) + '</span>' +
+    '<span role="cell" class="lnm"><span class="tn">' + dd(c.ent) + '</span><small>' + casaTxt(meses(c.ent)) + '</small></span>' +
+    '<span role="cell">' + c.prod + '</span><span role="cell">' + c.fat + '</span><span role="cell">' + esc(c.seg || 'Sem segmento') + '</span><span role="cell">' + esc(c.reg) + '</span>';
+}
+
+var PST = { conv:['Pendente','t-neu'], conf:['Confirmado','t-hl'], nao:['Recusado','t-warn'] };
+var PRE = { pres:['Presente','t-ok'], falt:['Faltou','t-warn'] };
+function vConv(e, k, pm){
+  var PF = pm ? [['todos','Todos'],['pres','Presentes'],['falt','Faltas'],['sem','Sem marca']] : [['todos','Todos'],['conf','Confirmados'],['conv','Pendentes'],['nao','Recusados']];
+  if (!PF.some(function(o){ return o[0] === S.gf; })) S.gf = 'todos';
+  var vis = convidadosVis(e), base = e.part, podeSel = k !== 'canc';
+  S.psel = S.psel.filter(function(id){ return vis.some(function(p){ return p.c === id; }); });
+  var cnt = function(f){ var keep = S.gf; S.gf = f; var n = convidadosVis(e).length; S.gf = keep; return n; };
+  var secs = '<div class="fsec"><button class="fah ' + (S.gfAc ? 'open' : '') + '" aria-expanded="' + S.gfAc + '" data-a="gfAc"><span>' + (pm ? 'Presença' : 'Resposta ao convite') + '</span>' + (S.gf !== 'todos' ? '<span class="badge">1</span>' : '') + IC.chev + '</button>' +
+    (S.gfAc ? '<div class="fab">' + PF.map(function(o){ return '<label><input type="radio" name="gf" ' + (S.gf === o[0] ? 'checked' : '') + ' data-a="gf" data-v="' + o[0] + '"><span style="flex:1">' + o[1] + '</span><span class="mut tn">' + cnt(o[0]) + '</span></label>'; }).join('') + '</div>' : '') + '</div>';
+  var ch = []; if (S.gf !== 'todos') ch.push([(pm ? 'Presença: ' : 'Resposta: ') + PF.filter(function(o){ return o[0] === S.gf; })[0][1], 'gf', 'todos']); if (S.gq) ch.push(['Busca: “' + S.gq + '”', 'gqX']);
+  var html = '<div class="tbar"><label class="inp">' + IC.search + '<input type="search" data-in="gq" placeholder="Pesquisar convidado, empresa ou contato" aria-label="Pesquisar convidados" value="' + esc(S.gq) + '"></label>' +
+    '<div style="position:relative"><button class="btn" data-a="gfOpen" aria-haspopup="dialog" aria-expanded="' + S.gfOpen + '">' + IC.fun + 'Filtros' + (S.gf !== 'todos' ? '<span class="badge">1</span>' : '') + '</button>' +
+    (S.gfOpen ? fPanel('gf', 'Filtros', secs, '', '<button class="btn ghost" data-a="gfReset">Limpar</button>') : '') + '</div>' +
+    '<button class="btn" data-a="imp">' + IC.imp + 'Importar</button><button class="btn" data-a="expG">' + IC.exp + 'Exportar</button></div>' + chips(ch, 'gfReset', 'Redefinir');
+  if (!base.length) return html + '<p class="help">Ninguém na lista ainda. Convide pela aba Clientes elegíveis.</p>';
+  if (!vis.length) return html + '<p class="help">' + (S.gq ? 'Ninguém encontrado para essa busca.' : 'Ninguém neste filtro.') + '</p>';
+  var all = podeSel && S.psel.length === vis.length;
+  html += '<div class="lt" role="table" aria-label="Convidados"><div class="lr lh lp" role="row"><span role="columnheader">' + (podeSel ? '<input type="checkbox" ' + (all ? 'checked' : '') + ' data-a="selAll" aria-label="Selecionar todos">' : '') + '</span>' +
+    ['Nome e cargo','Empresa','Contato','Assessor','Entrada','Produto','Faturamento','Segmento','Região','Resposta'].map(function(h){ return '<span role="columnheader">' + h + '</span>'; }).join('') + '<span role="columnheader"><span class="sr">Ações</span></span></div>' +
+    vis.map(function(p){ var c = CLI[p.c], ps = PST[p.rsp], on = S.psel.indexOf(p.c) >= 0;
+      var acts = '';
+      if (k !== 'canc') {
+        if (pm) acts = '<button class="btn sm ' + (p.pr === 'pres' ? 'primary' : '') + '" data-a="um" data-v="pr:pres:' + p.c + '" aria-pressed="' + (p.pr === 'pres') + '">Presente</button>' + (p.rsp === 'conf' ? '<button class="btn sm ' + (p.pr === 'falt' ? 'primary' : '') + '" data-a="um" data-v="pr:falt:' + p.c + '" aria-pressed="' + (p.pr === 'falt') + '">Faltou</button>' : '');
+        else acts = (p.rsp !== 'conf' ? '<button class="btn sm" data-a="um" data-v="rsp:conf:' + p.c + '">Confirmar</button>' : '') + (p.rsp !== 'nao' ? '<button class="btn sm ghost" data-a="um" data-v="rsp:nao:' + p.c + '">Recusar</button>' : '');
+      }
+      return '<div class="lr lp" role="row"><span role="cell">' + (podeSel ? '<input type="checkbox" ' + (on ? 'checked' : '') + ' data-a="sel" data-v="' + p.c + '" aria-label="Selecionar ' + esc(c.nome) + '">' : '') + '</span>' + cellsCli(c) +
+        '<span role="cell" style="display:flex;gap:4px;flex-wrap:wrap"><span class="t ' + ps[1] + '">' + ps[0] + '</span>' + (p.pr ? '<span class="t ' + PRE[p.pr][1] + '">' + PRE[p.pr][0] + '</span>' : '') + '</span><span role="cell" class="pact">' + acts + '</span></div>'; }).join('') + '</div>';
+  if (S.psel.length) html += '<div class="fbar" role="region" aria-label="Ações para os convidados selecionados"><b>' + S.psel.length + (S.psel.length === 1 ? ' selecionada' : ' selecionadas') + '</b><span class="sep"></span><span class="help">Marcar como</span>' +
+    '<button class="btn sm" data-a="lote" data-v="rsp:conf">Confirmado</button><button class="btn sm" data-a="lote" data-v="rsp:nao">Recusado</button>' +
+    (pm ? '<button class="btn sm" data-a="lote" data-v="pr:pres">Compareceu</button><button class="btn sm" data-a="lote" data-v="pr:falt">Faltou</button>' : '') +
+    '<button class="btn ghost sm icon" data-a="selX" aria-label="Limpar a seleção">' + IC.x + '</button></div>';
+  return html;
+}
+
+function vDrw(){
+  var d = S.drw, f = d.f, t = d.tpl && !d.id && !d.dup ? evOf(d.tpl) : null;
+  var title = d.id ? 'Editar evento' : (d.dup ? 'Duplicar evento' : 'Novo evento');
+  var sel = function(id, opts, v){ return '<select id="' + id + '" class="tin">' + opts.map(function(o){ return '<option value="' + esc(o[0]) + '" ' + (String(v) === String(o[0]) ? 'selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>'; };
+  return '<button class="scrim" data-a="drwX" aria-label="Fechar"></button><aside class="drw" role="dialog" aria-modal="true" aria-labelledby="drwT"><div class="fhd"><b id="drwT">' + title + '</b><button class="btn ghost icon" data-a="drwX" aria-label="Fechar">' + IC.x + '</button></div><div class="dbody">' +
+    (t ? '<div class="note info">Preenchido pelo modelo de ' + esc(catOf(f.cat).n) + ' (último evento, de ' + dd(t.data) + '). Só falta escolher a data.</div>' : '') +
+    (d.dup ? '<div class="note info">Cópia do evento de ' + dd(evOf(d.dup).data) + '. Escolha a data; os convidados não vêm junto.</div>' : '') +
+    '<label class="fld"><span>Categoria</span><select id="fCat" class="tin" data-ch="fCat" ' + (d.id ? 'disabled' : '') + '>' + [['','Escolha a categoria']].concat(CATS.map(function(c){ return [c.id, c.n]; })).map(function(o){ return '<option value="' + o[0] + '" ' + (f.cat === o[0] ? 'selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' + (d.tried && !f.cat ? '<span class="err">Escolha a categoria.</span>' : '') + '</label>' +
+    '<label class="fld"><span>Nome do evento</span><input id="fT" class="tin" value="' + esc(f.t) + '" placeholder="Sem nome, usa o da categoria"></label>' +
+    '<div class="row2"><label class="fld"><span>Data</span><input id="fData" type="date" class="tin" value="' + esc(f.data) + '">' + (d.tried && !f.data ? '<span class="err">Escolha a data.</span>' : '') + '</label><label class="fld"><span>Formato</span>' + sel('fFmt', [['Presencial','Presencial'],['Online','Online'],['Híbrido','Híbrido']], f.fmt) + '</label></div>' +
+    '<div class="row2"><label class="fld"><span>Início</span><input id="fHi" type="time" class="tin" value="' + esc(f.hi) + '"></label><label class="fld"><span>Fim</span><input id="fHf" type="time" class="tin" value="' + esc(f.hf) + '"></label></div>' +
+    '<label class="fld"><span>Local ou link</span><input id="fLocal" class="tin" value="' + esc(f.local) + '"></label>' +
+    '<div class="row2"><label class="fld"><span>Região do evento</span>' + sel('fReg', [['','Sem região']].concat(REGS.map(function(r){ return [r, r]; })), f.reg) + '</label><label class="fld"><span>Capacidade</span><input id="fCap" type="number" min="0" class="tin" value="' + esc(f.cap || '') + '" placeholder="Sem limite"></label></div>' +
+    '<label class="fld"><span>Valor do ingresso (R$)</span><input id="fVal" class="tin" inputmode="decimal" value="' + esc(f.val || '') + '" placeholder="Gratuito"></label>' +
+    '<div class="row2"><label class="fld"><span>Conteúdo do evento</span>' + sel('fCont', [['','Escolha'],['Anúncios e campanhas','Anúncios e campanhas'],['Diagnóstico e plano de ação','Diagnóstico e plano de ação'],['Logística e Full','Logística e Full'],['Gestão e finanças','Gestão e finanças']], f.info.cont) + '</label>' +
+    '<label class="fld"><span>Marketplace do evento</span>' + sel('fMkt', [['','Escolha'],['Mercado Livre','Mercado Livre'],['Shopee','Shopee'],['Amazon','Amazon'],['Vários marketplaces','Vários marketplaces']], f.info.mkt) + '</label></div>' +
+    '</div><div class="dfoot"><button class="btn" data-a="drwX">Cancelar</button><button class="btn primary" data-a="fSave">' + (d.id ? 'Salvar' : 'Criar evento') + '</button></div></aside>';
+}
+function vDlg(){
+  var d = S.dlg, e = evOf(d.id);
+  if (d.k === 'del') { var nz = e.part.length; return '<button class="scrim" style="z-index:49" data-a="dlgNo" aria-label="Fechar"></button><div class="dlg" role="alertdialog" aria-modal="true"><h3>Excluir este evento?</h3><p class="mut" style="margin:0">O evento de ' + dd(e.data) + ' sai da lista' + (nz ? ', com ' + nz + ' convidados, respostas e presença' : '') + '. Não dá para desfazer. Se o evento só não vai acontecer, use Cancelar evento.</p><div class="acts"><button class="btn" data-a="dlgNo">Voltar</button><button class="btn danger" data-a="dlgYes">Excluir evento</button></div></div>'; }
+  return '<button class="scrim" style="z-index:49" data-a="dlgNo" aria-label="Fechar"></button><div class="dlg" role="alertdialog" aria-modal="true"><h3>Cancelar este evento?</h3><p class="mut" style="margin:0">Os convidados continuam na lista. Dá para reativar depois.</p><label class="fld"><span>Motivo</span><select id="cmot" class="tin"><option value="">Escolha o motivo</option><option>Baixa adesão</option><option>Mudança de data</option><option>Palestrante indisponível</option><option>Outro motivo</option></select></label><div class="acts"><button class="btn" data-a="dlgNo">Voltar</button><button class="btn danger" data-a="dlgYes">Cancelar evento</button></div></div>';
+}
+
+function render(){
+  var e = S.view ? evOf(S.view) : null; if (S.view && !e) S.view = null;
+  var html = e ? vEvento(e) : vLista();
+  if (S.drw) html += vDrw();
+  if (S.dlg) html += vDlg();
+  if (S.toast) html += '<div class="toast" role="status">' + esc(S.toast) + '</div>';
+  document.getElementById('app').innerHTML = html;
+}
+render();
+})();
+</script>
+</body>
+</html>
